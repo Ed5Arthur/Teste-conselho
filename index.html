@@ -1276,7 +1276,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.2.0';
+const VERSAO = '1.2.1';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -2906,10 +2906,35 @@ function normalizarUrl(txt){
     return proto + '//' + x.host;
   }catch(e){ return ''; }
 }
+/* Os dois campos da folha do servidor aceitam o que vier colado: a Project URL,
+   o endereço do painel, o código do projeto, as linhas NOME=valor que o botão
+   Connect do Supabase copia, ou as duas coisas juntas num campo só. Procura a
+   URL e a chave nos dois campos, em qualquer ordem. */
+function lerCamposServidor(urlTxt, chaveTxt){
+  const u = String(urlTxt||''), k = String(chaveTxt||''), tudo = u + '\n' + k;
+  /* tira o "NOME=" ou "nome:" da frente, sem confundir com o "https:" de uma URL */
+  const limpar = s => String(s||'').trim()
+    .replace(/^[A-Za-z_][A-Za-z0-9_]*\s*(?:=|:(?!\/\/))\s*/, '')
+    .replace(/^["'`]+|["'`;,]+$/g, '').trim();
+  const mk = tudo.match(/sb_(?:publishable|secret)_[A-Za-z0-9_-]+/)
+          || tudo.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+  const chave = mk ? mk[0] : limpar(k).replace(/\s+/g,'');
+  let url = '';
+  const mu = tudo.match(/https?:\/\/([a-z0-9]{16,32})\.supabase\.(co|in|net)/i);
+  const mp = tudo.match(/supabase\.com\/dashboard\/project\/([a-z0-9]{16,32})/i);
+  if(mu) url = 'https://' + mu[1].toLowerCase() + '.supabase.' + mu[2].toLowerCase();
+  else if(mp) url = 'https://' + mp[1].toLowerCase() + '.supabase.co';
+  else {
+    /* sem cara de Supabase: vale o primeiro pedaço do campo da URL que não seja a chave */
+    const pedaco = u.split(/\s+/).filter(p => p && !(chave && p.indexOf(chave) > -1))[0] || '';
+    url = normalizarUrl(limpar(pedaco));
+  }
+  return {url, chave};
+}
 /* devolve '' se a chave serve, ou o motivo de não servir */
 function defeitoDaChave(k){
   k = String(k||'').trim();
-  if(!k) return 'Falta a chave.';
+  if(!k) return 'Falta a chave: a Publishable key, em Project Settings › API Keys.';
   if(/^sb_secret_/i.test(k)) return 'Essa é a chave secreta. Use a publishable — a secreta nunca sai do painel.';
   if(/^eyJ/.test(k)){
     try{
@@ -5004,17 +5029,19 @@ function folhaServidor(aberto){
         se enxergam ao vivo, as indicações atravessam e o progresso de cada um fica guardado fora do celular.</div>
       <ol class="passos">
         <li>Entre em <b>supabase.com</b>, crie a conta (dá para entrar com o GitHub) e um projeto novo.
-          Região: <b>South America (São Paulo)</b>. A senha do banco que ele pede, guarde — o app não usa.</li>
+          Região: <b>South America (São Paulo)</b>, ou <b>Americas</b> se for o que aparecer.
+          A senha do banco que ele pede, guarde — o app não usa.</li>
         <li>No painel do projeto, abra <b>SQL Editor</b>, cole o script e toque em <b>Run</b>.
           Tem que aparecer <i>Success. No rows returned</i>.
           <button class="btn mini solid" data-ac="script-copiar">Copiar o script</button></li>
-        <li>Toque em <b>Connect</b>, no topo do painel, e copie a <b>Project URL</b> e a
-          <b>Publishable key</b>. Nunca a <i>secret</i>.</li>
-        <li>Cole as duas aqui.</li>
+        <li>Em <b>Project Settings › API Keys</b>, copie a <b>Publishable key</b> (começa com
+          <i>sb_publishable_</i>). Nunca a <i>secret</i>.</li>
+        <li>Cole a chave aqui embaixo. Na <b>Project URL</b> serve o endereço do painel, o da
+          barra do navegador: o app acha o projeto sozinho.</li>
       </ol>
       <label class="campo"><span class="lbl">Project URL</span>
         <input id="svUrl" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"
-          placeholder="https://xxxxxxxx.supabase.co"></label>
+          placeholder="https://xxxx.supabase.co ou o endereço do painel"></label>
       <label class="campo"><span class="lbl">Publishable key</span>
         <textarea id="svChave" class="codigo" autocapitalize="off" spellcheck="false"
           placeholder="sb_publishable_…"></textarea></label>
@@ -5061,9 +5088,9 @@ async function ligarServidor(cfg){
   return true;
 }
 function ligarPelosCampos(){
-  const url = normalizarUrl(($('svUrl')||{}).value);
-  const chave = String(($('svChave')||{}).value || '').trim().replace(/\s+/g,'');
-  if(!url){ recadoServidor('Essa URL não parece a de um projeto. Ela tem a cara de https://xxxx.supabase.co', false); return; }
+  const {url, chave} = lerCamposServidor(($('svUrl')||{}).value, ($('svChave')||{}).value);
+  if(!url){ recadoServidor('Essa URL não parece a de um projeto. Cole a Project URL (https://xxxx.supabase.co) '
+    + 'ou o endereço do painel do Supabase, o da barra do navegador.', false); return; }
   const defeito = defeitoDaChave(chave);
   if(defeito){ recadoServidor(defeito, false); return; }
   ligarServidor({url, chave});

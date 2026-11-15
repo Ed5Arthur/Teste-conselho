@@ -1,4 +1,4 @@
 {
-  "versao": "1.2.0",
-  "notas": "Servidor do conselho: os quatro se enxergam ao vivo, as indicações atravessam e o progresso fica guardado fora do celular. Quatro temas de verdade, cada um com a sua voz — a Quarta Parede veio inteira do Sistema. Foco: pomodoro de tempo variável com pausa de episódio ou capítulo."
+  "versao": "1.2.1",
+  "notas": "Servidor do conselho: os quatro se enxergam ao vivo, as indicações atravessam e o progresso fica guardado fora do celular. Quatro temas de verdade, cada um com a sua voz — a Quarta Parede veio inteira do Sistema. Foco: pomodoro de tempo variável com pausa de episódio ou capítulo. Ligar o servidor ficou mais fácil: aceita o endereço do painel do Supabase e o que o botão Connect copia."
 }
