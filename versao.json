@@ -1,4 +1,4 @@
 {
-  "versao": "1.2.1",
-  "notas": "Servidor do conselho: os quatro se enxergam ao vivo, as indicações atravessam e o progresso fica guardado fora do celular. Quatro temas de verdade, cada um com a sua voz — a Quarta Parede veio inteira do Sistema. Foco: pomodoro de tempo variável com pausa de episódio ou capítulo. Ligar o servidor ficou mais fácil: aceita o endereço do painel do Supabase e o que o botão Connect copia."
+  "versao": "1.4.1",
+  "notas": "O Conselho ganhou o ícone de verdade: as quatro estrelas em losango em volta da maior, dentro do anel. Ele aparece na tela inicial, nas notificações e na aba do navegador. E da 1.4: cada assento sobe na escada de rank do próprio mundo (a escada inteira está no Perfil), e o ícone do Dokja ganhou as cores da Quarta Parede, com versão noite quando ela dorme. Quem vem da 1.2: o Dokja precisa rodar o script novo no Supabase uma vez."
 }

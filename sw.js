@@ -3,7 +3,7 @@
    se vier inteira: HTML cortado é pior que nenhum, porque trava pra sempre.
    Pedido para outro endereço (o servidor do conselho) passa direto: nada
    daqui encosta nele. */
-const VERSAO = '1.2.1';
+const VERSAO = '1.4.1';
 const CACHE  = 'conselho-v' + VERSAO;
 const CASCA = ['./','./index.html','./manifest.webmanifest',
   './icon-192.png','./icon-512.png','./icon-maskable.png',
