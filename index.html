@@ -1232,6 +1232,108 @@ body[data-tema="palco"] #seloIc[data-ic]{border-radius:50%}
 body[data-tema="zaun"] #seloIc[data-ic]{width:62%;height:62%;border-radius:50%}
 #selo:has(#seloIc[data-ic]){font-size:0}
 
+/* =====================================================================
+   NOVIDADES 1.5 — itens da história, o palco e a estante
+   Tudo pelas variáveis do tema. As estrelas têm cor própria por tema
+   (--estrela-cor): ouro onde o tema tem ouro, âmbar em Zaun, amarelo de
+   lâmpada no Palco, branco de fio de lâmina no Espadachim.
+   ===================================================================== */
+:root{--estrela-cor:var(--ouro)}
+body[data-tema="palco"]{--estrela-cor:var(--amarelo)}
+body[data-tema="zaun"]{--estrela-cor:var(--ambar)}
+body[data-tema="espada"]{--estrela-cor:var(--estrela)}
+
+/* ---------- itens da história ---------- */
+.itens-hist .item-hist{align-items:center}
+.mochila-n:empty{display:none}
+.mochila-n{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:var(--raio-p);
+  border:1.5px dashed var(--contorno);color:var(--mute);font-size:12.5px;font-weight:800;
+  font-variant-numeric:tabular-nums}
+.item-hist.tenho .mochila-n{border-style:solid;border-color:var(--cor-eu);color:var(--cor-eu);
+  background:color-mix(in srgb,var(--cor-eu) 12%,transparent)}
+.item-hist .btn.mini{align-self:center;min-width:72px;text-align:center}
+.valendo{margin:2px 0 8px;padding:9px 11px;border-radius:var(--raio-p);
+  border:1px solid color-mix(in srgb,var(--cor-eu) 45%,transparent);
+  background:color-mix(in srgb,var(--cor-eu) 8%,transparent)}
+.valendo .lbl{margin-bottom:3px;color:var(--cor-eu)}
+.valendo-l{font-size:12.5px;line-height:1.6}
+.valendo-l b{font-weight:700}
+.valendo-l.mau{color:var(--ruim)}
+
+/* ---------- o palco: a piada dentro do canal ---------- */
+.msg.piada{max-width:94%}
+/* a bolha comum guarda as quebras de linha do texto; aqui só o texto da piada guarda */
+.piada-bolha{border-width:1.5px;padding:10px 12px 9px;white-space:normal}
+.piada-bolha .msg-txt{display:block;white-space:pre-wrap;font-size:15.5px;line-height:1.55}
+.piada-votos{display:flex;flex-wrap:wrap;gap:5px 7px;margin-top:9px}
+.voto{font-size:11.5px;line-height:1.3;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--gelo)}
+.voto.ri{background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:700}
+.voto.nao{border-style:dashed;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--ruim)}
+.voto.falta{border-style:dotted;color:var(--mute)}
+.piada-botoes{display:flex;gap:7px;margin-top:10px}
+.piada-botoes .btn.mini{flex:1 1 0;padding:9px 10px;font-size:13px;text-align:center}
+.piada-pe{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--mute);white-space:normal}
+.piada-pe.res b{color:var(--gelo)}
+.piada-pe.v-cheia b,.piada-pe.v-passou b{color:var(--ok)}
+.piada-pe.v-vaia b,.piada-pe.v-amarelo b{color:var(--ruim)}
+.palco-fixo{margin-top:12px;border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.palco-fixo .lbl{color:var(--c)}
+.palco-txt{font-size:15.5px;line-height:1.55;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.canal-evento{align-self:center;max-width:92%;margin:12px 0 4px;padding:7px 12px;border-radius:var(--raio-p);
+  text-align:center;font-size:12.5px;line-height:1.55;color:var(--gelo);
+  border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.palco-linha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;
+  padding:6px 9px;border-radius:var(--raio-p);font-size:12px;
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* a tabela de como a plateia decide */
+.vereditos{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.veredito{display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:1px;padding:7px 10px;
+  border-radius:var(--raio-p);border:1px solid var(--linha);font-size:12.5px;line-height:1.5}
+.veredito strong{grid-row:span 2;align-self:center;font-size:13px;min-width:94px}
+.veredito .regra{color:var(--gelo)}
+.veredito .efeito{color:var(--mute)}
+.veredito.v-cheia strong,.veredito.v-passou strong{color:var(--ok)}
+.veredito.v-amarelo strong,.veredito.v-vaia strong{color:var(--ruim)}
+.veredito.v-vazia strong{color:var(--mute)}
+
+/* ---------- estrelas ---------- */
+.estrelas-escolha{display:flex;gap:4px;margin:6px 0 2px}
+.estrela{flex:1 1 0;height:54px;font-size:30px;line-height:1;border-radius:var(--raio-p);cursor:pointer;
+  background:transparent;border:1px solid var(--contorno);color:var(--contorno);font-family:inherit;
+  transition:color .12s ease,transform .12s ease}
+.estrela.on{color:var(--estrela-cor);border-color:color-mix(in srgb,var(--estrela-cor) 55%,transparent);
+  background:color-mix(in srgb,var(--estrela-cor) 10%,transparent)}
+.estrela:active{transform:scale(.94)}
+.estrela:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.estrela-txt{font-size:12.5px;color:var(--mute);margin:4px 0 12px;min-height:1.5em}
+.estrelas{font-size:15px;letter-spacing:.06em;color:var(--estrela-cor);line-height:1.5}
+.estrelas-txt{margin-left:7px;font-size:11.5px;letter-spacing:0;color:var(--mute)}
+.estante-media{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:2px;
+  border-bottom:1px solid var(--linha);font-size:12.5px;color:var(--mute)}
+.estante-media .estrelas{font-size:18px}
+.estante-item .nota.citacao{margin-top:4px}
+
+/* ---------- cada tema ---------- */
+/* o Leitor: a piada vira recorte colado na página */
+body[data-tema="leitor"] .piada-bolha{background:var(--papel);box-shadow:0 1px 0 var(--fio),0 6px 14px rgba(16,40,62,.08)}
+body[data-tema="leitor"] .canal-evento{font-family:var(--serifa);background:var(--papel-2);border-color:var(--fio)}
+body[data-tema="leitor"] .valendo{background:var(--papel-2)}
+/* o Espadachim: tudo reto, o voto vira traço */
+body[data-tema="espada"] .voto{border-radius:0}
+body[data-tema="espada"] .piada-bolha{border-left-width:3px}
+/* o Palco: a piada ganha holofote */
+body[data-tema="palco"] .piada-bolha{border-width:2px;border-radius:18px 18px 18px 5px;
+  background:radial-gradient(120% 90% at 50% -20%,rgba(255,224,102,.20),transparent 62%),color-mix(in srgb,var(--c) 12%,var(--deep))}
+body[data-tema="palco"] .msg.piada.eu .piada-bolha{border-radius:18px 18px 5px 18px}
+body[data-tema="palco"] .palco-fixo{background:radial-gradient(110% 80% at 50% -10%,rgba(255,224,102,.18),transparent 60%),var(--glass)}
+/* Zaun: o voto é um registro de terminal */
+body[data-tema="zaun"] .voto{border-radius:0;font-family:var(--mono);font-size:11px}
+body[data-tema="zaun"] .canal-evento{font-family:var(--mono);font-size:11.5px}
+
+@media (prefers-reduced-motion: reduce){ .estrela{transition:none} }
+
 /* quem pediu menos movimento no celular não ganha página virando nem tela quicando */
 @media (prefers-reduced-motion:reduce){
   #estrelas,#aura,#capa .anel{animation:none !important}
@@ -1381,7 +1483,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.4.1';
+const VERSAO = '1.5.0';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -1486,13 +1588,13 @@ const EQUIP = {
     auge:'Nada Te Alcança',
     pecas:[
       {id:'marcador', n:'Marcador', c:120, b:{xp:0.05},
-       d:'Deixa a página aberta onde você parou. Nada que você já leu te pega de surpresa.'},
-      {id:'faca', n:'Faca de Cozinha', c:300, b:{pena:0.15},
-       d:'Não é uma arma lendária. É a que estava na mão quando o cenário começou.'},
-      {id:'fio', n:'Fio de Aço', c:650, b:{moeda:0.25},
-       d:'Puxa o que está longe para perto. Inclusive o que ainda não aconteceu.'},
-      {id:'manto', n:'Manto do Rei Demônio da Salvação', c:1200, b:{xp:0.10, pena:0.10},
-       d:'Quem veste isso não está aqui para ser salvo.'},
+       d:'A habilidade que abre a página de outro personagem e pega emprestado o que ele sabe fazer.'},
+      {id:'faca', n:'Fé Quebrada', c:300, b:{pena:0.15},
+       d:'Uma espada de grau D partida ao meio, trocada na Bolsa do Dokkaebi. Corta pouco e quebra fácil, e foi a primeira lâmina de verdade dele.'},
+      {id:'fio', n:'O Celular do Metrô', c:650, b:{moeda:0.25},
+       d:'Foi nele, no vagão, que ele leu os 3.149 capítulos de Três Maneiras de Sobreviver ao Apocalipse.'},
+      {id:'manto', n:'Fé Inquebrável', c:1200, b:{xp:0.10, pena:0.10},
+       d:'A relíquia do herói Kaizenix. Saiu da Caixa de Item Aleatório quando a Fé Quebrada entrou junto com o núcleo de um demônio de 7º grau. Vira lâmina de fogo, de trevas ou divina.'},
       {id:'parede', n:'A Quarta Parede', c:2000, rota:4, b:{parede:true, auge:true},
        d:'Ela não te protege porque gosta de você. Protege porque já leu o final.'}
     ]
@@ -1516,15 +1618,15 @@ const EQUIP = {
     auge:'A Piada Perfeita',
     pecas:[
       {id:'microfone', n:'Microfone', c:120, b:{piada:0.05},
-       d:'O objeto mais perigoso que ele já segurou.'},
-      {id:'terno', n:'Terno de Palco', c:300, b:{moeda:0.25},
-       d:'Brilhante demais para ser levado a sério. É o ponto.'},
-      {id:'holofote', n:'Holofote', c:650, b:{piada:0.08},
-       d:'A luz escolhe quem vai ser engraçado. Hoje escolheu você.'},
+       d:'Antes do Jogo do Abate eram só ele, o microfone e uma plateia que não ria.'},
+      {id:'terno', n:'Terno e Gravata Xadrez', c:300, b:{moeda:0.25},
+       d:'O figurino de comediante profissional, de antes do Kenjaku mexer na cabeça dele.'},
+      {id:'holofote', n:'Fantasia de Super-Herói', c:650, b:{piada:0.08},
+       d:'O collant azul com o cinto de carinha sorrindo: a roupa do primeiro herói que o fez rir até chorar. Foi com ela que ele entrou no Jogo do Abate.'},
       {id:'plateia', n:'A Plateia', c:1200, b:{xp:0.12, piada:0.05},
-       d:'Sozinho ele é um cara estranho. Com plateia, ele é uma técnica.'},
-      {id:'absoluta', n:'Comédia Absoluta', c:2000, rota:4, b:{auge:true, piada:0.12},
-       d:'A piada deixa de precisar de graça. Rir cancela a cobrança do dia.'}
+       d:'Sozinho ele é um cara estranho. Com plateia, ele é uma técnica. Contra o Kenjaku a plateia era imaginária, e funcionou do mesmo jeito.'},
+      {id:'absoluta', n:'Comediante', c:2000, rota:4, b:{auge:true, piada:0.12},
+       d:'A técnica inata dele: o que ele acha engraçado vira real. O narrador avisou que ela podia rivalizar com a do Gojo.'}
     ]
   },
   ekko: {
@@ -1543,6 +1645,140 @@ const EQUIP = {
     ]
   }
 };
+
+/* =====================================================================
+   ITENS DA HISTÓRIA
+   Seis por assento, todos tirados da história do personagem. Diferente do
+   equipamento, item não fica somando bônus para sempre: vai para a mochila
+   (no máximo 3 de cada) e se usa uma vez. 'ef' diz o que ele faz — a mesma
+   língua para os quatro, explicada em EFEITOS:
+     xpDia         XP a mais até o fim do dia ('v': 0.25 ou 1 = dobro)
+     moedaDia      moedas em dobro até o fim do dia
+     seqGuarda     fica guardado; segura a sequência no primeiro dia em branco
+     escudo        fica guardado; anula a próxima cobrança inteira
+     cura          devolve metade do que a última cobrança levou
+     focoDobro     fica guardado; o próximo bloco de foco paga em dobro
+     diariaDobro   a diária de hoje paga em dobro
+     sorte         fica guardado; a próxima tarefa vira piada (Takaba)
+     piadaSalva    fica guardado; no próximo julgamento, um "não ri" vira "ri" (Takaba)
+     plateiaVolta  desfaz o castigo da vaia (Takaba)
+     carga         uma carga do Z-Drive na hora (Ekko)
+     nadaAconteceu recarrega o Nada Aconteceu (Zoro)
+     aleatorio     sai um dos outros itens da mesma loja (Dokja)
+   ===================================================================== */
+const ITENS_MAX = 3;
+const ITENS = {
+  dokja: {titulo:'Bolsa do Dokkaebi',
+    nota:'A loja dos cenários, onde tudo se paga em moeda. Tudo aqui saiu da história do Kim Dokja.',
+    itens:[
+      {id:'espinha', n:'Espada de Espinha de Rato', c:120, ef:'xpDia', v:0.25,
+       d:'Antes de qualquer relíquia, uma espada feita da espinha de um rato-terrestre. Feia e frágil, mas cortou.'},
+      {id:'gafanhoto', n:'Gafanhoto', c:150, ef:'seqGuarda',
+       d:'O primeiro cenário, no metrô, cobrava uma vida. Ele pagou com um gafanhoto tirado de uma rede de insetos.'},
+      {id:'bihyung', n:'Contrato com o Bihyung', c:160, ef:'moedaDia',
+       d:'O acordo com o dokkaebi: ele traz audiência para o canal, e as constelações assistem e patrocinam em moeda.'},
+      {id:'caixa', n:'Caixa de Item Aleatório', c:180, ef:'aleatorio',
+       d:'Foi dela que saiu a Fé Inquebrável. Você põe o que tem e torce.'},
+      {id:'ellain', n:'Essência da Floresta de Ellain', c:200, ef:'cura',
+       d:'A essência da floresta de Ellain, guardada para depois de um golpe.'},
+      {id:'ictiossauro', n:'Núcleo do Ictiossauro', c:420, ef:'xpDia', v:1,
+       d:'Ele passou dias dentro do estômago de um ictiossauro no rio Han, até o monstro cair. Saiu de lá com o núcleo.'}
+    ]},
+  zoro: {titulo:'Do East Blue a Wano',
+    nota:'O que passou pelas mãos do Zoro, de Shells Town até Wano.',
+    itens:[
+      {id:'onigiri', n:'Onigiri da Rika', c:120, ef:'seqGuarda',
+       d:'Feito pela Rika com açúcar em vez de sal e pisado pelo Helmeppo. Ele comeu tudo e mandou dizer que estava gostoso.'},
+      {id:'halteres', n:'Halteres', c:150, ef:'diariaDobro',
+       d:'Os pesos gigantes com que ele treina no convés enquanto o resto do bando dorme.'},
+      {id:'cartaz', n:'Cartaz de Procurado', c:160, ef:'moedaDia',
+       d:'60 milhões de berries depois de Arlong Park. 1 bilhão e 111 milhões depois de Wano.'},
+      {id:'sake', n:'Saquê', c:180, ef:'cura',
+       d:'Ele bebe para comemorar, para esperar e, segundo ele, para sarar. O Chopper discorda.'},
+      {id:'yubashiri', n:'Yubashiri', c:200, ef:'focoDobro',
+       d:'A espada leve e rápida que ganhou em Loguetown. Virou ferrugem nas mãos do Shu, em Enies Lobby.'},
+      {id:'shusui', n:'Shusui', c:350, ef:'nadaAconteceu',
+       d:'A lâmina negra do Ryuma, ganha em Thriller Bark e devolvida em Wano, em troca da Enma.'}
+    ]},
+  takaba: {titulo:'Camarim',
+    nota:'O que sobrou do Jogo do Abate e dos palcos. Tudo aqui é da história do Takaba.',
+    itens:[
+      {id:'narrador', n:'A Palavra do Narrador', c:120, ef:'xpDia', v:0.25,
+       d:'O narrador avisou que a técnica dele podia rivalizar com a do Gojo. Ele nunca ficou sabendo.'},
+      {id:'cinto', n:'Cinto do Sorriso', c:150, ef:'sorte',
+       d:'O cinto de carinha sorrindo da fantasia de herói. Quem olha para ele já está meio rindo.'},
+      {id:'zero', n:'Zero Pontos', c:150, ef:'seqGuarda',
+       d:'No Jogo do Abate ele nunca saiu dos zero pontos, e continuou jogando do mesmo jeito.'},
+      {id:'parceiro', n:'Parceiro Novo', c:150, ef:'plateiaVolta',
+       d:'Depois de tudo, ele voltou aos palcos com um parceiro novo, de franja parecida com a do Geto.'},
+      {id:'kogane', n:'Kogane', c:300, ef:'escudo',
+       d:'O shikigami que anuncia as regras do Jogo do Abate. Com 100 pontos, ele aceita uma regra nova; aqui, aceita moeda.'},
+      {id:'kenjaku', n:'Kenjaku de Escada', c:350, ef:'piadaSalva',
+       d:'No duelo de stand-up de Shinjuku, até o Kenjaku entrou no número dele.'}
+    ]},
+  ekko: {titulo:'Esconderijo dos Firelights',
+    nota:'Peças de Zaun, do Benzo e do outro mundo. Tudo aqui é da história do Ekko.',
+    itens:[
+      {id:'arvore', n:'A Árvore dos Firelights', c:150, ef:'seqGuarda',
+       d:'Uma das pouquíssimas árvores de Zaun. Os Firelights fizeram o esconderijo em volta dela.'},
+      {id:'benzo', n:'Loja de Penhores do Benzo', c:160, ef:'moedaDia',
+       d:'Onde ele cresceu ajudando o Benzo, e ouvindo atrás da porta o que não devia.'},
+      {id:'ponteiro', n:'Ponteiro da Torre do Relógio', c:200, ef:'focoDobro',
+       d:'O ponteiro de uma torre de relógio, virado arma na mão dele.'},
+      {id:'fumaca', n:'Granada de Fumaça', c:300, ef:'escudo',
+       d:'Os Firelights somem na fumaça antes do golpe chegar.'},
+      {id:'runa', n:'Runa de Aceleração', c:350, ef:'carga',
+       d:'A runa do Jayce, invertida. Foi assim que o tempo começou a voltar.'},
+      {id:'heimer', n:'A Oficina do Heimerdinger', c:420, ef:'xpDia', v:1,
+       d:'No outro mundo, o Heimerdinger, a Powder e ele construíram o Z-Drive juntos.'}
+    ]}
+};
+/* o que cada efeito faz, no curto (etiqueta) e no longo (folha do item) */
+const EFEITOS = {
+  xpDia:        {curto:it => it.v >= 1 ? 'XP em dobro hoje' : `+${Math.round(it.v*100)}% XP hoje`,
+                 longo:it => it.v >= 1 ? 'Até o fim do dia, todo XP que você ganhar vem em dobro.'
+                                       : `Até o fim do dia, todo XP que você ganhar vem ${Math.round(it.v*100)}% maior.`},
+  moedaDia:     {curto:() => 'moedas em dobro hoje', longo:() => 'Até o fim do dia, toda moeda que você ganhar vem em dobro.'},
+  seqGuarda:    {curto:() => 'segura a sequência', longo:() => 'Fica guardado. No primeiro dia que passar em branco, a sua sequência não zera.'},
+  escudo:       {curto:() => 'anula uma cobrança', longo:() => 'Fica guardado. A próxima cobrança, de diária ou de meta vencida, não tira nada: nem XP, nem sequência.'},
+  cura:         {curto:() => 'devolve meia cobrança', longo:() => 'Devolve metade do XP e das moedas que a última cobrança levou.'},
+  focoDobro:    {curto:() => 'próximo foco em dobro', longo:() => 'Fica guardado. O próximo bloco de foco que você fechar paga o dobro de XP.'},
+  diariaDobro:  {curto:() => 'diária de hoje em dobro', longo:() => 'Se você cumprir a diária hoje, ela paga o dobro de XP.'},
+  sorte:        {curto:() => 'próxima tarefa vira piada', longo:() => 'Fica guardado. A próxima coisa que te der XP vira piada com certeza: dobra, às vezes triplica.'},
+  piadaSalva:   {curto:() => 'salva uma piada', longo:() => 'Fica guardado. No próximo julgamento de piada, um "não ri" conta como "ri".'},
+  plateiaVolta: {curto:() => 'desfaz a vaia', longo:() => 'Depois de uma vaia, a plateia volta: a chance de virar piada volta na hora.'},
+  carga:        {curto:() => '+1 carga do Z-Drive', longo:() => 'Uma carga do Z-Drive na hora, se ainda couber.'},
+  nadaAconteceu:{curto:() => 'recarrega o Nada Aconteceu', longo:() => 'O Nada Aconteceu fica pronto de novo na hora.'},
+  aleatorio:    {curto:() => 'sai um item sorteado', longo:() => 'Abre na hora e sai um dos outros itens da Bolsa para a sua mochila. O Núcleo do Ictiossauro é o mais raro.'}
+};
+
+/* =====================================================================
+   A PIADA NO PALCO (Takaba)
+   Com o servidor ligado, Isso Foi Engraçado não se decide sozinho: a piada vai
+   para o Canal e os outros três julgam. Quem conta não vota na própria piada,
+   então são três votos e não há empate de dois a dois.
+   ===================================================================== */
+const PIADA_HORAS = 24;
+const PIADA_TAMANHO = 400;
+const PIADA_VAIA_XP = 60;
+const JUIZES = Object.keys(PESSOAS).filter(k => k !== 'takaba');
+const VEREDITOS = {
+  cheia:   {n:'Casa cheia',    regra:'os três riram',
+            efeito:'A cobrança some e a piada paga o dobro de XP.'},
+  passou:  {n:'Passou',        regra:'a maioria de quem votou riu',
+            efeito:'A cobrança some e a piada vira XP.'},
+  amarelo: {n:'Riso amarelo',  regra:'empate, ou só um riu',
+            efeito:'A cobrança continua lá. Ninguém ganha nada.'},
+  vaia:    {n:'Vaia',          regra:'dois ou três votaram e ninguém riu',
+            efeito:`A cobrança continua, você perde ${PIADA_VAIA_XP} XP e a plateia vai embora por 24 horas: nada vira piada nesse tempo.`},
+  vazia:   {n:'Plateia vazia', regra:'ninguém votou em 24 horas',
+            efeito:'A cobrança continua lá, e só.'}
+};
+const ORDEM_VEREDITOS = ['cheia', 'passou', 'amarelo', 'vaia', 'vazia'];
+
+/* estrelas de uma obra concluída */
+const ESTRELAS_TXT = ['', 'Não recomendo', 'Fraca', 'Boa', 'Muito boa', 'Obra-prima'];
+const ESTANTE_MAX = 60;
 
 /* gravidade dos maus hábitos — o mesmo vocabulário do Sistema */
 const PESOS = {leve:{n:'Leve', xp:40}, medio:{n:'Médio', xp:90}, pesado:{n:'Pesado', xp:180}};
@@ -1633,8 +1869,27 @@ const FALAS = {
     + `O conselho registra a recusa. Uma justificativa honesta não é uma falha.」`,
   concluiu: (quem,t) => `「'${quem}' concluiu a obra indicada.\n\n${t}\n\n`
     + `A experiência foi trocada. O conselho avança junto.」`,
-  veredito: (quem,t,n) => `「'${quem}' concluiu a obra que você indicou.\n\n${t}\n\n`
-    + (n ? `Veredito: ${n}\n\n` : '') + `A experiência foi trocada. O conselho avança junto.」`,
+  veredito: (quem,t,n,e,d) => `「'${quem}' concluiu a obra que você indicou.\n\n${t}\n`
+    + (e ? `${estrelasDe(e)} · ${ESTRELAS_TXT[e]}${d != null && d >= 0 ? ` · ${textoDias(d)}` : ''}\n` : '')
+    + (n ? `\n“${n}”\n` : '') + `\nA experiência foi trocada. O conselho avança junto.」`,
+  concluiuNota: (p,r) => `「'${p.constelacao}' ${r.pessoal ? 'terminou' : 'concluiu'} uma obra.\n\n${r.o.titulo}\n`
+    + `${estrelasDe(r.e)} · ${ESTRELAS_TXT[r.e]}`
+    + (r.dias != null ? `\n${r.pessoal ? 'Desde que começou a acompanhar' : 'Desde que aceitou'}: ${textoDias(r.dias)}.` : '')
+    + (r.xp ? `\n\n+${r.xp} XP registrados.` : '')
+    + `\n\nA nota fica na sua estante, e o conselho vê.」`,
+  escudo: (item, alvo) => `「Uma cobrança chegou e não encontrou ninguém.\n\n${item} anulou ${alvo}: `
+    + `nem XP, nem sequência saíram do lugar.」`,
+  sequenciaSalva: (item, n) => `「Um dia passou em branco.\n\n${item} segurou a sua sequência: `
+    + `${n} ${n === 1 ? 'dia' : 'dias'}, intactos.」`,
+  itemUsado: (p, it, txt) => `「'${p.constelacao}' usou ${it.n}.\n\n${txt}」`,
+  palcoSubiu: p => `「A piada subiu ao palco.\n\n“${p.texto}”\n\n`
+    + `${JUIZES.map(k => PESSOAS[k].real).join(', ').replace(/, ([^,]*)$/, ' e $1')} têm ${PIADA_HORAS} horas para julgar. `
+    + `A cobrança fica reservada até o veredito.」`,
+  vereditoPiada: p => { const r = p.res, v = VEREDITOS[r.cod];
+    return `「A plateia decidiu.\n\n“${p.texto}”\n\n${v.n}: ${r.ri} ${r.ri === 1 ? 'riu' : 'riram'}, `
+      + `${r.nao} não.${r.salva ? ` (${nomeItem(r.salva)} segurou um "não ri".)` : ''}\n\n${v.efeito}`
+      + (r.perdoada ? '\n\nNo auge, a vaia não castiga: ficou só o riso amarelo.' : '')
+      + (r.xp ? `\n\n+${r.xp} XP registrados.` : '') + '」'; },
   aceitou: (quem,t) => `「'${quem}' aceitou a obra indicada.\n\n${t}\n\n`
     + `A história começou a ser acompanhada.」`,
   penalidade: n => `「O Fluxo de Estrelas cobra o que foi prometido.\n\n`
@@ -1694,7 +1949,19 @@ const PD_ACOES = [
   'checa uma ficha invisível. "seus atributos estão… existindo."',
   'olha pra sua barra de XP como quem olha pro medidor de vida num boss fight.',
   'ajeita a coroa. "sim, eu tenho uma coroa. não, você não pode usar."',
-  'faz cara de quem vai chorar. Depois ri. "peguei você."'
+  'faz cara de quem vai chorar. Depois ri. "peguei você."',
+  'dobra a ponta da página onde você está. "pra não se perder. de novo."',
+  'conta as moedas do seu bolso sem pedir licença.',
+  'cola um post-it na sua testa escrito "protagonista (em teste)".',
+  'some atrás de um parágrafo e reaparece no próximo, mais perto.',
+  'segura a respiração esperando o próximo capítulo. O seu.',
+  'risca uma palavra sua e escreve outra melhor por cima. Não mostra qual.',
+  'empilha os outros três assentos como livros que ela já leu.',
+  'tira uma moeda de trás da sua orelha. "truque de dokkaebi. aprendi com o Bihyung."',
+  'aumenta a fonte do mundo para ficar mais fácil de você ler.',
+  'anota a data de hoje numa margem que ninguém mais vê.',
+  'vira de costas, ofendida com alguma coisa que você ainda não fez.',
+  'olha para você por cima de uns óculos que ela não usa.'
 ];
 const PD_DIZ = [
   'diz: "não é o meu melhor trabalho, mas você também não é."',
@@ -1718,7 +1985,21 @@ const PD_DIZ = [
   'diz: "tô de olho. sempre. isso é fofo ou assustador? escolhe você."',
   'diz: "conquista desbloqueada: existir mais um dia. vale zero pontos e tudo."',
   'diz: "eu poderia te deixar. mas aí quem ia ler as suas coisas?"',
-  'diz: "modo difícil? você já vive nele. eu só narro."'
+  'diz: "modo difícil? você já vive nele. eu só narro."',
+  'diz: "você lê devagar. eu gosto. dura mais."',
+  'diz: "o Yoo Joonghyuk regrediu mais de mil vezes. você só precisa não desistir uma."',
+  'diz: "o tls123 escreveu três mil capítulos. você consegue escrever um dia decente."',
+  'diz: "eu sou uma parede. parede não tem ciúme. parede tem vigilância."',
+  'diz: "as constelações querem drama. eu quero que você durma cedo. cada uma com o seu patrocínio."',
+  'diz: "eu não leio o canal. eu leio quem lê o canal."',
+  'diz: "você ganhou moeda hoje? ótimo. o dokkaebi ganhou audiência. todo mundo sai feliz."',
+  'diz: "esse é o capítulo em que nada acontece e tudo muda. confia."',
+  'diz: "eu tenho mil páginas de você. umas trezentas são você reclamando."',
+  'diz: "você não é o protagonista. você é o leitor. é melhor: o leitor sobrevive."',
+  'diz: "se perguntarem quem eu sou, diz que eu sou a parte que segura o resto."',
+  'diz: "eu vi o final. não vou contar. tá, uma dica: você está nele."',
+  'diz: "os outros têm plateia, espada e relógio. você tem eu. empate técnico? não."',
+  'diz: "anota aí: hoje eu fui gentil. não espera isso de novo antes de quinta."'
 ];
 const PD_NOTIF = [
   'diz: "hm. anotado no capítulo de hoje."',
@@ -1738,7 +2019,15 @@ const PD_NOTIF = [
   'diz: "guardei. vai ser importante depois."',
   'diz: "isso aqui rendia um capítulo inteiro."',
   'bate palmas duas vezes. Só duas.',
-  'diz: "parabéns. agora faça de novo amanhã."'
+  'diz: "parabéns. agora faça de novo amanhã."',
+  'diz: "o Fluxo de Estrelas aprovou. eu também. nessa ordem, pra ninguém se achar."',
+  'carimba "lido" na mensagem antes de você terminar de ler.',
+  'diz: "notificação nova. a sua vida tem mais episódio que muito anime."',
+  'diz: "hm. vou fingir surpresa. ó."',
+  'grifa a notícia de amarelo. "cai na prova."',
+  'diz: "isso aqui é cena pós-créditos. fica até o fim."',
+  'diz: "o Bihyung ia adorar transmitir isso."',
+  'diz: "boa. agora larga o celular. menos eu. eu fico."'
 ];
 const PD_VOLTA = [
   'diz: "voltou com mais comi— quero dizer, histórias?"',
@@ -1760,17 +2049,40 @@ const PD_VOLTA = [
   'diz: "olha quem apareceu. o meu personagem preferido."',
   'diz: "você tem cara de quem leu alguma coisa sem me contar."',
   'diz: "se você sumir de novo, eu começo a escrever a minha própria versão de você. brincadeira. talvez."',
-  'diz: "senta aí. hoje eu estou de bom humor e isso é raro o suficiente pra aproveitar."'
+  'diz: "senta aí. hoje eu estou de bom humor e isso é raro o suficiente pra aproveitar."',
+  'diz: "o capítulo ficou parado esperando você. eu fiquei também. por acaso."',
+  'diz: "voltou. vou fingir que não reorganizei a estante inteira enquanto você não vinha."',
+  'diz: "você saiu no meio da frase. eu terminei por você. ficou melhor."',
+  'levanta os olhos de outra história. "ah. a minha favorita voltou."',
+  'diz: "o Fluxo de Estrelas perguntou de você. eu disse que você estava ocupado sendo interessante."',
+  'diz: "quanto tempo. dezoito páginas, no meu relógio."',
+  'diz: "guardei o seu lugar. botei a mão em cima. ninguém sentou."',
+  'diz: "você voltou bem na parte boa. eu sempre deixo a parte boa pra quando você volta."',
+  'diz: "eu não estava esperando. eu estava lendo de pé, perto da porta, por coincidência."',
+  'diz: "se demorasse mais eu ia começar a narrar a sua ausência. ia ficar bonito e triste."'
 ];
 const PD_DORME = [
   'diz: "cansei de te proteger o tempo todo. agora se vira enquanto eu durmo."',
   'diz: "hoje não. estou lendo outra coisa."',
-  'diz: "acorda sozinho hoje. eu preciso de um capítulo de silêncio."'
+  'diz: "acorda sozinho hoje. eu preciso de um capítulo de silêncio."',
+  'diz: "fecha a página devagar. eu durmo leve."',
+  'diz: "hoje você é o narrador. tenta não estragar."',
+  'boceja até as folhas caírem. "me acorda se o mundo acabar. de novo."',
+  'diz: "não é abandono. é intervalo comercial."',
+  'diz: "li demais ontem. olho pesado, história pesada."',
+  'encosta na margem e some no branco do papel.',
+  'diz: "boa noite. sim, de dia. parede tem fuso próprio."'
 ];
 const PD_ACORDA = [
   'volta sem pedir desculpa.',
   'diz: "dormi bem. você não, pelo visto."',
-  'diz: "voltei. não se acostume com o meu bom humor."'
+  'diz: "voltei. não se acostume com o meu bom humor."',
+  'diz: "dormi o quê, um capítulo? você mudou alguma coisa. mudou. eu vi."',
+  'se espreguiça e derruba duas páginas. "voltei. sentiu falta? não responde, eu sei."',
+  'diz: "sonhei com o Sonho Mais Antigo. ele mandou lembrança."',
+  'diz: "acordei. quem mexeu na minha margem?"',
+  'diz: "o dia sem mim foi bom? mente pra mim, vai."',
+  'diz: "pronto. pode voltar a ter medo de cobrança. eu tô aqui."'
 ];
 const PD_CORTES = [
   'não. isso não te alcança.',
@@ -1779,7 +2091,13 @@ const PD_CORTES = [
   'já vi esse capítulo. não vale o susto.',
   'estou entre você e isso. como sempre estive.',
   'o Fluxo escreveu. eu risquei.',
-  'você não precisa sentir para entender.'
+  'você não precisa sentir para entender.',
+  'isso fica fora da página.',
+  'nesse capítulo, você não leva esse golpe.',
+  'risca. próxima linha.',
+  'eu escrevi "não" na frente disso.',
+  'cobrança devolvida ao remetente.',
+  'o Fluxo que lute.'
 ];
 const PD_OPINIOES = [
   'você está indo bem. não se acostume.',
@@ -1788,7 +2106,15 @@ const PD_OPINIOES = [
   'para de me olhar e vai fazer alguma coisa.',
   'estou de bom humor hoje. aproveita.',
   'eu não sirvo pra te dar razão. sirvo pra você continuar.',
-  'quatro assentos. três te olham. um te lê.'
+  'quatro assentos. três te olham. um te lê.',
+  'hoje tem cara de capítulo de virada.',
+  'você está a um hábito de ser insuportável de tão bom.',
+  'menos tela, mais página. eu sei que eu moro numa tela. é diferente.',
+  'o conselho anda quieto. puxa assunto no canal. eu deixo.',
+  'você leu alguma coisa boa essa semana? se não leu, escolhe direito.',
+  'tem uma meta sua me olhando torto.',
+  'confia no processo. eu li o processo. ele dá certo.',
+  'hoje eu torço por você. amanhã eu volto a fingir que não.'
 ];
 const PD_CIUME = [
   'aparece na frente dos assentos antes de você terminar de abrir. "o que é isso?"',
@@ -1800,7 +2126,13 @@ const PD_CIUME = [
   'diz: "eles têm três parágrafos de história cada. eu tenho você inteiro."',
   'diz: "some daqui, você. estou falando com as constelações, não com ele."',
   'diz: "eu deixo você olhar porque eu sei que você volta."',
-  'diz: "três constelações te observam. eu te leio. tem diferença."'
+  'diz: "três constelações te observam. eu te leio. tem diferença."',
+  'diz: "o Vinícius contou piada de novo? eu conto melhor. eu só não conto."',
+  'diz: "o Yago tem três espadas. eu tenho você. ganhei."',
+  'diz: "o relógio do Gustavo volta no tempo. eu não preciso voltar. eu já estava lá."',
+  'fica entre você e os outros cartões, de braços cruzados.',
+  'diz: "pode elogiar eles no canal. em voz alta. eu escuto em voz baixa."',
+  'diz: "eles te leem pelo mural. eu te leio por dentro. tem diferença, e é enorme."'
 ];
 
 /* o que ela diz de cada coisa que acontece — a chave é o nome do acontecimento */
@@ -1812,31 +2144,47 @@ const VOZ_PAREDE = {
     'diz: "seu corpo tá ficando legal… foi mal, quis dizer nosso corpo."',
     'diz: "bonitinho quando você cumpre."',
     'diz: "não vou elogiar duas vezes. aproveita essa."',
-    'diz: "eu vi. eu vejo tudo. continua."'
+    'diz: "eu vi. eu vejo tudo. continua."',
+    'diz: "mais uma linha boa na sua ficha. eu tô colecionando."',
+    'diz: "isso aí. o corpo agradece, eu anoto."',
+    'diz: "olha o personagem evoluindo. a janela de status até piscou."',
+    'marca um tique na margem e desenha uma estrelinha do lado. "não conta pra ninguém."'
   ],
   recaida: [
     'diz: "sério? de novo? p***."',
     'diz: "eu li esse capítulo antes. o final é ruim."',
     'diz: "tudo bem. reescreve amanhã. mas reescreve."',
     'diz: "eu não vou brigar. vou só anotar. em letra grande."',
-    'diz: "você é melhor que isso e a gente sabe."'
+    'diz: "você é melhor que isso e a gente sabe."',
+    'diz: "não vou escrever isso em negrito. só em itálico. dói menos."',
+    'diz: "capítulo ruim não estraga livro bom. estraga se você parar nele."',
+    'fecha os olhos, conta até três e abre. "pronto. passou. levanta."'
   ],
   diaria: [
     'diz: "diária fechada. bom garoto."',
     'diz: "olha só, cumpriu tudo. quem é você e o que fez com o meu leitor?"',
-    'diz: "isso aí. amanhã de novo, e depois de novo."'
+    'diz: "isso aí. amanhã de novo, e depois de novo."',
+    'diz: "fechou a diária antes de eu terminar de reclamar. mal-educado. gostei."',
+    'diz: "isso. nem o Yoo Joonghyuk treina com essa cara de sono."',
+    'aplaude com a ponta dos dedos. "a diária é sua. a vitória é minha também."'
   ],
   perfeito: [
     'fecha o dia e escreve o resumo em uma linha só.',
     'diz: "capítulo encerrado. o próximo começa em algumas horas."',
     'diz: "dormir também faz parte da história. vai."',
-    'diz: "hoje rendeu. não fala pra ninguém que eu falei isso."'
+    'diz: "hoje rendeu. não fala pra ninguém que eu falei isso."',
+    'diz: "dia perfeito. vou emoldurar essa página."',
+    'diz: "olha isso. nenhum buraco no capítulo. quem é você?"',
+    'escreve FIM no rodapé do dia e sorri. "até amanhã, leitor."'
   ],
   compra: [
     'diz: "gastou. bom. dinheiro parado é personagem parado."',
     'diz: "essa recompensa é boa. eu aprovaria num capítulo."',
     'diz: "compra. você merece. eu disse isso em voz alta? esquece."',
-    'diz: "eu ia julgar, mas na real eu também queria."'
+    'diz: "eu ia julgar, mas na real eu também queria."',
+    'diz: "a Bolsa do Dokkaebi agradece. o Bihyung também. eu, nem tanto."',
+    'diz: "moeda gasta é história comprada. sabe gastar."',
+    'confere uma nota fiscal invisível. "tá certo. pode levar."'
   ],
   fechou: [
     'se fecha por inteiro. As folhas param de tremer.',
@@ -1846,7 +2194,10 @@ const VOZ_PAREDE = {
   cobranca: [
     'diz: "passou um pouco. eu segurei o resto. de nada."',
     'lê a cobrança, dobra a folha no meio e te entrega só a metade de baixo.',
-    'diz: "doeu? devia doer mais. eu que não deixei."'
+    'diz: "doeu? devia doer mais. eu que não deixei."',
+    'diz: "o Fluxo cobrou. eu negociei. você pagou menos. não me agradece."',
+    'diz: "dói porque importa. se não importasse, eu nem acordava."',
+    'olha a cobrança, olha para você. "da próxima, a gente chega antes dela."'
   ],
   novo_habito: [
     'diz: "hábito novo. eu vou cobrar todo santo dia, você sabe disso, né?"',
@@ -1874,7 +2225,9 @@ const VOZ_PAREDE = {
     'lê a meta que você escreveu e diz: "anotei. vou cobrar."',
     'diz: "gostei do título. o resto vai depender de você."',
     'diz: "ah, uma promessa nova. adoro quando você promete."',
-    'diz: "essa aí é grande. tem certeza? tem? tá, eu confio."'
+    'diz: "essa aí é grande. tem certeza? tem? tá, eu confio."',
+    'diz: "prazo anotado. eu tenho memória de parede: não esqueço nada."',
+    'diz: "promessa nova na estante. vou tirar o pó dela todo dia."'
   ],
   meta_apaga: [
     'diz: "apagou. tudo bem, eu vi mesmo assim."',
@@ -1884,7 +2237,9 @@ const VOZ_PAREDE = {
   meta_feita: [
     'risca a meta com uma linha só, reta. "assim que se faz."',
     'diz: "prometeu e cumpriu. raro. gostei."',
-    'diz: "uma a menos no meu rodapé. eu até sinto falta de cobrar."'
+    'diz: "uma a menos no meu rodapé. eu até sinto falta de cobrar."',
+    'diz: "cumpriu antes do prazo? vou contar pro conselho. em voz baixa."',
+    'diz: "promessa paga. é o tipo de dívida que eu gosto de ver quitada."'
   ],
   poder: [
     'estala os dedos. "olha e aprende."',
@@ -1892,70 +2247,89 @@ const VOZ_PAREDE = {
     'diz: "vou usar. e depois você me paga com um capítulo. dos bons."',
     'diz: "presta atenção nessa parte. é a minha cena."',
     'diz: "isso vai custar. não agora. mas vai."',
-    'diz: "tá aí. e não me agradece, me lê."'
+    'diz: "tá aí. e não me agradece, me lê."',
+    'diz: "ler adiante é coisa nossa. ninguém mais nesse app faz isso."',
+    'diz: "você antecipou. o futuro é meu território. eu te empresto."'
   ],
   obra_tela: [
     'diz: "adaptação. eu não julgo. (julgo.)"',
     'diz: "assistiu tudo. eu vi junto, por cima do seu ombro."',
     'diz: "você sabe que o original é melhor, né? eu sei. eu li."',
-    'diz: "final bom ou final que acabou? tem diferença."'
+    'diz: "final bom ou final que acabou? tem diferença."',
+    'diz: "acabou o anime. agora lê o original, que é onde eu moro."',
+    'diz: "trilha sonora boa. o roteiro, a gente conversa."'
   ],
   obra_papel: [
     'aplaude de verdade. "terminou. isso é raro em você."',
     'diz: "final bom ou final que acabou? tem diferença."',
     'diz: "o painel da página dupla salvou essa. anotei."',
     'diz: "livro fechado. respira. agora começa outro."',
-    'diz: "você terminou. eu vi o momento em que quase largou."'
+    'diz: "você terminou. eu vi o momento em que quase largou."',
+    'diz: "última página. sempre dá um vazio, né? é só eu ficar mais perto."',
+    'diz: "terminou. a história continua em você agora. é assim que funciona."'
   ],
   indicaram: [
     'lê a indicação antes de você. "essa eu já li. vai fundo."',
     'diz: "indicaram uma história pra você. eu vou junto. eu sempre vou."',
-    'diz: "alguém escolheu uma história pensando em você. eu fiz isso primeiro, só pra constar."'
+    'diz: "alguém escolheu uma história pensando em você. eu fiz isso primeiro, só pra constar."',
+    'diz: "trouxeram história nova. eu vou ler junto e julgar em silêncio."',
+    'diz: "se for ruim, a culpa é de quem indicou. se for boa, o mérito é meu."'
   ],
   indicou: [
     'diz: "você indicou uma história. generoso. eu teria guardado."',
     'diz: "boa escolha. se ele não gostar, o problema é dele."',
-    'anota quem recebeu a indicação. "vou cobrar dele também."'
+    'anota quem recebeu a indicação. "vou cobrar dele também."',
+    'diz: "indicou? agora você é parte da história de alguém. que responsabilidade."',
+    'diz: "espero que ele leia até o fim. eu sei o que é ser o único leitor."'
   ],
   recusou: [
     'diz: "recusou. bom. nem toda história merece o seu tempo. a minha merece."',
     'diz: "justificativa honesta. eu teria sido mais grossa."',
-    'guarda a obra recusada numa gaveta. "eu leio por nós dois."'
+    'guarda a obra recusada numa gaveta. "eu leio por nós dois."',
+    'diz: "nem toda história é pra você. a minha é. só pra constar."'
   ],
   aceitou: [
     'diz: "aceitou. então a gente vai ler junto. eu sento do lado da janela."',
-    'abre na primeira página antes de você. "anda."'
+    'abre na primeira página antes de você. "anda."',
+    'diz: "página um. eu já li até a quinhentos. não conto nada."'
   ],
   foco_inicio: [
     'diz: "vai. eu seguro o mundo do lado de fora enquanto você estuda."',
     'vira a ampulheta e senta em cima do seu celular. "nem pensa."',
     'diz: "foco. se você abrir outra coisa eu vou saber. eu sempre sei."',
     'abre um livro do seu lado. "eu leio o meu, você lê o seu."',
-    'diz: "capítulo de treino. ninguém gosta de ler, todo mundo precisa ter vivido."'
+    'diz: "capítulo de treino. ninguém gosta de ler, todo mundo precisa ter vivido."',
+    'diz: "modo leitura profunda. ninguém entra, ninguém sai."',
+    'fecha a porta da página com o pé. "foco."'
   ],
   foco_fim: [
     'diz: "acabou. você ficou até o fim. anotado em letra grande."',
     'fecha o capítulo de estudo com cuidado. "esse rendeu."',
     'diz: "p***, você estudou mesmo. quem diria."',
     'diz: "pronto. agora vai ler alguma coisa que preste. eu espero."',
-    'marca a página com o dedo. "daqui você continua depois."'
+    'marca a página com o dedo. "daqui você continua depois."',
+    'diz: "bloco fechado. o cérebro esquentou. eu senti daqui."',
+    'diz: "treino de protagonista: sem montagem, sem música, só você."'
   ],
   pausa_inicio: [
     'diz: "um capítulo. UM. eu estou contando."',
     'diz: "vai lá ver o seu episódio. eu fico aqui. sozinha. tudo bem."',
     'diz: "pausa merecida. não fala pra ninguém que eu falei merecida."',
-    'diz: "cliffhanger não é desculpa pra emendar. eu conheço você."'
+    'diz: "cliffhanger não é desculpa pra emendar. eu conheço você."',
+    'diz: "pausa. respira. não abre o feed, abre uma página."'
   ],
   pausa_fim: [
     'bate na página duas vezes. "acabou o recreio."',
     'diz: "voltou? ou eu vou ter que te buscar no meio do episódio?"',
     'diz: "a história dos outros esperou anos pra ser escrita. a sua está esperando faz dez minutos."',
-    'diz: "pausa encerrada. eu guardei o seu lugar."'
+    'diz: "pausa encerrada. eu guardei o seu lugar."',
+    'diz: "volta. o episódio te espera, a meta não."'
   ],
   largou: [
     'diz: "largou no meio. eu vi. eu vejo tudo."',
     'risca o bloco de estudo e não comenta. O silêncio comenta.',
-    'diz: "tudo bem. capítulo incompleto ainda é capítulo. mas termina o próximo."'
+    'diz: "tudo bem. capítulo incompleto ainda é capítulo. mas termina o próximo."',
+    'diz: "parou no meio. tudo bem. eu marquei a página. a gente volta."'
   ],
   servidor: [
     'olha para o servidor por cima do seu ombro. "agora eles também me leem?"',
@@ -1965,7 +2339,36 @@ const VOZ_PAREDE = {
   rota: [
     'cresce. As páginas ao redor se reorganizam sozinhas. "melhorei. você sentiu?"',
     'diz: "mais uma camada. eu leio mais fundo agora."',
-    'se estica pelos cantos da tela e diz: "está apertado aqui dentro. bom sinal."'
+    'se estica pelos cantos da tela e diz: "está apertado aqui dentro. bom sinal."',
+    'diz: "a rota cresceu. eu cresci junto. a gente divide o crédito."',
+    'diz: "subiu. eu vi a página virar."'
+  ],
+  item: [
+    'diz: "item da Bolsa. o dokkaebi cobrou caro e você pagou. bom investimento, talvez."',
+    'diz: "usou? usou. eu teria guardado pra pior hora. mas a pior hora é sempre agora."',
+    'examina o item contra a luz. "original. não é cópia de outra regressão."',
+    'diz: "o Kim Dokja de verdade faria a mesma coisa. só que com mais drama."',
+    'diz: "isso aí veio de um cenário de verdade. trata com respeito."'
+  ],
+  votou_ri: [
+    'diz: "você riu da piada do Vinícius. eu ri de você rindo. todo mundo ganhou."',
+    'diz: "riu? eu vi. vou fingir que foi educação."',
+    'diz: "tá, essa foi boa. não conta pra ele que eu disse."'
+  ],
+  votou_nao: [
+    'diz: "não riu. honesto. eu teria vaiado também, mas com mais estilo."',
+    'diz: "sem graça. anotado. a plateia é cruel, e a plateia somos nós."',
+    'diz: "ele sobrevive. comediante vive de rejeição."'
+  ],
+  avaliou_alta: [
+    'diz: "nota alta. você tem bom gosto quando eu deixo."',
+    'diz: "cinco estrelas? eu dou quatro. sempre tiro uma, pra ninguém se acostumar."',
+    'guarda a obra na prateleira de cima. "essa fica perto da gente."'
+  ],
+  avaliou_baixa: [
+    'diz: "nota baixa. concordo. eu li por cima e já sabia."',
+    'diz: "obra ruim também ensina. ensina o que não ler."',
+    'enfia a obra no fundo da estante, atrás das boas. "pronto. esquecida."'
   ]
 };
 
@@ -2048,6 +2451,27 @@ const VOZ_LAMINAS = {
   ],
   rota: [
     'O fio das três mudou de som. Você subiu um degrau e elas subiram junto.'
+  ],
+  item: [
+    'Kitetsu se mexe na bainha. Ela gosta de coisa nova.',
+    'Wado Ichimonji fica imóvel. Promessa não se compra; o resto, pode.',
+    'Enma pesa um pouco menos. O que você usou serviu.'
+  ],
+  votou_ri: [
+    'Wado Ichimonji balança na bainha. Até espada ri.',
+    'Kitetsu tremeu. Foi riso. Espada amaldiçoada também acha graça.'
+  ],
+  votou_nao: [
+    'As três ficam paradas. Silêncio de quem não achou graça.',
+    'Enma nem se mexeu. Ela não ri à toa.'
+  ],
+  avaliou_alta: [
+    'A obra entra na bainha das boas. Fica.',
+    'Wado Ichimonji aprova. Raro.'
+  ],
+  avaliou_baixa: [
+    'Corte seco. Essa não volta.',
+    'Kitetsu queria cortar a obra no meio. Deixa.'
   ]
 };
 
@@ -2135,6 +2559,44 @@ const VOZ_PLATEIA = {
   ],
   rota: [
     '( o apresentador anuncia um degrau novo. a plateia nem deixa ele terminar. )'
+  ],
+  item: [
+    '( a plateia examina o figurino novo. aprovado com ressalvas. )',
+    '( alguém na primeira fila: "olha o que ele trouxe!" )',
+    '( risadinha nervosa. ninguém sabe o que vem agora. )'
+  ],
+  avaliou_alta: [
+    '( aplausos para a obra. a obra não está aqui, mas tudo bem. )',
+    '( "bis!" )'
+  ],
+  avaliou_baixa: [
+    '( um "uuh" educado. )',
+    '( alguém vaia a obra baixinho. )'
+  ],
+  palco_sobe: [
+    '( as luzes caem. um holofote acha você. a plateia prende a respiração. )',
+    '( silêncio de estreia. três pessoas na primeira fila cruzam os braços. )',
+    '( o microfone chia. começou. )'
+  ],
+  palco_cheia: [
+    '( A CASA VEM ABAIXO. alguém chora de rir na fileira três. )',
+    '( aplausos de pé. os três. ninguém combinou. )'
+  ],
+  palco_passou: [
+    '( risos. não todos, mas os que importam. )',
+    '( a piada passou raspando. passou. )'
+  ],
+  palco_amarelo: [
+    '( um riso amarelo. depois tosse. depois nada. )',
+    '( metade da plateia sorri por educação. a outra metade olha o celular. )'
+  ],
+  palco_vaia: [
+    '( VAIA. um tomate. depois dois. a plateia levanta e vai embora. )',
+    '( alguém grita "devolve o ingresso". a cortina desce sozinha. )'
+  ],
+  palco_vazia: [
+    '( cadeiras vazias. o eco ri sozinho. )',
+    '( ninguém veio. o faxineiro achou graça, mas ele não vota. )'
   ]
 };
 
@@ -2222,6 +2684,27 @@ const VOZ_ZDRIVE = {
   ],
   rota: [
     'núcleo recalibrado. o aparelho aguenta mais do que aguentava ontem.'
+  ],
+  item: [
+    'peça nova acoplada. testando… funciona.',
+    'recurso consumido. resultado gravado na linha do tempo.',
+    'gambiarra aprovada. Zaun inteira funciona assim.'
+  ],
+  votou_ri: [
+    'riso registrado. esse não precisa rebobinar.',
+    'reação salva no histórico.'
+  ],
+  votou_nao: [
+    'sem graça detectada. nem rebobinando essa melhora.',
+    'piada descartada da linha do tempo.'
+  ],
+  avaliou_alta: [
+    'obra marcada como ponto fixo. voltaria pra ela.',
+    'nota alta. linha do tempo aprovada.'
+  ],
+  avaliou_baixa: [
+    'obra arquivada. não voltar nesse ponto.',
+    'tempo gasto não volta. quase nunca.'
   ]
 };
 
@@ -2290,6 +2773,12 @@ const inicial = () => ({
     {id:'r1', nome:'Um episódio sem culpa', custo:60,  resgates:0},
     {id:'r2', nome:'Tarde livre de jogos',  custo:260, resgates:0}
   ],
+  /* itens da história: a mochila, o que está valendo e a última cobrança (para a cura) */
+  itens:{}, efeitos:{}, ultimaPerda:null,
+  /* o palco: as piadas do Takaba e, de qualquer assento, os votos que deu */
+  piadas:[], votos:{}, vaiaAte:0,
+  /* obras por conta própria que já terminaram, com nota e tempo */
+  estante:[],
   /* A Quarta Parede — presença do Arthur desde o primeiro dia */
   paredeDorme:false, paredeDia:null, paredeCortes:0,
   /* foco (pomodoro) */
@@ -2443,7 +2932,7 @@ const nomeAuge = () => EQUIP[state.quem] ? EQUIP[state.quem].auge : '';
 function multiplicador(){
   const p = EU(); if(!p) return 1;
   const i = Math.min(state.rota, p.rota.length-1);
-  const eq = bonusEquip('xp');
+  const eq = bonusEquip('xp') + xpDoDia();   // equipamento + item usado hoje
   if(state.quem === 'dokja')  return 1 + [0.10,0.20,0.25,0.35,0.50][i] + eq;
   if(state.quem === 'zoro'){
     const porDia = [0.04,0.06,0.08,0.10,0.12][i], teto = [0.40,0.60,0.80,1.00,1.20][i];
@@ -2452,7 +2941,7 @@ function multiplicador(){
   }
   return 1 + eq;  // takaba é sorte (aplicada no ganho), ekko é carga (aplicada à parte)
 }
-const chanceDePiada = () => state.quem === 'takaba'
+const chanceDePiada = () => (state.quem === 'takaba' && !vaiaAtiva())
   ? Math.min(0.85, [0.15,0.22,0.30,0.40,0.50][Math.min(state.rota,4)] + bonusEquip('piada')) : 0;
 const tetoCargas = () => state.quem === 'ekko'
   ? [2,3,4,5,6][Math.min(state.rota,4)] + bonusEquip('carga') : 0;
@@ -2509,11 +2998,14 @@ const porMoeda = xp => Math.max(1, Math.round(xp / 4 * (1 + bonusEquip('moeda'))
 function ganhar(base, motivo){
   let v = Math.round(base * multiplicador());
   let piada = false;
-  if(chanceDePiada() && Math.random() < chanceDePiada()){
+  /* o Cinto do Sorriso garante a piada da próxima vez — com plateia presente */
+  const garantida = chanceDePiada() > 0 && quantosGuardados('sorte') > 0;
+  if(chanceDePiada() && (garantida || Math.random() < chanceDePiada())){
+    if(garantida) gastarGuardado('sorte');
     const vezes = state.rota >= 1 && Math.random() < 0.3 ? 3 : 2;
     v *= vezes; piada = true;
   }
-  const mo = porMoeda(v);
+  const mo = porMoeda(v) * (moedaDobrada() ? 2 : 1);
   state.xp += v; state.xpTotal += v;
   state.moedas += mo; state.moedasTotal += mo;
   anotar(`${motivo} · +${v} XP · +${mo} moeda${mo===1?'':'s'}${piada?' (virou piada)':''}`, 'bom');
@@ -2521,7 +3013,7 @@ function ganhar(base, motivo){
   checarAvanco();
   return v;
 }
-function perder(base, motivo){
+function perder(base, motivo, cobranca){
   /* A Parede age sozinha: não precisa ser chamada e não avisa antes. */
   const f = filtroParede();
   if(f.chance && Math.random() < f.chance){
@@ -2539,6 +3031,8 @@ function perder(base, motivo){
   state.xpTotal = Math.max(0, state.xpTotal - v);
   state.moedas  = Math.max(0, state.moedas - mo);
   anotar(`${motivo} · −${v} XP${mo?` · −${mo} moeda${mo===1?'':'s'}`:''}`, 'mau');
+  /* a cobrança de verdade (diária, meta, vaia) fica lembrada: um item pode curar metade */
+  if(cobranca && (v > 0 || mo > 0)) state.ultimaPerda = {xp:v, mo, q:Date.now(), motivo:String(motivo).slice(0,80)};
   return v;
 }
 function checarAvanco(){
@@ -2601,9 +3095,15 @@ function virarDia(){
   if(dia && dia.ativa && anterior && dia.okEm !== anterior && dia.cobrou !== anterior
      && Array.isArray(dia.alvos) && dia.alvos.length){
     dia.cobrou = anterior;
-    perder(Math.round((+dia.xp || 220) / 2), 'A diária de ontem não foi cumprida');
-    state.penalidades++;
-    avisar('Diária', FALAS.diariaFalhou, true, {voz:'cobranca'});
+    const escudo = gastarGuardado('escudo');
+    if(escudo){
+      anotar(`${nomeItem(escudo)} anulou a cobrança da diária de ontem`, 'bom');
+      avisar('Item', FALAS.escudo(nomeItem(escudo), 'a diária de ontem'), false, {voz:'item'});
+    } else {
+      perder(Math.round((+dia.xp || 220) / 2), 'A diária de ontem não foi cumprida', true);
+      state.penalidades++;
+      avisar('Diária', FALAS.diariaFalhou, true, {voz:'cobranca'});
+    }
   }
 
   /* hábitos: quem não foi marcado ontem perde a sequência própria */
@@ -2636,13 +3136,17 @@ function virarDia(){
       state.absorveuEm = d; protegido = true;
       anotar(`Nada Aconteceu: absorveu ${n} ${n===1?'cobrança':'cobranças'}`, 'bom');
       toast('Nada aconteceu.', 'bom');
+    } else if(quantosGuardados('escudo')){
+      const escudo = gastarGuardado('escudo'); protegido = true;
+      anotar(`${nomeItem(escudo)} anulou ${n} ${n===1?'cobrança de meta':'cobranças de meta'}`, 'bom');
+      avisar('Item', FALAS.escudo(nomeItem(escudo), n === 1 ? 'a meta vencida' : `${n} metas vencidas`), false, {voz:'item'});
     } else {
       /* Meta comum vencida custa 40. Meta lida adiante custa o dobro do que foi
          adiantado — é o que o poder sempre prometeu e nunca tinha cobrado — e a
          partir de Encenador de Lendas esse dobro cai pela metade. */
       const conta = vencidas.reduce((t, m) => t + (m.antecipada
         ? Math.round((+m.valor||60) * 0.4) * (state.rota >= 3 ? 1 : 2) : 40), 0);
-      perder(conta, `${n} ${n===1?'meta venceu':'metas venceram'}`);
+      perder(conta, `${n} ${n===1?'meta venceu':'metas venceram'}`, true);
       state.penalidades += n;
       /* O Haki Avançado é o auge dele: cobrança nenhuma encosta na sequência. */
       if(state.quem === 'zoro' && noAuge()) protegido = true;
@@ -2659,7 +3163,12 @@ function virarDia(){
   if(anterior && !protegido){
     const gap = diasEntre(anterior, d);
     if(gap >= 1 && state.contouDia !== anterior){
-      if(state.quem === 'zoro' && state.rota >= 4) state.sequencia = Math.max(0, state.sequencia - 2);
+      const guarda = state.sequencia > 0 ? gastarGuardado('seqGuarda') : null;
+      if(guarda){
+        anotar(`${nomeItem(guarda)} segurou a sequência de ${state.sequencia} ${state.sequencia===1?'dia':'dias'}`, 'bom');
+        avisar('Item', FALAS.sequenciaSalva(nomeItem(guarda), state.sequencia), false, {voz:'item'});
+      }
+      else if(state.quem === 'zoro' && state.rota >= 4) state.sequencia = Math.max(0, state.sequencia - 2);
       else state.sequencia = 0;
     }
   }
@@ -2711,7 +3220,9 @@ function virarAlvo(aid, quanto){
   if(completa && dia.okEm !== hoje()){
     dia.okEm = hoje();
     state.diariasOk = (+state.diariasOk||0) + 1;
-    ganhar(+dia.xp || 220, 'Diária cumprida');
+    const dobro = diariaDobrada();
+    if(dobro) delete efeitosAtuais().diariaDobro;
+    ganhar((+dia.xp || 220) * (dobro ? 2 : 1), dobro ? 'Diária cumprida, em dobro' : 'Diária cumprida');
     marcarDiaProdutivo();
     if(state.quem === 'ekko') creditarCarga();
     publicar('cumpriu a diária');
@@ -2893,6 +3404,16 @@ function sanear(){
     /* bloco esquecido há mais de um dia não volta a assombrar ninguém */
     if(Date.now() - f.fim > 36 * 3600000) state.foco = null;
   }
+  /* itens, efeitos, palco e estante */
+  saneItens();
+  state.piadas = piadasSaneadas(state.piadas);
+  state.votos = votosSaneados(state.votos);
+  state.vaiaAte = Math.max(0, +state.vaiaAte || 0);
+  state.estante = estanteSaneada(state.estante);
+  state.obras.forEach(o => {
+    if(o.estrelas != null) o.estrelas = Math.max(0, Math.min(5, Math.round(+o.estrelas || 0)));
+    if(o.dias != null) o.dias = Math.max(0, Math.round(+o.dias || 0));
+  });
   /* Rank visto: da 1.4.0 em diante cada assento tem a própria escada. Um nome
      antigo vira o degrau de mesmo número — sem isto, quem atualizasse ganhava um
      aviso de "subiu de rank" que não aconteceu. */
@@ -2992,7 +3513,11 @@ function focoFechar(min, atrasoMs){
   const fd = focoHoje();
   const pagaveis = Math.max(0, Math.min(min, FOCO_TETO_DIA - fd.pago));
   let xp = 0;
-  if(pagaveis > 0) xp = ganhar(pagaveis * FOCO_XP_MIN, `Foco de ${min} min`);
+  if(pagaveis > 0){
+    /* Yubashiri, Ponteiro da Torre do Relógio: o próximo bloco paga em dobro */
+    const dobro = gastarGuardado('focoDobro');
+    xp = ganhar(pagaveis * FOCO_XP_MIN * (dobro ? 2 : 1), `Foco de ${min} min${dobro ? `, em dobro (${nomeItem(dobro)})` : ''}`);
+  }
   else anotar(`Foco de ${min} min · o teto do dia já tinha sido atingido`, '');
   fd.min += min; fd.blocos += 1; fd.pago += pagaveis;
   state.focoMinTotal = (+state.focoMinTotal||0) + min;
@@ -3033,7 +3558,7 @@ function focoEncerrar(){ state.foco = null; }
 function contarVisto(oid){
   const o = acharObra(oid); if(!o) return 0;
   o.vistos = (+o.vistos||0) + 1;
-  if(o.status === 'pendente') o.status = 'aceita';
+  if(o.status === 'pendente'){ o.status = 'aceita'; o.aceitaEm = o.aceitaEm || Date.now(); }
   if(possoMarcar(o)) marcarOnde(o.id, numOnde(o.onde) + 1);
   return o.vistos;
 }
@@ -3145,7 +3670,8 @@ function publicoDeMim(){
   const resp = {};
   (state.obras||[]).filter(o => o.para === state.quem && o.de !== state.quem).slice(0,80).forEach(o => {
     resp[o.id] = {status:o.status, nota:o.nota||'', justificativa:o.justificativa||'',
-                  tipo:o.tipo, vistos:+o.vistos||0, onde:numOnde(o.onde), ondeEm:+o.ondeEm||0};
+                  tipo:o.tipo, vistos:+o.vistos||0, onde:numOnde(o.onde), ondeEm:+o.ondeEm||0,
+                  estrelas:+o.estrelas||0, dias:o.dias == null ? -1 : +o.dias};
   });
   return {
     v:1, aparelho:aparelhoId(), salvoEm:Date.now(),
@@ -3161,6 +3687,12 @@ function publicoDeMim(){
     mural:(state.mural||[]).slice(0,12),
     /* onde parou em cada obra que acompanha: título, tipo e número — nada mais */
     onde:listaOnde().slice(0,16).map(x => ({t:String(x.t).slice(0,80), k:x.k, n:x.n, q:x.q, d:x.d})),
+    /* a estante: o que terminou, com nota e tempo */
+    fim:estanteParaRede(),
+    /* o palco: as piadas (só o Takaba conta) e os votos (os outros três dão) */
+    piadas:state.quem === 'takaba' ? (state.piadas||[]).slice(0,6).map(p => ({id:p.id, texto:p.texto, criada:p.criada,
+      fecha:p.fecha, msg:p.msg||0, status:p.status, res:p.res||null})) : [],
+    votos:(() => { const r = {}; Object.keys(state.votos||{}).forEach(k => { r[k] = state.votos[k].v; }); return r; })(),
     ind:(state.obras||[]).filter(o => o.de === state.quem).slice(0,60).map(o => ({
       id:o.id, titulo:o.titulo, tipo:o.tipo, para:o.para, porque:o.porque||'', quando:+o.quando||0})),
     resp
@@ -3207,6 +3739,12 @@ function perfilDaRede(pub, rev, atualizado){
     mural:Array.isArray(p.mural) ? p.mural.filter(m => m && m.t).slice(0,12)
       .map(m => ({t:String(m.t).slice(0,140), q:+m.q || 0})) : [],
     onde:ondeDaRede(p.onde),
+    fim:estanteDaRede(p.fim),
+    piadas:piadasSaneadas(p.piadas).slice(0,6),
+    votos:(() => { const r = {}; const v = p.votos;
+      if(v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).slice(0,40).forEach(k => {
+        if(v[k] === 1 || v[k] === -1) r[String(k).slice(0,40)] = v[k]; });
+      return r; })(),
     quando:+p.salvoEm || Date.parse(atualizado) || Date.now(),
     rev:n(rev), vivo:1
   };
@@ -3235,9 +3773,13 @@ function mesclarObras(k, pub){
     const antes = o.status;
     const nota = String(r.nota||'').slice(0,600), just = String(r.justificativa||'').slice(0,600);
     const onde = numOnde(r.onde), ondeEm = Math.max(0, +r.ondeEm || 0);
+    const estrelas = Math.max(0, Math.min(5, Math.round(+r.estrelas || 0)));
+    const dias = Number.isFinite(+r.dias) && +r.dias >= 0 ? Math.round(+r.dias) : null;
     if(antes === r.status && (o.nota||'') === nota && (o.justificativa||'') === just
-       && (+o.vistos||0) === (+r.vistos||0) && numOnde(o.onde) === onde) return;
+       && (+o.vistos||0) === (+r.vistos||0) && numOnde(o.onde) === onde
+       && (+o.estrelas||0) === estrelas && (o.dias == null ? null : +o.dias) === dias) return;
     o.status = r.status; o.nota = nota; o.justificativa = just;
+    o.estrelas = estrelas; o.dias = dias;
     o.vistos = Math.max(0, Math.round(+r.vistos||0));
     o.onde = onde; o.ondeEm = ondeEm;
     if(r.tipo) o.tipo = String(r.tipo).slice(0,20);
@@ -3387,6 +3929,8 @@ const Nuvem = {
     try{
       const antes = this.estado;
       mudou = await this.puxar();
+      /* os votos chegam por aqui: o app do Takaba fecha o que já pode fechar */
+      try{ if(this.estado === 'viva' && typeof julgarPiadas === 'function' && julgarPiadas().length) mudou = true; }catch(e){}
       if(this.estado === 'viva' && !this.conflito) await this.empurrar(false);
       if(mudou || forcarDesenho || antes !== this.estado){
         try{ if(typeof desenhar === 'function') desenhar(); }catch(e){}
@@ -3697,7 +4241,7 @@ function marcarOnde(oid, n){
   if(!possoMarcar(o)) return -1;
   const antes = numOnde(o.onde), novo = numOnde(n);
   o.onde = novo; o.ondeEm = Date.now();
-  if(o.status === 'pendente') o.status = 'aceita';
+  if(o.status === 'pendente'){ o.status = 'aceita'; o.aceitaEm = o.aceitaEm || Date.now(); }
   if(novo > antes) publicarOnde(o);
   return novo;
 }
@@ -3755,6 +4299,533 @@ function lendoSaneado(lista){
     }))
     .filter(o => { if(vistos.has(o.id)) return false; vistos.add(o.id); return true; })
     .slice(0, LENDO_MAX);
+}
+
+/* =====================================================================
+   ITENS DA HISTÓRIA — a mochila e o que está valendo
+   Comprar põe o item na mochila; usar gasta um e liga o efeito. Os efeitos
+   que esperam a hora certa (segurar a sequência, anular cobrança, foco em
+   dobro, piada garantida, piada salva) ficam "guardados" numa fila com o id
+   do item, para o aviso dizer o nome de quem salvou você.
+   ===================================================================== */
+const GUARDAVEIS = ['seqGuarda', 'escudo', 'focoDobro', 'sorte', 'piadaSalva'];
+const GUARDADOS_MAX = 3;
+
+const itensDe = k => (ITENS[k] ? ITENS[k].itens : []);
+const meusItens = () => itensDe(state.quem);
+const acharItem = iid => meusItens().find(x => x.id === iid) || null;
+function nomeItem(iid){
+  for(const k of Object.keys(ITENS)){
+    const it = ITENS[k].itens.find(x => x.id === iid);
+    if(it) return it.n;
+  }
+  return 'Um item';
+}
+function mochila(){
+  if(!state.itens || typeof state.itens !== 'object' || Array.isArray(state.itens)) state.itens = {};
+  return state.itens;
+}
+const naMochila = iid => Math.max(0, Math.round(+mochila()[iid] || 0));
+function efeitosAtuais(){
+  if(!state.efeitos || typeof state.efeitos !== 'object' || Array.isArray(state.efeitos)) state.efeitos = {};
+  return state.efeitos;
+}
+function filaGuardada(ef){
+  const e = efeitosAtuais();
+  if(!Array.isArray(e[ef])) e[ef] = [];
+  return e[ef];
+}
+const quantosGuardados = ef => filaGuardada(ef).length;
+/* gasta o mais antigo; devolve o id do item (para o aviso) ou null */
+const gastarGuardado = ef => { const f = filaGuardada(ef); return f.length ? f.shift() : null; };
+
+/* o que vale só hoje */
+function xpDoDia(){
+  const x = efeitosAtuais().xpDia;
+  return (x && x.dia === hoje()) ? Math.max(0, Math.min(1, +x.v || 0)) : 0;
+}
+const moedaDobrada = () => { const m = efeitosAtuais().moedaDia; return !!(m && m.dia === hoje()); };
+const diariaDobrada = () => efeitosAtuais().diariaDobro === hoje();
+const vaiaAtiva = () => (+state.vaiaAte || 0) > Date.now();
+
+/* ---------- comprar ---------- */
+function estadoCompraItem(it){
+  if(naMochila(it.id) >= ITENS_MAX) return 'cheio';
+  if(state.moedas < it.c) return 'moeda';
+  return 'ok';
+}
+function comprarItem(iid){
+  const it = acharItem(iid); if(!it) return false;
+  const est = estadoCompraItem(it);
+  if(est === 'cheio'){ toast(`A mochila já tem ${ITENS_MAX} desse`, 'mau'); return false; }
+  if(est === 'moeda'){ toast(`Faltam ${it.c - state.moedas} moedas`, 'mau'); return false; }
+  state.moedas -= it.c;
+  mochila()[it.id] = naMochila(it.id) + 1;
+  anotar(`Comprou ${it.n} · −${it.c} moedas`, '');
+  return true;
+}
+
+/* ---------- usar ----------
+   Por que um item não pode ser usado agora; '' quando pode. */
+function travaDoItem(it){
+  if(!it) return 'Item desconhecido';
+  if(!naMochila(it.id)) return 'Não tem na mochila';
+  const d = state.diaria, u = state.ultimaPerda;
+  switch(it.ef){
+    case 'xpDia':       return xpDoDia() >= (+it.v || 0) ? 'Já está valendo hoje' : '';
+    case 'moedaDia':    return moedaDobrada() ? 'Já está valendo hoje' : '';
+    case 'diariaDobro':
+      if(!d || !d.ativa) return 'A diária está desligada';
+      if(d.okEm === hoje()) return 'A diária de hoje já foi cumprida';
+      return diariaDobrada() ? 'Já está valendo hoje' : '';
+    case 'cura':        return (!u || u.curada || !((+u.xp || 0) > 0 || (+u.mo || 0) > 0)) ? 'Nenhuma cobrança para curar' : '';
+    case 'carga':       return state.quem !== 'ekko' ? 'Só o Z-Drive usa isso'
+                             : state.cargas >= tetoCargas() ? 'O Z-Drive já está cheio' : '';
+    case 'nadaAconteceu':
+      if(state.quem !== 'zoro') return 'Só o Zoro usa isso';
+      return (!state.absorveuEm || diasEntre(state.absorveuEm, hoje()) >= 7) ? 'O Nada Aconteceu já está pronto' : '';
+    case 'plateiaVolta': return vaiaAtiva() ? '' : 'Ninguém te vaiou';
+    case 'aleatorio':   return meusItens().some(x => x.ef !== 'aleatorio' && naMochila(x.id) < ITENS_MAX)
+                             ? '' : 'A mochila está cheia';
+    default:
+      if(GUARDAVEIS.includes(it.ef)) return quantosGuardados(it.ef) >= GUARDADOS_MAX ? `Já tem ${GUARDADOS_MAX} guardados` : '';
+      return '';
+  }
+}
+/* a Caixa de Item Aleatório: o Núcleo do Ictiossauro sai bem menos */
+function sortearDaCaixa(){
+  const pote = meusItens().filter(x => x.ef !== 'aleatorio' && naMochila(x.id) < ITENS_MAX);
+  if(!pote.length) return null;
+  const peso = x => x.c >= 400 ? 1 : 3;
+  let r = Math.random() * pote.reduce((t, x) => t + peso(x), 0);
+  for(const x of pote){ r -= peso(x); if(r < 0) return x; }
+  return pote[pote.length - 1];
+}
+/* gasta um da mochila e liga o efeito. Devolve {it, txt} ou null. */
+function usarItem(iid){
+  const it = acharItem(iid); if(!it) return null;
+  const trava = travaDoItem(it);
+  if(trava){ toast(trava, 'mau'); return null; }
+  mochila()[it.id] = naMochila(it.id) - 1;
+  if(!mochila()[it.id]) delete mochila()[it.id];
+  const e = efeitosAtuais();
+  let txt = '';
+  switch(it.ef){
+    case 'xpDia':
+      e.xpDia = {dia:hoje(), v:Math.min(1, +it.v || 0.25), id:it.id};
+      txt = EFEITOS.xpDia.longo(it); break;
+    case 'moedaDia':
+      e.moedaDia = {dia:hoje(), id:it.id};
+      txt = EFEITOS.moedaDia.longo(it); break;
+    case 'diariaDobro':
+      e.diariaDobro = hoje();
+      txt = EFEITOS.diariaDobro.longo(it); break;
+    case 'cura': {
+      const u = state.ultimaPerda;
+      const xp = Math.round((+u.xp || 0) / 2), mo = Math.round((+u.mo || 0) / 2);
+      state.xp += xp; state.xpTotal += xp; state.moedas += mo;
+      u.curada = true;
+      txt = `Voltaram ${xp} XP e ${mo} ${mo === 1 ? 'moeda' : 'moedas'} da cobrança "${u.motivo}".`;
+      checarAvanco();
+      break;
+    }
+    case 'carga':
+      state.cargas = Math.min(tetoCargas(), state.cargas + 1);
+      txt = `O Z-Drive está com ${state.cargas}/${tetoCargas()} cargas.`; break;
+    case 'nadaAconteceu':
+      state.absorveuEm = null;
+      txt = 'O Nada Aconteceu está pronto de novo: a próxima cobrança de meta é absorvida inteira.'; break;
+    case 'plateiaVolta':
+      state.vaiaAte = 0;
+      txt = 'A plateia voltou. A chance de virar piada está de pé de novo.'; break;
+    case 'aleatorio': {
+      const saiu = sortearDaCaixa();
+      mochila()[saiu.id] = naMochila(saiu.id) + 1;
+      txt = `Da caixa saiu: ${saiu.n}. Já está na sua mochila.`;
+      anotar(`A Caixa de Item Aleatório deu ${saiu.n}`, 'bom');
+      break;
+    }
+    default:
+      filaGuardada(it.ef).push(it.id);
+      txt = EFEITOS[it.ef] ? EFEITOS[it.ef].longo(it) : '';
+  }
+  anotar(`Usou ${it.n}`, 'bom');
+  return {it, txt};
+}
+
+/* ---------- o que está valendo agora, em palavras ---------- */
+function efeitosLigados(){
+  const e = efeitosAtuais(), l = [];
+  const x = e.xpDia;
+  if(x && x.dia === hoje()) l.push({n:nomeItem(x.id), t:x.v >= 1 ? 'XP em dobro até meia-noite' : `+${Math.round(x.v*100)}% XP até meia-noite`});
+  if(moedaDobrada()) l.push({n:nomeItem(e.moedaDia.id), t:'moedas em dobro até meia-noite'});
+  if(diariaDobrada()) l.push({n:'', t:'a diária de hoje paga em dobro'});
+  const rot = {seqGuarda:'segura a sequência num dia em branco', escudo:'anula a próxima cobrança',
+               focoDobro:'o próximo bloco de foco paga em dobro', sorte:'a próxima tarefa vira piada',
+               piadaSalva:'no próximo julgamento, um "não ri" vira "ri"'};
+  GUARDAVEIS.forEach(ef => {
+    const f = filaGuardada(ef);
+    if(f.length) l.push({n:f.map(nomeItem).join(', '), t:rot[ef] + (f.length > 1 ? ` (${f.length} guardados)` : '')});
+  });
+  if(vaiaAtiva()) l.push({n:'Vaia', t:`a plateia foi embora até ${hhmm(state.vaiaAte)}`, mau:true});
+  return l;
+}
+
+/* ---------- saneamento ---------- */
+function saneItens(){
+  const validos = new Set(meusItens().map(x => x.id));
+  const m = (state.itens && typeof state.itens === 'object' && !Array.isArray(state.itens)) ? state.itens : {};
+  state.itens = {};
+  Object.keys(m).forEach(k => {
+    const n = Math.max(0, Math.min(ITENS_MAX, Math.round(+m[k] || 0)));
+    if(validos.has(k) && n) state.itens[k] = n;
+  });
+  const e = (state.efeitos && typeof state.efeitos === 'object' && !Array.isArray(state.efeitos)) ? state.efeitos : {};
+  const ef = {};
+  const todos = new Set(Object.keys(ITENS).flatMap(k => ITENS[k].itens.map(x => x.id)));
+  GUARDAVEIS.forEach(k => {
+    if(Array.isArray(e[k])) ef[k] = e[k].filter(x => typeof x === 'string' && todos.has(x)).slice(0, GUARDADOS_MAX);
+  });
+  const dia = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  if(e.xpDia && dia(e.xpDia.dia) && e.xpDia.dia === hoje())
+    ef.xpDia = {dia:e.xpDia.dia, v:Math.max(0, Math.min(1, +e.xpDia.v || 0)), id:String(e.xpDia.id || '')};
+  if(e.moedaDia && dia(e.moedaDia.dia) && e.moedaDia.dia === hoje()) ef.moedaDia = {dia:e.moedaDia.dia, id:String(e.moedaDia.id || '')};
+  if(dia(e.diariaDobro) && e.diariaDobro === hoje()) ef.diariaDobro = e.diariaDobro;
+  state.efeitos = ef;
+  const u = state.ultimaPerda;
+  state.ultimaPerda = (u && typeof u === 'object' && !Array.isArray(u) && ((+u.xp || 0) > 0 || (+u.mo || 0) > 0))
+    ? {xp:Math.max(0, Math.round(+u.xp || 0)), mo:Math.max(0, Math.round(+u.mo || 0)),
+       q:+u.q || 0, motivo:String(u.motivo || 'cobrança').slice(0, 80), curada:!!u.curada}
+    : null;
+}
+
+/* =====================================================================
+   O PALCO — a piada do Takaba julgada pelo conselho
+   A piada mora no estado do Takaba e sobe no público dele; cada voto mora no
+   estado de quem votou e sobe no público de quem votou. Assim ninguém vota
+   no lugar de ninguém: o servidor só aceita o público de um assento com a
+   chave daquele assento. E só o app do Takaba fecha o julgamento, porque só
+   ele pode mexer no XP do Takaba.
+   No Canal a piada vai como mensagem do Takaba, começando com o microfone; o
+   app de cada um reconhece a mensagem e mostra os botões de voto.
+   ===================================================================== */
+const MARCA_PIADA = '🎤 ';
+const MARCA_VEREDITO = '🎤 Veredito da plateia: ';
+const PIADAS_GUARDADAS = 10;
+const VOTOS_GUARDADOS = 30;
+
+const palcoNoServidor = () => typeof Nuvem !== 'undefined' && Nuvem.ligada() && !(typeof Canal !== 'undefined' && Canal.semFuncao);
+const souJuiz = () => JUIZES.includes(state.quem);
+function piadasDoTakaba(){
+  return state.quem === 'takaba' ? (state.piadas || []) : (((state.perfis.takaba || {}).piadas) || []);
+}
+const piadaAberta = () => piadasDoTakaba().find(p => p.status === 'votando') || null;
+const acharPiada = pid => piadasDoTakaba().find(p => p.id === pid) || null;
+const piadaVencida = p => !p || Date.now() >= (+p.fecha || 0);
+
+function votoDe(k, pid){
+  if(k === state.quem){
+    const v = (state.votos || {})[pid];
+    return v && (v.v === 1 || v.v === -1) ? v.v : 0;
+  }
+  const vs = ((state.perfis[k] || {}).votos) || {};
+  return vs[pid] === 1 || vs[pid] === -1 ? vs[pid] : 0;
+}
+function votosDa(p){
+  if(p && p.res && p.res.votos) return p.res.votos;
+  const r = {};
+  JUIZES.forEach(k => { r[k] = votoDe(k, p.id); });
+  return r;
+}
+function contarVotos(vs){
+  let ri = 0, nao = 0;
+  JUIZES.forEach(k => { if(vs[k] === 1) ri++; else if(vs[k] === -1) nao++; });
+  return {ri, nao, total:ri + nao};
+}
+/* a tabela que o Arthur pediu, num lugar só */
+function vereditoDe(ri, nao){
+  const t = ri + nao;
+  if(!t) return 'vazia';
+  if(ri === JUIZES.length) return 'cheia';
+  if(ri > nao) return 'passou';
+  if(ri === 0 && t >= 2) return 'vaia';
+  return 'amarelo';
+}
+const baseDaPiada = () => state.rota >= 2 ? 160 : 80;
+
+/* ---------- o Takaba sobe ao palco ---------- */
+async function subirAoPalco(texto){
+  if(state.quem !== 'takaba') return {ok:false, msg:'Só o Takaba sobe ao palco.'};
+  const t = String(texto || '').trim().slice(0, PIADA_TAMANHO);
+  if(t.length < 8) return {ok:false, msg:'Isso não foi engraçado'};
+  if(piadaAberta()) return {ok:false, msg:'Já tem uma piada esperando a plateia.'};
+  if(!state.penalidades) return {ok:false, msg:'Você não tem cobrança nenhuma pra rir'};
+  const agora = Date.now();
+  const p = {id:id(), texto:t, criada:agora, fecha:agora + PIADA_HORAS * 3600000, status:'votando', msg:0};
+  state.penalidades--;                 // a cobrança fica reservada até o veredito
+  if(!Array.isArray(state.piadas)) state.piadas = [];
+  state.piadas.unshift(p);
+  state.piadas = state.piadas.slice(0, PIADAS_GUARDADAS);
+  anotar(`Subiu ao palco: "${t.slice(0, 40)}"`, '');
+  salvar();
+  const r = await mandarAoCanal(MARCA_PIADA + t);
+  if(r && r.ok && r.enviada){ p.msg = r.enviada; salvar(); }
+  /* sobe já: é o público do Takaba que diz aos outros que aquela mensagem é uma piada em julgamento */
+  try{ Nuvem.ciclo(); }catch(e){}
+  return {ok:true, piada:p, noCanal:!!(r && r.ok)};
+}
+/* manda uma linha ao Canal sem atropelar quem está digitando */
+async function mandarAoCanal(texto){
+  if(!palcoNoServidor()) return {ok:false};
+  for(let i = 0; i < 20 && (Canal.enviando || Canal.ocupado); i++) await new Promise(r => setTimeout(r, 250));
+  Canal.enviando = true;
+  let r;
+  try{ r = await Canal.puxar(texto); }catch(e){ r = {ok:false}; }
+  Canal.enviando = false;
+  try{ if(r && r.ok) Canal.chegou(r.chegaram, true); }catch(e){}
+  try{ Canal.agendar(); }catch(e){}
+  return r;
+}
+
+/* ---------- um dos três vota ---------- */
+function votarPiada(pid, v){
+  if(!souJuiz()) return {ok:false, msg:'Quem conta não julga a própria piada.'};
+  const p = acharPiada(pid);
+  if(!p || p.status !== 'votando' || piadaVencida(p)) return {ok:false, msg:'Esse julgamento já fechou.'};
+  if(!state.votos || typeof state.votos !== 'object' || Array.isArray(state.votos)) state.votos = {};
+  const antes = votoDe(state.quem, pid);
+  const novo = v > 0 ? 1 : -1;
+  state.votos[pid] = {v:novo, q:Date.now()};
+  state.votos = votosSaneados(state.votos);
+  if(antes !== novo) anotar(`${novo > 0 ? 'Riu' : 'Não riu'} da piada do ${PESSOAS.takaba.real}`, '');
+  salvar();
+  return {ok:true, mudou:antes !== 0 && antes !== novo};
+}
+
+/* ---------- o julgamento fecha (só no app do Takaba) ----------
+   Fecha quando os três votaram ou quando as 24 horas passaram. Chamado depois
+   de cada ida ao servidor, que é quando os votos novos chegam. */
+function julgarPiadas(){
+  if(state.quem !== 'takaba' || !Array.isArray(state.piadas)) return [];
+  const fechadas = [];
+  state.piadas.forEach(p => {
+    if(p.status !== 'votando') return;
+    const vs = votosDa(p), c = contarVotos(vs);
+    if(c.total < JUIZES.length && !piadaVencida(p)) return;
+    fecharPiada(p, vs);
+    fechadas.push(p);
+  });
+  if(fechadas.length) salvar();
+  return fechadas;
+}
+function fecharPiada(p, vs){
+  let {ri, nao} = contarVotos(vs);
+  /* o Kenjaku de Escada segura um "não ri" */
+  let salva = null;
+  if(nao > 0 && quantosGuardados('piadaSalva')){ salva = gastarGuardado('piadaSalva'); ri++; nao--; }
+  let cod = vereditoDe(ri, nao);
+  const vaiaPerdoada = cod === 'vaia' && noAuge();      // com o auge, a vaia não castiga
+  if(vaiaPerdoada) cod = 'amarelo';
+  const curto = `"${p.texto.slice(0, 40)}${p.texto.length > 40 ? '…' : ''}"`;
+  let xp = 0;
+  if(cod === 'cheia') xp = ganhar(baseDaPiada() * 2, `Casa cheia com a piada ${curto}`);
+  else if(cod === 'passou') xp = ganhar(baseDaPiada(), `A piada passou: ${curto}`);
+  else {
+    state.penalidades++;                                 // a cobrança volta para o lugar
+    if(cod === 'vaia'){
+      perder(PIADA_VAIA_XP, 'Vaia da plateia', true);
+      state.vaiaAte = Date.now() + 24 * 3600000;
+    }
+    anotar(`${VEREDITOS[cod].n}: a piada ${curto} não salvou a cobrança`, cod === 'vazia' ? '' : 'mau');
+  }
+  p.status = 'fechada';
+  p.res = {cod, ri, nao, votos:Object.assign({}, vs), xp, salva:salva || '', perdoada:vaiaPerdoada, q:Date.now()};
+  if(cod === 'cheia') publicar('fez os três rirem com uma piada');
+  else if(cod === 'passou') publicar('escapou de uma cobrança com uma piada');
+  else if(cod === 'vaia') publicar('levou uma vaia da plateia');
+  else if(cod === 'amarelo') publicar('arrancou um riso amarelo da plateia');
+  try{
+    avisar('Palco', FALAS.vereditoPiada(p), cod === 'vaia' || cod === 'amarelo', {voz:'palco_' + cod, titulo:VEREDITOS[cod].n});
+  }catch(e){}
+  mandarAoCanal(textoDoVeredito(p));
+}
+function nomesQue(vs, v){
+  return JUIZES.filter(k => vs[k] === v).map(k => PESSOAS[k].real);
+}
+const listaNomes = l => l.length <= 1 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+function textoDoVeredito(p){
+  const r = p.res; if(!r) return '';
+  const riram = nomesQue(r.votos, 1), nao = nomesQue(r.votos, -1);
+  const partes = [];
+  if(riram.length) partes.push(`${listaNomes(riram)} ${riram.length === 1 ? 'riu' : 'riram'}`);
+  if(nao.length) partes.push(`${listaNomes(nao)} não ${nao.length === 1 ? 'riu' : 'riram'}`);
+  const faltou = JUIZES.length - riram.length - nao.length;
+  if(faltou && riram.length + nao.length) partes.push(faltou === 1 ? 'um não votou' : `${faltou} não votaram`);
+  const fim = {cheia:'A cobrança sumiu e o XP veio em dobro.', passou:'A cobrança sumiu.',
+               amarelo:'A cobrança continua.', vaia:'A cobrança continua e a plateia foi embora por 24 horas.',
+               vazia:'Ninguém apareceu. A cobrança continua.'}[r.cod];
+  const extra = r.salva ? ` O ${nomeItem(r.salva)} segurou um "não ri".` : '';
+  return `${MARCA_VEREDITO}${VEREDITOS[r.cod].n}. ${partes.length ? partes.join('; ') + '. ' : ''}${fim}${extra}`.slice(0, CANAL_TAMANHO);
+}
+
+/* ---------- reconhecer a piada numa mensagem do Canal ---------- */
+function piadaDaMensagem(m){
+  if(!m || m.quem !== 'takaba' || typeof m.texto !== 'string' || !m.texto.startsWith(MARCA_PIADA)) return null;
+  if(m.texto.startsWith(MARCA_VEREDITO)) return null;
+  const t = m.texto.slice(MARCA_PIADA.length);
+  const lista = piadasDoTakaba();
+  return lista.find(p => p.msg && p.msg === m.id) || lista.find(p => p.texto === t && Math.abs((+p.criada || 0) - m.q) < 6 * 3600000) || null;
+}
+/* mensagem de piada que chegou antes do público do Takaba: o julgamento aparece em instantes */
+const piadaChegando = m => !!m && m.quem === 'takaba' && typeof m.texto === 'string' && m.texto.startsWith(MARCA_PIADA)
+  && !m.texto.startsWith(MARCA_VEREDITO) && Date.now() - m.q < 10 * 60000;
+const ehVeredito = m => !!m && m.quem === 'takaba' && typeof m.texto === 'string' && m.texto.startsWith(MARCA_VEREDITO);
+
+/* ---------- saneamento ---------- */
+function piadasSaneadas(l){
+  return (Array.isArray(l) ? l : []).filter(p => p && typeof p === 'object' && p.id && typeof p.texto === 'string')
+    .slice(0, PIADAS_GUARDADAS).map(p => {
+      const r = p.res && typeof p.res === 'object' ? p.res : null;
+      const vs = {};
+      if(r && r.votos && typeof r.votos === 'object') JUIZES.forEach(k => { const v = r.votos[k]; vs[k] = v === 1 || v === -1 ? v : 0; });
+      return {id:String(p.id).slice(0, 40), texto:String(p.texto).slice(0, PIADA_TAMANHO),
+        criada:+p.criada || 0, fecha:+p.fecha || 0, msg:Math.max(0, Math.round(+p.msg || 0)),
+        status:p.status === 'fechada' && r && VEREDITOS[r.cod] ? 'fechada' : 'votando',
+        res:r && VEREDITOS[r.cod] ? {cod:r.cod, ri:Math.max(0, +r.ri || 0), nao:Math.max(0, +r.nao || 0), votos:vs,
+          xp:Math.max(0, Math.round(+r.xp || 0)), salva:typeof r.salva === 'string' ? r.salva.slice(0, 20) : '',
+          perdoada:!!r.perdoada, q:+r.q || 0} : null};
+    });
+}
+function votosSaneados(o){
+  const lista = [];
+  if(o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach(pid => {
+    const v = o[pid];
+    if(v && (v.v === 1 || v.v === -1)) lista.push([String(pid).slice(0, 40), {v:v.v, q:+v.q || 0}]);
+  });
+  lista.sort((a, b) => b[1].q - a[1].q);
+  const r = {};
+  lista.slice(0, VOTOS_GUARDADOS).forEach(([k, v]) => { r[k] = v; });
+  return r;
+}
+
+/* =====================================================================
+   A ESTANTE — obras concluídas, com nota e tempo
+   Concluir pede de 1 a 5 estrelas (o comentário é opcional) e guarda quanto
+   tempo levou: das indicadas, desde que a pessoa aceitou; das por conta
+   própria, desde que começou a acompanhar. As indicadas continuam morando em
+   state.obras (é por lá que a resposta volta para quem indicou); as por conta
+   própria saem da lista de leitura e vêm para state.estante.
+   ===================================================================== */
+const dataDe = ts => {
+  const d = new Date(+ts || 0);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+/* 'AAAA-MM-DD' do próprio aparelho vira meio-dia local (Date.parse leria como UTC e voltaria um dia) */
+function tsDoDia(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], 12).getTime() : 0;
+}
+const ddmm = ts => { const d = new Date(+ts || 0); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const estrelasDe = n => { n = Math.max(0, Math.min(5, Math.round(+n || 0))); return '★'.repeat(n) + '☆'.repeat(5 - n); };
+function textoDias(d){
+  if(d == null || d < 0) return '';
+  if(d === 0) return 'no mesmo dia';
+  if(d === 1) return 'em 1 dia';
+  return `em ${d} dias`;
+}
+/* quando a obra começou a contar */
+function inicioDaObra(o){
+  if(!o) return 0;
+  if(ehPessoal(o)) return +o.criado || 0;
+  return +o.aceitaEm || +o.quando || 0;
+}
+function diasDaObra(o, fim){
+  const ini = inicioDaObra(o);
+  if(!ini) return null;
+  return Math.max(0, diasEntre(dataDe(ini), dataDe(fim || Date.now())));
+}
+
+/* ---------- concluir ---------- */
+function concluirObra(oid, estrelas, comentario){
+  const o = acharObra(oid); if(!o) return null;
+  const e = Math.max(1, Math.min(5, Math.round(+estrelas || 0)));
+  const c = String(comentario || '').trim().slice(0, 500);
+  const agora = Date.now(), dias = diasDaObra(o, agora);
+  const marca = `${o.titulo} · ${estrelasDe(e)}`;
+  if(ehPessoal(o)){
+    const i = state.lendo.indexOf(o);
+    if(i > -1) state.lendo.splice(i, 1);
+    if(state.focoCfg && state.focoCfg.obra === o.id) state.focoCfg.obra = '';
+    if(!Array.isArray(state.estante)) state.estante = [];
+    state.estante.unshift({id:o.id, titulo:o.titulo, tipo:o.tipo, onde:numOnde(o.onde), estrelas:e, nota:c,
+      inicio:inicioDaObra(o), fim:agora, dias:dias == null ? null : dias});
+    state.estante = state.estante.slice(0, ESTANTE_MAX);
+    anotar(`Terminou "${o.titulo}" · ${e} ${e === 1 ? 'estrela' : 'estrelas'}`, 'bom');
+    publicar(`terminou ${marca}`);
+    return {o, e, dias, xp:0, pessoal:true};
+  }
+  o.status = 'concluida'; o.nota = c; o.estrelas = e;
+  o.concluidaEm = hoje(); o.concluidaQ = agora; o.dias = dias == null ? null : dias;
+  const xp = ganhar(120, `Concluiu "${o.titulo}"`);
+  marcarDiaProdutivo();
+  publicar(`concluiu ${marca}`);
+  return {o, e, dias, xp, pessoal:false};
+}
+/* nota para uma obra concluída antes das estrelas existirem — sem XP */
+function avaliarDepois(oid, estrelas, comentario){
+  const e = Math.max(1, Math.min(5, Math.round(+estrelas || 0)));
+  const o = (state.obras || []).find(x => x.id === oid && x.status === 'concluida');
+  if(o){
+    o.estrelas = e;
+    if(comentario != null && String(comentario).trim()) o.nota = String(comentario).trim().slice(0, 500);
+    if(o.dias == null){ const fim = +o.concluidaQ || tsDoDia(o.concluidaEm); if(fim) o.dias = diasDaObra(o, fim); }
+    anotar(`Deu ${e} ${e === 1 ? 'estrela' : 'estrelas'} para "${o.titulo}"`, '');
+    return o;
+  }
+  const x = (state.estante || []).find(y => y.id === oid);
+  if(x){ x.estrelas = e; if(comentario != null && String(comentario).trim()) x.nota = String(comentario).trim().slice(0, 500); return x; }
+  return null;
+}
+
+/* ---------- a estante, num formato só ----------
+   {id, t, k (tipo), e (estrelas, 0 = sem nota), c (comentário), d (dias ou -1),
+    q (quando terminou), de (quem indicou, ou '')} */
+function estanteMinha(){
+  const l = [];
+  (state.obras || []).filter(o => o.para === state.quem && o.status === 'concluida').forEach(o => {
+    const q = +o.concluidaQ || tsDoDia(o.concluidaEm) || +o.quando || 0;
+    l.push({id:o.id, t:o.titulo, k:o.tipo, e:+o.estrelas || 0, c:o.nota || '',
+      d:o.dias == null ? -1 : +o.dias, q, de:o.de && o.de !== state.quem ? o.de : ''});
+  });
+  (state.estante || []).forEach(x => l.push({id:x.id, t:x.titulo, k:x.tipo, e:+x.estrelas || 0, c:x.nota || '',
+    d:x.dias == null ? -1 : +x.dias, q:+x.fim || 0, de:''}));
+  return l.sort((a, b) => b.q - a.q);
+}
+function estanteDe(k){ return k === state.quem ? estanteMinha() : (((state.perfis[k] || {}).fim) || []); }
+function mediaDaEstante(l){
+  const notas = (l || []).filter(x => x.e > 0);
+  if(!notas.length) return null;
+  return {media:notas.reduce((t, x) => t + x.e, 0) / notas.length, n:notas.length};
+}
+const mediaTxt = m => m ? m.media.toFixed(1).replace('.', ',') : '';
+
+/* o que sobe para os outros verem */
+function estanteParaRede(){
+  return estanteMinha().slice(0, 30).map(x => ({t:String(x.t).slice(0, 80), k:x.k, e:x.e, c:String(x.c || '').slice(0, 280),
+    d:x.d, q:x.q, de:x.de}));
+}
+/* o que desce: a estante de outro assento */
+function estanteDaRede(l){
+  return (Array.isArray(l) ? l : []).filter(x => x && x.t).slice(0, 30).map(x => ({
+    t:String(x.t).slice(0, 80), k:String(x.k || '').slice(0, 20), e:Math.max(0, Math.min(5, Math.round(+x.e || 0))),
+    c:String(x.c || '').slice(0, 280), d:Number.isFinite(+x.d) && +x.d >= 0 ? Math.round(+x.d) : -1,
+    q:+x.q || 0, de:PESSOAS[x.de] ? x.de : ''}));
+}
+function estanteSaneada(l){
+  return (Array.isArray(l) ? l : []).filter(x => x && typeof x === 'object' && x.id && x.titulo).slice(0, ESTANTE_MAX).map(x => ({
+    id:String(x.id).slice(0, 40), titulo:String(x.titulo).slice(0, 80), tipo:String(x.tipo || 'Mangá').slice(0, 20),
+    onde:numOnde(x.onde), estrelas:Math.max(0, Math.min(5, Math.round(+x.estrelas || 0))), nota:String(x.nota || '').slice(0, 500),
+    inicio:+x.inicio || 0, fim:+x.fim || 0, dias:x.dias == null ? null : Math.max(0, Math.round(+x.dias || 0))}));
 }
 
 /* O script do servidor, igual ao arquivo supabase.sql. Fica dentro do app para o
@@ -3924,7 +4995,9 @@ function vPerfil(){
       <div class="sub"><span>${metasPorCarga() - (state.metasDesdeCarga % metasPorCarga())} meta(s) para a próxima</span></div></div></div>`;
   if(k === 'takaba')
     extra = `<div class="item"><div class="corpo"><strong>Chance de virar piada · ${Math.round(chanceDePiada()*100)}%</strong>
-      <div class="sub"><span>toda tarefa pode render o dobro, às vezes o triplo</span></div></div></div>`;
+      <div class="sub">${vaiaAtiva() ? `<span class="cor-ruim">a plateia foi embora depois da vaia; volta às ${hhmm(state.vaiaAte)}</span>`
+        : '<span>toda tarefa pode render o dobro, às vezes o triplo</span>'}
+      ${state.penalidades ? `<span>${state.penalidades} ${state.penalidades === 1 ? 'cobrança' : 'cobranças'} para rir</span>` : ''}</div></div></div>`;
   if(k === 'dokja')
     extra = `<div class="item"><div class="corpo"><strong>Multiplicador fixo · ×${multiplicador().toFixed(2)}</strong>
       <div class="sub"><span>${state.antecipadas.length} meta(s) antecipada(s)</span>
@@ -4071,13 +5144,19 @@ function vConselho(){
   return cab + (sub === 'canal' ? vCanal() : vMesa());
 }
 /* onde parou: as três obras mais recentes de alguém, para o cartão dele */
-function ondeNoCartao(k, lista){
-  if(!lista || !lista.length) return '';
+function ondeNoCartao(k, lista, fim){
+  lista = lista || []; fim = fim || [];
+  if(!lista.length && !fim.length) return '';
+  const ultima = fim[0];
   return `<div class="onde-mini">
-    <div class="lbl">acompanhando</div>
+    ${lista.length ? `<div class="lbl">acompanhando</div>
     ${lista.slice(0,3).map(x => `<div class="onde-linha"><span class="onde-tit">${esc(x.t)}</span>
-      <span class="onde-n">${esc(rotuloOndeCurto(x.k, x.n))}</span></div>`).join('')}
-    ${lista.length > 3 ? `<button class="btn mini fantasma mt4" data-ac="ver-onde" data-k="${k}">Ver as ${lista.length}</button>` : ''}
+      <span class="onde-n">${esc(rotuloOndeCurto(x.k, x.n))}</span></div>`).join('')}` : ''}
+    ${ultima ? `<div class="lbl${lista.length ? ' mt4' : ''}">última concluída</div>
+      <div class="onde-linha"><span class="onde-tit">${esc(ultima.t)}</span>
+        <span class="onde-n">${ultima.e ? estrelasDe(ultima.e) : 'sem nota'}</span></div>` : ''}
+    ${lista.length > 3 || fim.length ? `<button class="btn mini fantasma mt4" data-ac="ver-onde" data-k="${k}">${
+      fim.length ? `Ver as obras · ${fim.length} ${fim.length === 1 ? 'concluída' : 'concluídas'}` : `Ver as ${lista.length}`}</button>` : ''}
   </div>`;
 }
 /* Quando a Quarta Parede dorme, o ícone do Dokja vira o da noite — no celular dele
@@ -4096,7 +5175,8 @@ function vMesa(){
          pecas:minhasPecas().length, auge:noAuge()?1:0, seq:state.sequencia, quando:agora,
          dia:hoje(), habitos:[(state.habitos||[]).filter(h=>h.feito).length, (state.habitos||[]).length],
          diaria:(state.diaria && state.diaria.ativa) ? (state.diaria.okEm === hoje() ? 1 : 0) : -1,
-         focoMin:focoHoje().min, foco:focoRodando() ? state.foco : null, vivo:1, onde:listaOnde()}
+         focoMin:focoHoje().min, foco:focoRodando() ? state.foco : null, vivo:1, onde:listaOnde(),
+         fim:estanteMinha()}
       : state.perfis[k];
     const totalPecas = EQUIP[k] ? EQUIP[k].pecas.length : 5;
     const rk = d ? rankDe(d.xpTotal, k) : null;
@@ -4124,7 +5204,8 @@ function vMesa(){
                   ${d.focoMin ? `<span>${d.focoMin} min de foco</span>` : ''}</div>` : ''}
                 ${emFoco ? `<div class="em-foco">${emFoco.fase === 'foco' ? 'Em foco' : 'Na pausa'} até ${hhmm(emFoco.fim)}</div>` : ''}
                 ${k === 'dokja' && d.sono ? `<div class="sub"><span>a Quarta Parede dorme hoje</span></div>` : ''}
-                ${ondeNoCartao(k, d.onde)}`
+                ${k === 'takaba' ? linhaPalco() : ''}
+                ${ondeNoCartao(k, d.onde, d.fim)}`
              : `<div class="nota">${Nuvem.ligada()
                   ? 'Ainda não apareceu no servidor. Aparece quando abrir o app com o convite.'
                   : 'Sem notícias. Com o servidor ligado, ele aparece aqui sozinho.'}</div>`}
@@ -4199,7 +5280,9 @@ function vObras(){
           ${o.ondeEm ? `<span>${haQuanto(o.ondeEm)}</span>` : ''}</div>` : ''}
         ${o.porque ? `<div class="nota citacao">“${esc(o.porque)}”</div>` : ''}
         ${o.justificativa ? `<div class="nota cor-ruim">Recusa: ${esc(o.justificativa)}</div>` : ''}
-        ${o.nota ? `<div class="nota">Veredito: ${esc(o.nota)}</div>` : ''}
+        ${o.status === 'concluida' && +o.estrelas ? `<div class="estrelas mt4" aria-label="${+o.estrelas} de 5 estrelas">${estrelasDe(o.estrelas)}
+          <span class="estrelas-txt">${esc(ESTRELAS_TXT[+o.estrelas])}${o.dias != null && o.dias >= 0 ? ` · ${esc(textoDias(+o.dias))}` : ''}</span></div>` : ''}
+        ${o.nota ? `<div class="nota">${recebida ? 'Você achou' : 'Veredito'}: ${esc(o.nota)}</div>` : ''}
         ${recebida && (o.status==='pendente'||o.status==='aceita') ? `
           <div class="botoes">
             ${o.status==='pendente'?`<button class="btn mini solid" data-ac="aceitar" data-id="${o.id}">Aceitar</button>`:''}
@@ -4230,12 +5313,15 @@ function vObras(){
           <strong>${esc(o.titulo)}</strong>
           <div class="sub"><span>${esc(o.tipo)}</span>${o.vistos ? `<span>${o.vistos} visto(s) nas pausas</span>` : ''}</div>
           ${blocoOnde(o)}
+          <div class="botoes"><button class="btn mini" data-ac="concluir" data-id="${esc(o.id)}">Terminei</button></div>
         </div>
       </div>`).join('')
       : `<div class="vazio">O que você lê ou assiste fora das indicações entra aqui.<br>
           Os outros três veem onde você parou.</div>`}
     <button class="btn mt12" data-ac="lendo-novo">Acompanhar uma obra</button>
   </div>
+
+  ${blocoEstante()}
 
   <h2 class="title">Suas indicações</h2>
   <div class="painel">
@@ -4590,6 +5676,8 @@ function vLoja(){
     ${pecas.map(linhaPeca).join('')}
   </div>
 
+  ${blocoItens()}
+
   <h2 class="title">Recompensas de verdade</h2>
   <div class="painel">
     <div class="nota sem-topo">Moeda também compra coisa fora do app. Você escreve o que vale e quanto custa.</div>
@@ -4887,7 +5975,8 @@ function anunciarNovidades(ev){
         const st = e.obra.status;
         if(st === 'concluida'){
           anotar(`${quem.real} concluiu "${e.obra.titulo}"`, 'bom');
-          if(mostrados++ < 3) avisar('Troca', FALAS.veredito(quem.constelacao, e.obra.titulo, e.obra.nota));
+          if(mostrados++ < 3) avisar('Troca', FALAS.veredito(quem.constelacao, e.obra.titulo, e.obra.nota,
+            +e.obra.estrelas || 0, e.obra.dias));
         } else if(st === 'recusada'){
           anotar(`${quem.real} recusou "${e.obra.titulo}"`, '');
           if(mostrados++ < 3) avisar('Recusa', FALAS.recusou(quem.constelacao, e.obra.titulo, e.obra.justificativa || '—'));
@@ -4954,19 +6043,25 @@ function htmlProblemaCanal(){
 }
 function htmlCanal(){
   const msgs = canalVivas();
+  const fixo = htmlPalcoFixo(msgs);
   if(!msgs.length){
-    if(!Canal.jaCarregou && !Canal.problema) return `<div class="vazio">Abrindo o canal…</div>`;
-    return `<div class="vazio">Nenhuma mensagem nos últimos ${esc(textoPrazo(state.canal.horas))}.<br>
+    if(!Canal.jaCarregou && !Canal.problema) return fixo + `<div class="vazio">Abrindo o canal…</div>`;
+    return fixo + `<div class="vazio">Nenhuma mensagem nos últimos ${esc(textoPrazo(state.canal.horas))}.<br>
       Escreva a primeira aqui embaixo.</div>`;
   }
   const lido = +Canal.lidoAte || 0;
-  let html = '', dia = '', ant = null, novas = false;
+  let html = fixo, dia = '', ant = null, novas = false;
   msgs.forEach(m => {
     const d = diaDe(m.q);
     if(d !== dia){ html += `<div class="canal-dia"><span>${esc(rotuloDia(m.q))}</span></div>`; dia = d; ant = null; }
     if(!novas && lido && m.id > lido && m.quem !== state.quem){
       html += `<div class="canal-novas"><span>novas</span></div>`; novas = true; ant = null;
     }
+    /* a piada do Takaba e o veredito da plateia têm cara própria */
+    const pz = piadaDaMensagem(m);
+    if(pz){ html += htmlPiadaNoCanal(pz, m); ant = null; return; }
+    if(ehVeredito(m)){ html += htmlVereditoNoCanal(m); ant = null; return; }
+    if(piadaChegando(m)){ html += htmlPiadaChegando(m); ant = null; return; }
     const eu = m.quem === state.quem, p = PESSOAS[m.quem];
     const junto = ant && ant.quem === m.quem && m.q - ant.q < 5 * 60000;
     html += `<div class="msg${eu ? ' eu' : ''}${junto ? ' junto' : ''}" style="--c:${corDe(m.quem)}">
@@ -5152,8 +6247,10 @@ function largarLendo(oid){
 function folhaOndeDe(k){
   const p = PESSOAS[k]; if(!p) return;
   const lista = k === state.quem ? listaOnde() : ((state.perfis[k] || {}).onde || []);
+  const fim = estanteDe(k);
   folha(`<div class="folha">
-    <h3>Onde ${esc(p.real)} parou</h3>
+    <h3>As obras de ${esc(p.real)}</h3>
+    <div class="lbl">acompanhando</div>
     <div class="painel">
       ${lista.length ? lista.map(x => `<div class="item">
           <div class="corpo"><strong>${esc(x.t)}</strong>
@@ -5161,6 +6258,11 @@ function folhaOndeDe(k){
               ${x.d && PESSOAS[x.d] ? `<span>indicação de ${esc(PESSOAS[x.d].real)}</span>` : ''}
               ${x.q ? `<span>${haQuanto(x.q)}</span>` : ''}</div></div></div>`).join('')
         : `<div class="vazio">Nada marcado ainda.</div>`}
+    </div>
+    <div class="lbl mt12">concluídas</div>
+    <div class="painel estante">
+      ${resumoEstante(fim)}
+      ${fim.length ? fim.map(x => linhaEstante(x, false)).join('') : `<div class="vazio">Nenhuma obra concluída ainda.</div>`}
     </div>
     <button class="btn fantasma" data-ac="fechar">Fechar</button>
   </div>`);
@@ -5170,6 +6272,250 @@ function textoVisto(oid, n){
   const o = acharObra(oid);
   if(o && unidadeDe(o.tipo) && numOnde(o.onde) > 0) return `Marcado: ${rotuloOnde(o.tipo, o.onde)} de ${o.titulo}`;
   return `Marcado: ${n} visto(s) nas pausas`;
+}
+
+/* =====================================================================
+   NA TELA: os itens da história, o palco do Takaba e a estante
+   ===================================================================== */
+
+/* ---------- itens da história (aba Loja) ---------- */
+function blocoItens(){
+  const loja = ITENS[state.quem]; if(!loja) return '';
+  const ligados = efeitosLigados();
+  const linha = it => {
+    const n = naMochila(it.id), est = estadoCompraItem(it);
+    const rot = n ? 'Usar' : est === 'ok' ? 'Comprar' : 'Ver';
+    return `<div class="item item-hist${n ? ' tenho' : ''}">
+      <div class="mochila-n" aria-label="${n} na mochila">${n ? `×${n}` : ''}</div>
+      <div class="corpo">
+        <strong>${esc(it.n)}</strong>
+        <div class="desc">${esc(it.d)}</div>
+        <div class="sub mt4"><span class="tag cor-ouro">${esc(EFEITOS[it.ef].curto(it))}</span>
+          <span class="num cor-ouro">${it.c} moedas</span></div>
+      </div>
+      <button class="btn mini ${n || est === 'ok' ? 'solid' : 'fantasma'}" data-ac="ver-item" data-id="${it.id}">${rot}</button>
+    </div>`;
+  };
+  return `
+  <h2 class="title">${esc(loja.titulo)}</h2>
+  <div class="painel itens-hist">
+    <div class="nota sem-topo">${esc(loja.nota)} Cada item vai para a mochila (até ${ITENS_MAX} de cada) e se usa uma vez.</div>
+    ${ligados.length ? `<div class="valendo">
+        <div class="lbl">valendo agora</div>
+        ${ligados.map(x => `<div class="valendo-l${x.mau ? ' mau' : ''}">${x.n ? `<b>${esc(x.n)}</b> ` : ''}${esc(x.t)}</div>`).join('')}
+      </div>` : ''}
+    ${loja.itens.map(linha).join('')}
+  </div>`;
+}
+function verItem(iid){
+  const it = acharItem(iid); if(!it) return;
+  const n = naMochila(it.id), est = estadoCompraItem(it), trava = n ? travaDoItem(it) : '';
+  folha(`<div class="folha">
+    <h3>${esc(it.n)}</h3>
+    <div class="fala">${esc(it.d)}</div>
+    <div class="painel"><div class="item"><div class="corpo">
+      <strong class="leve">${esc(EFEITOS[it.ef].longo(it))}</strong></div></div></div>
+    <div class="nota sem-topo">Na mochila: ${n} de ${ITENS_MAX}.</div>
+    ${n ? `<button class="btn solid" data-ac="usar-item" data-id="${it.id}" ${trava ? 'disabled' : ''}>Usar agora</button>
+           ${trava ? `<div class="nota">${esc(trava)}.</div>` : ''}` : ''}
+    <button class="btn ${n ? '' : 'solid'} mt8" data-ac="comprar-item" data-id="${it.id}" ${est === 'ok' ? '' : 'disabled'}>
+      Comprar por ${it.c} moedas</button>
+    ${est === 'moeda' ? `<div class="nota">Faltam <b class="cor-ruim">${it.c - state.moedas} moedas</b>.</div>`
+      : est === 'cheio' ? `<div class="nota">A mochila já tem ${ITENS_MAX} desse.</div>` : ''}
+    <button class="btn fantasma mt8" data-ac="fechar">Fechar</button>
+  </div>`);
+}
+
+/* ---------- o palco ---------- */
+function faltaTxt(ts){
+  const ms = (+ts || 0) - Date.now();
+  if(ms <= 0) return 'o prazo acabou';
+  const m = Math.ceil(ms / 60000);
+  if(m < 60) return `fecha em ${m} min`;
+  return `fecha em ${Math.round(m / 60)} h`;
+}
+function votosHtml(p){
+  const vs = votosDa(p);
+  return `<div class="piada-votos">${JUIZES.map(k => {
+    const v = vs[k] || 0, nome = k === state.quem ? 'Você' : PESSOAS[k].real;
+    const t = v > 0 ? 'riu' : v < 0 ? 'não riu' : 'ainda não votou';
+    return `<span class="voto ${v > 0 ? 'ri' : v < 0 ? 'nao' : 'falta'}" style="--c:${corDe(k)}">${esc(nome)} ${t}</span>`;
+  }).join('')}</div>`;
+}
+function rodapePiada(p, hora){
+  const h = hora ? `${hhmm(hora)} · ` : '';
+  if(p.status === 'fechada' && p.res){
+    const v = VEREDITOS[p.res.cod];
+    return `<div class="piada-pe res v-${p.res.cod}">${h}<b>${esc(v.n)}.</b> ${esc(v.efeito)}</div>`;
+  }
+  if(piadaVencida(p)) return `<div class="piada-pe">${h}O prazo acabou. O veredito sai quando o app do ${esc(PESSOAS.takaba.real)} abrir.</div>`;
+  return `<div class="piada-pe">${h}${esc(faltaTxt(p.fecha))}, ou quando os três votarem</div>`;
+}
+function botoesPiada(p){
+  if(!souJuiz() || p.status !== 'votando' || piadaVencida(p)) return '';
+  const meu = votoDe(state.quem, p.id);
+  return `<div class="piada-botoes">
+    <button class="btn mini ${meu === 1 ? 'solid' : ''}" data-ac="piada-votar" data-id="${esc(p.id)}" data-v="1" aria-pressed="${meu === 1}">Ri</button>
+    <button class="btn mini ${meu === -1 ? 'ruim' : 'fantasma'}" data-ac="piada-votar" data-id="${esc(p.id)}" data-v="-1" aria-pressed="${meu === -1}">Não ri</button>
+  </div>`;
+}
+/* a mensagem da piada, dentro da conversa */
+function htmlPiadaNoCanal(p, m){
+  const eu = state.quem === 'takaba';
+  return `<div class="msg piada${eu ? ' eu' : ''}" style="--c:${corDe('takaba')}">
+    <div class="msg-quem">${eu ? 'Você subiu ao palco' : `${esc(PESSOAS.takaba.icone)} ${esc(PESSOAS.takaba.real)} subiu ao palco`}</div>
+    <div class="msg-bolha piada-bolha">
+<span class="msg-txt">${esc(p.texto)}</span>${votosHtml(p)}${botoesPiada(p)}${rodapePiada(p, m ? m.q : 0)}
+    </div>
+  </div>`;
+}
+function htmlPiadaChegando(m){
+  /* puxa o público do Takaba logo, em vez de esperar a volta normal */
+  try{ if(Nuvem.ligada()) Nuvem.agendar(); }catch(e){}
+  return `<div class="msg piada" style="--c:${corDe('takaba')}">
+    <div class="msg-quem">${esc(PESSOAS.takaba.icone)} ${esc(PESSOAS.takaba.real)} subiu ao palco</div>
+    <div class="msg-bolha piada-bolha">
+<span class="msg-txt">${esc(m.texto.slice(MARCA_PIADA.length))}</span><div class="piada-pe">${hhmm(m.q)} · o julgamento aparece em instantes</div>
+    </div>
+  </div>`;
+}
+/* piada aberta cuja mensagem já saiu do prazo do canal (ou ainda não chegou): fica presa no topo */
+function htmlPalcoFixo(vivas){
+  const p = piadaAberta(); if(!p) return '';
+  if((vivas || []).some(m => piadaDaMensagem(m) === p)) return '';
+  return `<div class="painel palco-fixo" style="--c:${corDe('takaba')}">
+    <div class="lbl">no palco agora</div>
+    <div class="palco-txt">“${esc(p.texto)}”</div>
+    ${votosHtml(p)}${botoesPiada(p)}${rodapePiada(p)}
+  </div>`;
+}
+function htmlVereditoNoCanal(m){
+  return `<div class="canal-evento" style="--c:${corDe('takaba')}"><span>${esc(m.texto.slice(MARCA_PIADA.length))}</span></div>`;
+}
+function tabelaVereditos(){
+  return `<div class="vereditos">${ORDEM_VEREDITOS.map(c => `<div class="veredito v-${c}">
+      <strong>${esc(VEREDITOS[c].n)}</strong><span class="regra">${esc(VEREDITOS[c].regra)}</span>
+      <span class="efeito">${esc(VEREDITOS[c].efeito)}</span></div>`).join('')}</div>`;
+}
+/* a folha do poder do Takaba, com o servidor ligado */
+function folhaPalco(){
+  const aberta = piadaAberta();
+  if(aberta){
+    folha(`<div class="folha">
+      <h3>No palco agora</h3>
+      <div class="fala">“${esc(aberta.texto)}”</div>
+      ${votosHtml(aberta)}${rodapePiada(aberta)}
+      <div class="nota">A cobrança fica reservada até o veredito.</div>
+      <button class="btn solid mt12" data-ac="ir-canal">Ver no Canal</button>
+      <button class="btn fantasma mt8" data-ac="fechar">Fechar</button></div>`);
+    return;
+  }
+  const salva = quantosGuardados('piadaSalva');
+  const nomes = JUIZES.map(k => PESSOAS[k].real);
+  folha(`<div class="folha">
+    <h3>Isso Foi Engraçado</h3>
+    <div class="texto">Escreva uma piada sobre alguma cobrança que você levou. Ela vai para o Canal, e
+      ${esc(nomes.slice(0, -1).join(', '))} e ${esc(nomes[nomes.length - 1])} têm ${PIADA_HORAS} horas para julgar.</div>
+    ${vaiaAtiva() ? `<div class="nota">A plateia foi embora até ${hhmm(state.vaiaAte)}, mas o palco continua aberto: dá para contar outra.</div>` : ''}
+    <label class="campo mt12"><span class="lbl">A piada</span>
+      <textarea id="tkPiada" maxlength="${PIADA_TAMANHO}" placeholder="conte aí"></textarea></label>
+    <button class="btn solid" data-ac="salvar-piada" ${state.penalidades ? '' : 'disabled'}>Subir ao palco</button>
+    <div class="nota">${state.penalidades
+      ? `Cobranças para rir: ${state.penalidades}.` : 'Você não tem cobrança nenhuma pra rir agora.'}
+      ${salva ? ` O ${esc(nomeItem(filaGuardada('piadaSalva')[0]))} vai segurar um "não ri".` : ''}</div>
+    <div class="lbl mt12">como a plateia decide</div>
+    ${tabelaVereditos()}
+    <button class="btn fantasma mt12" data-ac="fechar">Fechar</button></div>`);
+}
+/* no cartão do Takaba, na Mesa */
+function linhaPalco(){
+  const p = piadaAberta(); if(!p || piadaVencida(p)) return '';
+  const falta = souJuiz() && !votoDe(state.quem, p.id);
+  return `<div class="palco-linha">
+    <span>Piada no palco · ${esc(faltaTxt(p.fecha))}</span>
+    ${falta ? `<button class="btn mini solid" data-ac="ir-canal">Votar</button>` : ''}</div>`;
+}
+
+/* ---------- estrelas e estante ---------- */
+function htmlEscolhaEstrelas(){
+  return `<div class="lbl">sua nota</div>
+    <div class="estrelas-escolha" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+      ${[1,2,3,4,5].map(n => `<button type="button" class="estrela" data-ac="estrela" data-n="${n}" role="radio"
+        aria-checked="false" aria-label="${n} ${n === 1 ? 'estrela' : 'estrelas'}">★</button>`).join('')}
+    </div>
+    <div class="estrela-txt">Toque nas estrelas</div>`;
+}
+function formConcluir(oid){
+  const o = acharObra(oid); if(!o) return;
+  const pessoal = ehPessoal(o), dias = diasDaObra(o, Date.now());
+  const desde = dias == null ? '' : `${pessoal ? 'Você começou a acompanhar' : 'Você aceitou'} ${dias === 0 ? 'hoje' : `há ${dias} ${dias === 1 ? 'dia' : 'dias'}`}. `;
+  folha(`<div class="folha" id="flConcluir" data-e="0">
+    <h3>${pessoal ? 'Terminei' : 'Concluí'} "${esc(o.titulo)}"</h3>
+    ${htmlEscolhaEstrelas()}
+    <label class="campo"><span class="lbl">O que achou (opcional)</span>
+      <textarea id="cnNota" maxlength="500" placeholder="${pessoal ? 'fica na sua estante' : 'vai junto para quem indicou'}"></textarea></label>
+    <div class="nota sem-topo">${desde}A nota e o tempo ficam na sua estante, e o conselho vê.
+      ${pessoal ? 'Obra por conta própria não rende XP.' : 'Vale 120 XP, com o bônus da sua classe por cima.'}</div>
+    <button class="btn solid" data-ac="salvar-conclusao" data-id="${esc(oid)}">Registrar</button>
+    <button class="btn fantasma mt8" data-ac="fechar">Voltar</button>
+  </div>`);
+}
+function formAvaliar(oid){
+  const x = estanteMinha().find(y => y.id === oid); if(!x) return;
+  folha(`<div class="folha" id="flConcluir" data-e="0">
+    <h3>Nota para "${esc(x.t)}"</h3>
+    ${htmlEscolhaEstrelas()}
+    <label class="campo"><span class="lbl">O que achou (opcional)</span>
+      <textarea id="cnNota" maxlength="500" placeholder="${x.c ? '' : 'se quiser, escreve'}">${esc(x.c || '')}</textarea></label>
+    <div class="nota sem-topo">Essa você concluiu antes de existir nota. Dar nota agora não rende XP.</div>
+    <button class="btn solid" data-ac="salvar-avaliacao" data-id="${esc(oid)}">Salvar a nota</button>
+    <button class="btn fantasma mt8" data-ac="fechar">Voltar</button>
+  </div>`);
+}
+function estrelasEscolhidas(){
+  const f = $('flConcluir');
+  return f ? Math.max(0, Math.min(5, Math.round(+f.dataset.e || 0))) : 0;
+}
+function marcarEstrela(el){
+  const f = el.closest('.folha'); if(!f) return;
+  const n = Math.max(1, Math.min(5, +el.dataset.n || 1));
+  f.dataset.e = n;
+  f.querySelectorAll('.estrela').forEach(b => {
+    b.classList.toggle('on', +b.dataset.n <= n);
+    b.setAttribute('aria-checked', +b.dataset.n === n ? 'true' : 'false');
+  });
+  const t = f.querySelector('.estrela-txt'); if(t) t.textContent = ESTRELAS_TXT[n];
+}
+function linhaEstante(x, minha){
+  return `<div class="item estante-item">
+    <div class="corpo">
+      <strong>${esc(x.t)}</strong>
+      ${x.e ? `<div class="estrelas" aria-label="${x.e} de 5 estrelas">${estrelasDe(x.e)}<span class="estrelas-txt">${esc(ESTRELAS_TXT[x.e])}</span></div>`
+        : minha ? `<button class="btn mini mt4" data-ac="avaliar" data-id="${esc(x.id)}">Dar nota</button>`
+        : `<div class="sub"><span>sem nota</span></div>`}
+      <div class="sub">
+        ${x.k ? `<span>${esc(x.k)}</span>` : ''}
+        ${x.d >= 0 ? `<span>${esc(textoDias(x.d))}</span>` : ''}
+        <span>${x.de && PESSOAS[x.de] ? `indicação de ${esc(PESSOAS[x.de].real)}` : 'por conta própria'}</span>
+        ${x.q ? `<span>${ddmm(x.q)}</span>` : ''}</div>
+      ${x.c ? `<div class="nota citacao">“${esc(x.c)}”</div>` : ''}
+    </div></div>`;
+}
+function resumoEstante(l){
+  const m = mediaDaEstante(l);
+  if(!m) return '';
+  return `<div class="estante-media"><span class="estrelas">${estrelasDe(Math.round(m.media))}</span>
+    <span>média ${mediaTxt(m)} em ${m.n} ${m.n === 1 ? 'obra avaliada' : 'obras avaliadas'}</span></div>`;
+}
+function blocoEstante(){
+  const l = estanteMinha();
+  return `
+  <h2 class="title">Concluídas${l.length ? ` · ${l.length}` : ''}</h2>
+  <div class="painel estante">
+    ${resumoEstante(l)}
+    ${l.length ? l.map(x => linhaEstante(x, true)).join('')
+      : `<div class="vazio">Quando você terminar uma obra, ela vem para cá<br>com a nota que você deu e o tempo que levou.</div>`}
+  </div>`;
 }
 
 </script>
@@ -5332,7 +6678,8 @@ function salvarRecusa(oid){
   if(!j){ toast('O conselho pede o motivo', 'mau'); return; }
   const adapt = (($('rcAdapt')||{}).checked);
   if(adapt){
-    o.status = 'aceita'; o.tipo = 'Mangá'; o.justificativa = j + ' — aceito pelo material original';
+    o.status = 'aceita'; o.aceitaEm = o.aceitaEm || Date.now();
+    o.tipo = 'Mangá'; o.justificativa = j + ' — aceito pelo material original';
     anotar(`Recusou a adaptação de "${o.titulo}", segue pelo original`, '');
     toast('Trocado pelo material original', 'bom');
     fecharFolha(); atualizar();
@@ -5345,27 +6692,25 @@ function salvarRecusa(oid){
     avisar('Recusa', FALAS.recusou(EU().constelacao, o.titulo, j), false, {voz:'recusou'});
   }
 }
-function formConcluir(oid){
-  const o = state.obras.find(x => x.id === oid); if(!o) return;
-  folha(`<div class="folha">
-    <h3>Concluí "${esc(o.titulo)}"</h3>
-    <div class="nota sem-topo">Vale 120 XP, com o bônus da sua classe por cima.</div>
-    <label class="campo"><span class="lbl">Veredito (vai para quem indicou)</span>
-      <textarea id="cnNota" placeholder="o que achou"></textarea></label>
-    <button class="btn solid" data-ac="salvar-conclusao" data-id="${oid}">Registrar</button>
-    <button class="btn fantasma mt8" data-ac="fechar">Voltar</button>
-  </div>`);
-}
 function salvarConclusao(oid){
-  const o = state.obras.find(x => x.id === oid); if(!o) return;
-  o.status = 'concluida'; o.nota = (($('cnNota')||{}).value || '').trim().slice(0,500);
-  o.concluidaEm = hoje();
-  ganhar(120, `Concluiu "${o.titulo}"`);
-  marcarDiaProdutivo();
-  publicar(`concluiu ${o.titulo}`);
-  fecharFolha(); atualizar();
+  const e = estrelasEscolhidas();
+  if(!(e >= 1)){ toast('Escolha de 1 a 5 estrelas', 'mau'); return; }
+  const o = acharObra(oid); if(!o) return;
   const papel = o.tipo === 'Mangá' || o.tipo === 'Manhwa' || o.tipo === 'Novel';
-  avisar('Troca', FALAS.concluiu(EU().constelacao, o.titulo), false, {voz:papel ? 'obra_papel' : 'obra_tela'});
+  const r = concluirObra(oid, e, ($('cnNota')||{}).value || '');
+  if(!r) return;
+  fecharFolha(); atualizar();
+  avisar('Troca', FALAS.concluiuNota(EU(), r), false,
+    {voz: e >= 4 ? 'avaliou_alta' : e <= 2 ? 'avaliou_baixa' : (papel ? 'obra_papel' : 'obra_tela'), titulo:r.pessoal ? 'Terminou' : 'Concluiu'});
+}
+function salvarAvaliacao(oid){
+  const e = estrelasEscolhidas();
+  if(!(e >= 1)){ toast('Escolha de 1 a 5 estrelas', 'mau'); return; }
+  const x = avaliarDepois(oid, e, ($('cnNota')||{}).value || '');
+  if(!x) return;
+  fecharFolha(); atualizar();
+  toast(`${estrelasDe(e)} · ${ESTRELAS_TXT[e]}`, 'bom');
+  comentar(e >= 4 ? 'avaliou_alta' : e <= 2 ? 'avaliou_baixa' : 'obra_tela');
 }
 
 /* =====================================================================
@@ -5457,6 +6802,7 @@ function usarPoder(){
     return;
   }
   if(state.quem === 'takaba'){
+    if(palcoNoServidor()){ folhaPalco(); return; }
     folha(`<div class="folha"><h3>Isso Foi Engraçado</h3>
       <div class="texto">Escreva uma piada sobre alguma cobrança que você levou. Se arrancar riso, vira XP.</div>
       <label class="campo mt12"><span class="lbl">A piada</span>
@@ -5475,10 +6821,25 @@ function usarPoder(){
       <button class="btn fantasma mt8" data-ac="fechar">Fechar</button></div>`);
   }
 }
-function salvarPiada(){
+let subindo = false;
+async function salvarPiada(){
   const t = (($('tkPiada')||{}).value || '').trim();
   if(t.length < 8){ toast('Isso não foi engraçado', 'mau'); return; }
   if(!state.penalidades){ toast('Você não tem cobrança nenhuma pra rir', 'mau'); return; }
+  /* com o servidor, quem decide é a plateia */
+  if(palcoNoServidor()){
+    if(subindo) return;
+    subindo = true;
+    const bt = document.querySelector('[data-ac="salvar-piada"]'); if(bt){ bt.disabled = true; bt.textContent = 'Subindo…'; }
+    let r;
+    try{ r = await subirAoPalco(t); }catch(e){ r = {ok:false, msg:'Não foi. Tente de novo.'}; }
+    subindo = false;
+    if(!r.ok){ toast(r.msg, 'mau'); if(bt){ bt.disabled = false; bt.textContent = 'Subir ao palco'; } return; }
+    fecharFolha(); atualizar();
+    avisar('Palco', FALAS.palcoSubiu(r.piada), false, {voz:'palco_sobe', titulo:'No palco'});
+    if(!r.noCanal) toast('O Canal não respondeu agora. A piada aparece lá presa no topo.', 'mau');
+    return;
+  }
   state.penalidades--;
   const v = state.rota >= 2 ? 160 : 80;
   ganhar(v, `Riu da própria cobrança: "${t.slice(0,40)}"`);
@@ -6135,7 +7496,7 @@ const ACOES = {
   fechar:fecharFolha,
   aceitar(e,el){
     const o = state.obras.find(x => x.id === el.dataset.id); if(!o) return;
-    o.status = 'aceita'; anotar(`Aceitou "${o.titulo}"`, ''); atualizar();
+    o.status = 'aceita'; o.aceitaEm = Date.now(); anotar(`Aceitou "${o.titulo}"`, ''); atualizar();
     toast('Boa sorte.', 'bom');
     comentar('aceitou');
   },
@@ -6143,6 +7504,36 @@ const ACOES = {
   'salvar-recusa'(e,el){ salvarRecusa(el.dataset.id); },
   concluir(e,el){ formConcluir(el.dataset.id); },
   'salvar-conclusao'(e,el){ salvarConclusao(el.dataset.id); },
+  estrela(e,el){ marcarEstrela(el); },
+  avaliar(e,el){ formAvaliar(el.dataset.id); },
+  'salvar-avaliacao'(e,el){ salvarAvaliacao(el.dataset.id); },
+  /* itens da história */
+  'ver-item'(e,el){ verItem(el.dataset.id); },
+  'comprar-item'(e,el){
+    if(!comprarItem(el.dataset.id)) return;
+    toast('Na mochila', 'bom'); atualizar(); verItem(el.dataset.id);
+    comentar('compra');
+  },
+  'usar-item'(e,el){
+    const r = usarItem(el.dataset.id); if(!r) return;
+    fecharFolha(); atualizar();
+    avisar('Item', FALAS.itemUsado(EU(), r.it, r.txt), false, {voz:'item', titulo:r.it.n});
+  },
+  /* o palco */
+  'piada-votar'(e,el){
+    const v = +el.dataset.v > 0 ? 1 : -1;
+    const r = votarPiada(el.dataset.id, v);
+    if(!r.ok){ toast(r.msg, 'mau'); pintarCanal(); return; }
+    toast(v > 0 ? 'Você riu. Dá para mudar até fechar.' : 'Você não riu. Dá para mudar até fechar.', 'bom');
+    pintarCanal();
+    try{ if(aba === 'conselho' && state.subConselho !== 'canal') desenhar(); }catch(x){}
+    comentar(v > 0 ? 'votou_ri' : 'votou_nao');
+  },
+  'ir-canal'(){
+    fecharFolha();
+    if(aba !== 'conselho') trocarAba('conselho');
+    ACOES['sub-canal']();
+  },
   'salvar-meta'(e,el){ salvarMeta(el.dataset.d === '1'); },
   'virar-meta'(e,el){ virarMeta(el.dataset.id); },
   'apagar-meta'(e,el){
