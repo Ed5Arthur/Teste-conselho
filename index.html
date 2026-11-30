@@ -1621,7 +1621,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.6.0';
+const VERSAO = '1.7.0';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -2042,6 +2042,12 @@ const FALAS = {
     + `O Fluxo de Estrelas registra: não há peça acima desta.」`,
   diariaFalhou: `「A diária não foi cumprida.\n\n`
     + `O corpo que você não treinou hoje é o mesmo que vai te carregar amanhã.」`,
+  diariaTreinoFalhou: `「O treino marcado para ontem não aconteceu.\n\n`
+    + `A ficha continua lá. O dia, não. A diária cobra metade do que valia.」`,
+  descansoFalhou: `「O descanso ativo de ontem ficou para trás.\n\n`
+    + `Era o dia leve, e nem ele foi feito. A diária cobra metade do que valia.」`,
+  descansoCumprido: `「O descanso ativo foi cumprido.\n\n`
+    + `Descansar direito também é parte do treino. O Fluxo de Estrelas registra.」`,
   focoFim: (p,min,xp,atraso) => `「'${p.constelacao}' sustentou ${min} minutos de foco.\n\n`
     + (xp ? `+${xp} XP registrados.` : `O limite do dia já tinha sido atingido: o bloco conta, o XP não.`)
     + (atraso ? `\n\nO bloco fechou há ${atraso} — o tempo correu certo mesmo com o conselho fechado.` : '')
@@ -2055,6 +2061,9 @@ const FALAS = {
     + (r.recordes.length ? `\n\n${r.recordes.length === 1 ? 'Recorde novo' : r.recordes.length + ' recordes novos'}: `
       + r.recordes.map(x => { const e = EX(x.ex); return e ? `${e.n} (${textoMarca(e.med, x)})` : ''; }).filter(Boolean).join(', ') + '.' : '')
     + (r.xp ? `\n\n+${r.xp} XP registrados.` : `\n\nOs dois treinos do dia que rendem XP já foram feitos: este conta, o XP não.`)
+    + (r.xpDiaria ? `\n\nA diária de hoje está cumprida: +${r.xpDiaria} XP.`
+      : r.faltouDiaria ? `\n\nPara cumprir a diária, ${r.faltouDiaria === 1 ? 'faltou 1 série' : `faltaram ${r.faltouDiaria} séries`}. `
+        + `Ainda dá tempo hoje: um treino com 70% das séries cumpre.` : '')
     + (r.xpMeta ? `\n\nMeta da semana cumprida: ${r.semana} de ${r.meta}. +${r.xpMeta} XP.`
       : r.semana >= r.meta ? `\n\nA meta da semana já estava cumprida. Treinos nesta semana: ${r.semana}.`
       : `\n\nNesta semana: ${r.semana} de ${r.meta}.`)
@@ -3384,6 +3393,11 @@ const inicial = () => ({
     {id:'d1', nome:'Flexões',     meta:50, feito:0},
     {id:'d2', nome:'Abdominais',  meta:50, feito:0},
     {id:'d3', nome:'Agachamentos',meta:50, feito:0}
+  ],
+    /* com treino montado, a diária segue a semana do treino (39b-treino.js) */
+    segueTreino:true, alvosDescanso:[
+    {id:'r1', nome:'Minutos de alongamento', meta:10, feito:0},
+    {id:'r2', nome:'Minutos de caminhada',   meta:20, feito:0}
   ]},
   diasPerfeitos:0, totalHabitos:0, totalRecaidas:0, diariasOk:0,
   /* loja */
@@ -3712,19 +3726,24 @@ function virarDia(){
   const anterior = state.ultimoDia;
   state.ultimoDia = d;
 
-  /* diária de ontem não cumprida cobra — uma vez só, nunca duas */
+  /* diária de ontem não cumprida cobra — uma vez só, nunca duas. O que ela era
+     ontem (a de sempre, o treino do dia, o descanso ativo ou descanso livre) decide. */
   const dia = state.diaria;
-  if(dia && dia.ativa && anterior && dia.okEm !== anterior && dia.cobrou !== anterior
-     && Array.isArray(dia.alvos) && dia.alvos.length){
+  const tipoOntem = anterior ? tipoDaDiaria(anterior) : null;
+  const cobravel = tipoOntem === 'treino' || tipoOntem === 'descanso'
+    || (tipoOntem === 'fixa' && Array.isArray(dia.alvos) && dia.alvos.length);
+  if(dia && dia.ativa && anterior && cobravel && dia.okEm !== anterior && dia.cobrou !== anterior){
     dia.cobrou = anterior;
     const escudo = gastarGuardado('escudo');
     if(escudo){
       anotar(`${nomeItem(escudo)} anulou a cobrança da diária de ontem`, 'bom');
-      avisar('Item', FALAS.escudo(nomeItem(escudo), 'a diária de ontem'), false, {voz:'item'});
+      avisar('Item', FALAS.escudo(nomeItem(escudo), tipoOntem === 'treino' ? 'o treino de ontem' : 'a diária de ontem'), false, {voz:'item'});
     } else {
-      perder(Math.round((+dia.xp || 220) / 2), 'A diária de ontem não foi cumprida', true);
+      perder(Math.round(xpDaDiaria(tipoOntem) / 2), tipoOntem === 'treino' ? 'O treino de ontem não foi feito'
+        : tipoOntem === 'descanso' ? 'O descanso ativo de ontem não foi cumprido' : 'A diária de ontem não foi cumprida', true);
       state.penalidades++;
-      avisar('Diária', FALAS.diariaFalhou, true, {voz:'cobranca'});
+      avisar('Diária', tipoOntem === 'treino' ? FALAS.diariaTreinoFalhou
+        : tipoOntem === 'descanso' ? FALAS.descansoFalhou : FALAS.diariaFalhou, true, {voz:'cobranca'});
     }
   }
 
@@ -3735,8 +3754,9 @@ function virarDia(){
   });
   /* vícios: um dia a mais limpo para cada um que não teve recaída */
   if(Array.isArray(state.vicios)) state.vicios.forEach(v => { v.limpo = (+v.limpo||0) + 1; });
-  /* diária: zera os contadores do dia novo */
+  /* diária: zera os contadores do dia novo (os de sempre e os do descanso ativo) */
   if(dia && Array.isArray(dia.alvos)) dia.alvos.forEach(a => { a.feito = 0; });
+  if(dia && Array.isArray(dia.alvosDescanso)) dia.alvosDescanso.forEach(a => { a.feito = 0; });
   /* Z-Drive no auge recarrega sozinho uma vez por semana */
   if(state.quem === 'ekko' && noAuge()){
     if(!state.recargaEm || diasEntre(state.recargaEm, d) >= 7){
@@ -3835,24 +3855,39 @@ function recaida(vid){
     + `Declarar custa menos do que esconder. O conselho registra e segue.」`, true, {voz:'recaida'});
 }
 function virarAlvo(aid, quanto){
-  const dia = state.diaria; if(!dia || !Array.isArray(dia.alvos)) return;
-  const a = dia.alvos.find(x => x.id === aid); if(!a) return;
+  const dia = state.diaria; if(!dia) return;
+  /* no dia de descanso ativo os alvos são os do descanso; nos outros, os de sempre */
+  const tipo = tipoDaDiaria(hoje());
+  const lista = tipo === 'descanso' ? dia.alvosDescanso : dia.alvos;
+  if(!Array.isArray(lista)) return;
+  const a = lista.find(x => x.id === aid); if(!a) return;
   a.feito = Math.max(0, Math.min(+a.meta || 1, (+a.feito||0) + quanto));
-  const completa = dia.alvos.every(x => (+x.feito||0) >= (+x.meta||1));
-  if(completa && dia.okEm !== hoje()){
-    dia.okEm = hoje();
-    state.diariasOk = (+state.diariasOk||0) + 1;
-    const dobro = diariaDobrada();
-    if(dobro) delete efeitosAtuais().diariaDobro;
-    ganhar((+dia.xp || 220) * (dobro ? 2 : 1), dobro ? 'Diária cumprida, em dobro' : 'Diária cumprida');
-    marcarDiaProdutivo();
-    if(state.quem === 'ekko') creditarCarga();
-    publicar('cumpriu a diária');
-    checarDiaPerfeito();
-    avisar('Diária', `「A diária foi cumprida.\n\nO Fluxo de Estrelas registra o esforço `
+  const completa = lista.every(x => (+x.feito||0) >= (+x.meta||1));
+  if(completa && dia.okEm !== hoje() && (tipo === 'fixa' || tipo === 'descanso')){
+    cumprirDiaria(tipo);
+    avisar('Diária', tipo === 'descanso' ? FALAS.descansoCumprido
+      : `「A diária foi cumprida.\n\nO Fluxo de Estrelas registra o esforço `
       + `de quem não precisou ser lembrado duas vezes.」`, false, {voz:'diaria'});
   }
   atualizar();
+}
+/* paga a diária de hoje uma vez só; devolve o XP que entrou */
+function cumprirDiaria(tipo){
+  const dia = state.diaria;
+  if(!dia || dia.okEm === hoje()) return 0;
+  dia.okEm = hoje();
+  state.diariasOk = (+state.diariasOk||0) + 1;
+  const dobro = diariaDobrada();
+  if(dobro) delete efeitosAtuais().diariaDobro;
+  const motivo = tipo === 'treino' ? 'Diária cumprida: o treino do dia'
+    : tipo === 'descanso' ? 'Diária cumprida: descanso ativo' : 'Diária cumprida';
+  const xp = ganhar(xpDaDiaria(tipo) * (dobro ? 2 : 1), dobro ? motivo + ', em dobro' : motivo);
+  marcarDiaProdutivo();
+  if(state.quem === 'ekko') creditarCarga();
+  /* o treino já vai para o mural com o próprio nome */
+  if(tipo !== 'treino') publicar(tipo === 'descanso' ? 'cumpriu o descanso ativo' : 'cumpriu a diária');
+  checarDiaPerfeito();
+  return xp;
 }
 function creditarCarga(){
   if(state.quem !== 'ekko') return;
@@ -3867,7 +3902,7 @@ function creditarCarga(){
 function checarDiaPerfeito(){
   const hs = state.habitos || [], dia = state.diaria;
   if(!hs.length || !hs.every(h => h.feito)) return false;
-  if(dia && dia.ativa && dia.okEm !== hoje()) return false;
+  if(dia && dia.ativa && diariaPendente(hoje())) return false;
   if(state.perfeitoEm === hoje()) return false;
   state.perfeitoEm = hoje();
   state.diasPerfeitos = (+state.diasPerfeitos||0) + 1;
@@ -3977,6 +4012,10 @@ function sanear(){
     meta:Math.max(1, Math.round(+a.meta || 1)),
     feito:Math.max(0, Math.round(+a.feito || 0))
   }));
+  /* 1.7.0: a diária segue o treino; lista vazia de descanso é escolha (descanso livre) */
+  state.diaria.segueTreino = state.diaria.segueTreino !== false;
+  state.diaria.alvosDescanso = Array.isArray(state.diaria.alvosDescanso)
+    ? alvosSaneados(state.diaria.alvosDescanso) : alvosDescansoPadrao();
   state.habitos = state.habitos.filter(h => h && h.nome).map(h => ({
     id:h.id || id(), nome:String(h.nome).slice(0,80), xp:Math.max(1, +h.xp || 45),
     feito:!!h.feito, seq:Math.max(0, +h.seq||0),
@@ -4304,7 +4343,8 @@ function publicoDeMim(){
     pecas:minhasPecas().length, auge:noAuge() ? 1 : 0,
     diasPerfeitos:+state.diasPerfeitos||0,
     dia:hoje(), habitos:[hs.filter(h => h.feito).length, hs.length],
-    diaria:(state.diaria && state.diaria.ativa) ? (state.diaria.okEm === hoje() ? 1 : 0) : -1,
+    /* -1 desligada, 0 em aberto, 1 cumprida, 2 dia de descanso livre; e o que ela é hoje */
+    ...diariaParaRede(),
     focoMin:fd.min, focoTotal:+state.focoMinTotal||0,
     foco:(f && (f.fase === 'foco' || f.fase === 'pausa')) ? {fase:f.fase, fim:f.fim, min:f.min} : null,
     sono:(state.quem === 'dokja' && state.paredeDorme) ? 1 : 0,
@@ -4357,7 +4397,8 @@ function perfilDaRede(pub, rev, atualizado){
     pecas:Math.min(5, n(p.pecas)), auge:p.auge ? 1 : 0, diasPerfeitos:n(p.diasPerfeitos),
     dia:typeof p.dia === 'string' ? p.dia.slice(0,10) : '',
     habitos:Array.isArray(p.habitos) ? [n(p.habitos[0]), n(p.habitos[1])] : [0,0],
-    diaria:p.diaria === 1 ? 1 : p.diaria === 0 ? 0 : -1,
+    diaria:[0, 1, 2].includes(p.diaria) ? p.diaria : -1,
+    diariaTipo:['fixa', 'treino', 'descanso', 'livre'].includes(p.diariaTipo) ? p.diariaTipo : '',
     focoMin:n(p.focoMin), focoTotal:n(p.focoTotal),
     foco:(f && typeof f === 'object' && (f.fase === 'foco' || f.fase === 'pausa') && +f.fim > 0)
       ? {fase:f.fase, fim:+f.fim, min:n(f.min)} : null,
@@ -5004,6 +5045,7 @@ function travaDoItem(it){
     case 'moedaDia':    return moedaDobrada() ? 'Já está valendo hoje' : '';
     case 'diariaDobro':
       if(!d || !d.ativa) return 'A diária está desligada';
+      if(tipoDaDiaria(hoje()) === 'livre') return 'Hoje é dia de descanso livre: a diária não paga';
       if(d.okEm === hoje()) return 'A diária de hoje já foi cumprida';
       return diariaDobrada() ? 'Já está valendo hoje' : '';
     case 'cura':        return (!u || u.curada || !((+u.xp || 0) > 0 || (+u.mo || 0) > 0)) ? 'Nenhuma cobrança para curar' : '';
@@ -5628,7 +5670,7 @@ function terminarTreino(){
     itens:s.itens.map(it => ({ex:it.ex, nome:it.nome, feitas:it.series.filter(x => x.feito).map(x => ({reps:x.reps, seg:x.seg, carga:x.carga}))}))
       .filter(x => x.feitas.length)};
   state.treinoSessao = null;
-  let xp = 0, xpMeta = 0;
+  let xp = 0, xpMeta = 0, xpDiaria = 0, faltouDiaria = 0, tipoDiaria = null;
   if(feitas > 0){
     t.sessoes.unshift(sess);
     t.sessoes = t.sessoes.slice(0, TREINO.sessoesMax);
@@ -5645,12 +5687,20 @@ function terminarTreino(){
     }
     marcarDiaProdutivo();
     publicar(`treinou ${s.nome} · ${feitas} ${feitas === 1 ? 'série' : 'séries'}`);
+    /* com a diária seguindo o treino, o treino concluído (70% das séries) cumpre a diária */
+    tipoDiaria = tipoDaDiaria(hoje());
+    if((tipoDiaria === 'treino' || tipoDiaria === 'descanso') && state.diaria.okEm !== hoje()){
+      const precisa = seriesParaDiaria(seriesTotal(s));
+      if(feitas >= precisa) xpDiaria = cumprirDiaria(tipoDiaria);
+      else faltouDiaria = precisa - feitas;
+    }
     if(recordes.length){
       const r = recordes[0], e = EX(r.ex);
       publicar(`bateu recorde em ${e ? e.n : 'um exercício'}: ${textoMarca(e ? e.med : 'reps', r)}`);
     }
   } else anotar(`Fechou o treino "${s.nome}" sem nenhuma série`, '');
-  return {sess, feitas, xp, xpMeta, recordes, semana:diasTreinadosNaSemana(agora).size, meta:metaDaSemana()};
+  return {sess, feitas, xp, xpMeta, recordes, semana:diasTreinadosNaSemana(agora).size, meta:metaDaSemana(),
+    xpDiaria, faltouDiaria, tipoDiaria};
 }
 function cancelarTreino(){
   const s = sessaoAtiva(); if(!s) return;
@@ -5735,6 +5785,65 @@ function sessaoSaneada(s){
     inicio:+s.inicio || Date.now(), atual:Math.max(0, Math.min(itens.length - 1, Math.round(+s.atual || 0))),
     descansoAte:+s.descansoAte || 0, descansoTotal:+s.descansoTotal || 0, avisouDescanso:!!s.avisouDescanso,
     crono:s.crono && Number.isFinite(+s.crono.fim) ? {i:+s.crono.i || 0, j:+s.crono.j || 0, fim:+s.crono.fim} : null, itens};
+}
+
+/* =====================================================================
+   A DIÁRIA QUE SEGUE O TREINO
+   Sem treino montado (nenhuma ficha com dia marcado), a diária é a de sempre.
+   Com treino montado, ela segue a semana: no dia marcado numa ficha, a diária
+   é o treino do dia; nos outros dias, é o descanso ativo (alvos leves). Sem
+   alvos de descanso, o dia de descanso fica livre: não cobra nem paga.
+   ===================================================================== */
+const DIARIA_TREINO = {minimo:0.7};
+const alvosDescansoPadrao = () => [
+  {id:'r1', nome:'Minutos de alongamento', meta:10, feito:0},
+  {id:'r2', nome:'Minutos de caminhada', meta:20, feito:0}];
+/* os dias da semana em que alguma ficha com exercício está marcada */
+function diasDeTreino(){
+  const s = new Set();
+  (treinoDados().fichas || []).forEach(f => { if(f.itens && f.itens.length) (f.dias || []).forEach(d => s.add(d)); });
+  return s;
+}
+const temPlanoDeTreino = () => diasDeTreino().size > 0;
+/* 'fixa' | 'treino' | 'descanso' | 'livre' — ou null com a diária desligada */
+function tipoDaDiaria(d){
+  const dia = state.diaria;
+  if(!dia || !dia.ativa) return null;
+  const dias = diasDeTreino();
+  if(dia.segueTreino === false || !dias.size) return 'fixa';
+  const ts = tsDoDia(d || hoje());
+  if(ts && dias.has(new Date(ts).getDay())) return 'treino';
+  return (dia.alvosDescanso || []).length ? 'descanso' : 'livre';
+}
+/* o dia de treino vale a diária inteira; o descanso ativo, metade */
+function xpDaDiaria(tipo){
+  const x = Math.max(1, +((state.diaria || {}).xp) || 220);
+  return tipo === 'descanso' ? Math.round(x / 2) : (tipo === 'fixa' || tipo === 'treino') ? x : 0;
+}
+function diariaPendente(d){
+  const t = tipoDaDiaria(d);
+  return !!t && t !== 'livre' && state.diaria.okEm !== (d || hoje());
+}
+const seriesParaDiaria = total => Math.max(1, Math.ceil((+total || 0) * DIARIA_TREINO.minimo));
+/* quanto falta no treino aberto para a diária: null quando o treino não conta para ela hoje */
+function diariaNoTreino(s){
+  s = s || sessaoAtiva();
+  const t = tipoDaDiaria(hoje());
+  if(!s || !(t === 'treino' || t === 'descanso') || state.diaria.okEm === hoje()) return null;
+  const precisa = seriesParaDiaria(seriesTotal(s));
+  return {precisa, feitas:seriesFeitas(s), tipo:t};
+}
+/* o que os outros veem: -1 desligada, 0 em aberto, 1 cumprida, 2 dia de descanso livre */
+function diariaParaRede(){
+  const t = tipoDaDiaria(hoje());
+  if(!t) return {diaria:-1, diariaTipo:''};
+  if(t === 'livre') return {diaria:2, diariaTipo:t};
+  return {diaria:state.diaria.okEm === hoje() ? 1 : 0, diariaTipo:t};
+}
+function alvosSaneados(l){
+  return (Array.isArray(l) ? l : []).filter(a => a && a.nome).slice(0, 8).map(a => ({
+    id:String(a.id || id()).slice(0, 30), nome:String(a.nome).slice(0, 60),
+    meta:Math.max(1, Math.round(+a.meta || 1)), feito:Math.max(0, Math.round(+a.feito || 0))}));
 }
 
 /* O script do servidor, igual ao arquivo supabase.sql. Fica dentro do app para o
@@ -6084,7 +6193,7 @@ function vMesa(){
          obras:state.obras.filter(o => o.para === k && o.status === 'concluida').length,
          pecas:minhasPecas().length, auge:noAuge()?1:0, seq:state.sequencia, quando:agora,
          dia:hoje(), habitos:[(state.habitos||[]).filter(h=>h.feito).length, (state.habitos||[]).length],
-         diaria:(state.diaria && state.diaria.ativa) ? (state.diaria.okEm === hoje() ? 1 : 0) : -1,
+         ...diariaParaRede(),
          focoMin:focoHoje().min, foco:focoRodando() ? state.foco : null, vivo:1, onde:listaOnde(),
          fim:estanteMinha(), treino:treinoParaRede()}
       : state.perfis[k];
@@ -6110,7 +6219,10 @@ function vMesa(){
                   ${!sou?`<span>${haQuanto(d.quando)}</span>`:''}</div>
                 ${d.vivo && hojeDele ? `<div class="sub hoje-dele">
                   ${d.habitos && d.habitos[1] ? `<span>hábitos ${d.habitos[0]}/${d.habitos[1]}</span>` : ''}
-                  ${d.diaria === 1 ? '<span class="cor-ok">diária cumprida</span>' : d.diaria === 0 ? '<span>diária em aberto</span>' : ''}
+                  ${d.diaria === 1 ? '<span class="cor-ok">diária cumprida</span>'
+                    : d.diaria === 0 ? `<span>${d.diariaTipo === 'treino' ? 'treino do dia em aberto'
+                        : d.diariaTipo === 'descanso' ? 'descanso ativo em aberto' : 'diária em aberto'}</span>`
+                    : d.diaria === 2 ? '<span>dia de descanso</span>' : ''}
                   ${d.focoMin ? `<span>${d.focoMin} min de foco</span>` : ''}</div>` : ''}
                 ${emFoco ? `<div class="em-foco">${emFoco.fase === 'foco' ? 'Em foco' : 'Na pausa'} até ${hhmm(emFoco.fim)}</div>` : ''}
                 ${linhaTreinoCartao(d.treino)}
@@ -6269,6 +6381,7 @@ function vHoje(){
   const alvos = Array.isArray(dia.alvos) ? dia.alvos : [];
   const feitos = hs.filter(h => h.feito).length;
   const diaOk = dia.okEm === hoje();
+  const tipoDia = tipoDaDiaria(hoje());
   /* a presença do assento abre o dia: a Parede dá a opinião dela; as outras, um gesto */
   const p = EU();
   const presenca = state.quem === 'dokja'
@@ -6329,7 +6442,8 @@ function vHoje(){
     <button class="btn mt12" data-ac="novo-habito">+ Novo hábito</button>
   </div>
 
-  ${dia.ativa ? `<h2 class="title">Diária ${diaOk?'· cumprida':''}</h2>
+  ${dia.ativa && tipoDia !== 'fixa' ? blocoDiariaTreino(tipoDia, diaOk, linhaAlvo)
+  : dia.ativa ? `<h2 class="title">Diária ${diaOk?'· cumprida':''}</h2>
   <div class="painel${diaOk?' cumprida':''}">
     ${alvos.length ? alvos.map(linhaAlvo).join('')
       : `<div class="vazio">A diária está ligada mas sem alvos.</div>`}
@@ -6337,6 +6451,7 @@ function vHoje(){
       ${diaOk ? `Cumprida hoje. Valeu ${dia.xp} XP.`
               : `Tudo marcado rende <b class="cor-ouro">${dia.xp} XP</b>. Dia virado sem cumprir cobra metade disso.`}
     </div>
+    ${dicaDiariaTreino()}
     <div class="linha2 mt8">
       <button class="btn fantasma" data-ac="editar-diaria">Editar alvos</button>
       <button class="btn fantasma" data-ac="desligar-diaria">Desligar</button>
@@ -7653,6 +7768,8 @@ function vTreinoInicio(){
       <div class="lbl">hoje é dia de</div>
       <strong class="hoje-tr-nome">${esc(f.nome)}</strong>
       <div class="sub"><span>${f.itens.length} ${f.itens.length === 1 ? 'exercício' : 'exercícios'}</span>${gruposTxt(gruposDaFicha(f).slice(0, 4))}</div>
+      ${tipoDaDiaria(hoje()) === 'treino' ? `<div class="sub">${state.diaria.okEm === hoje() ? '<span class="cor-ok">diária de hoje cumprida</span>'
+        : `<span class="cor-ouro">é a diária de hoje · ${xpDaDiaria('treino')} XP</span>`}</div>` : ''}
       <button class="btn solid mt12" data-ac="tr-comecar" data-id="${esc(f.id)}">Começar</button></div>`).join('') : ''}
 
   <h2 class="title">Suas fichas</h2>
@@ -7705,6 +7822,13 @@ function ajustesTreino(){
     <div class="item">
       <div class="corpo"><strong>Tela acesa durante o treino</strong></div>
       <button class="btn mini ${t.tela !== false ? '' : 'fantasma'}" data-ac="tr-tela">${t.tela !== false ? 'Ligado' : 'Desligado'}</button>
+    </div>
+    <div class="item">
+      <div class="corpo"><strong>Diária segue o treino</strong>
+        <div class="sub"><span>${!(state.diaria && state.diaria.ativa) ? 'a diária está desligada na Rotina'
+          : !temPlanoDeTreino() ? 'vale quando uma ficha tiver dias marcados'
+          : state.diaria.segueTreino !== false ? 'treino nos dias marcados, descanso nos outros' : 'a diária de sempre, todo dia'}</span></div></div>
+      ${state.diaria && state.diaria.ativa ? `<button class="btn mini ${state.diaria.segueTreino !== false ? '' : 'fantasma'}" data-ac="diaria-segue-alternar">${state.diaria.segueTreino !== false ? 'Ligado' : 'Desligado'}</button>` : ''}
     </div>
     <div class="item">
       <div class="corpo"><strong>Aviso do celular</strong>
@@ -7859,6 +7983,9 @@ function vSessaoTreino(){
     <div class="tr-relogio" id="trTempo">${relogio(Date.now() - s.inicio)}</div>
   </div>
   ${Date.now() - s.inicio > 6 * 3600000 ? `<div class="nota sem-topo cor-ouro">Este treino está aberto há ${esc(duracaoTreino(Date.now() - s.inicio))}. Termine para registrar o que foi feito, ou descarte.</div>` : ''}
+  ${(() => { const d = diariaNoTreino(s); return d ? `<div class="nota sem-topo tr-diaria">${d.feitas >= d.precisa
+      ? 'Séries suficientes para a diária: é só terminar o treino.'
+      : `A diária de hoje se cumpre terminando o treino com ${d.precisa} séries ou mais.`}</div>` : ''; })()}
   <div class="tr-barra" role="progressbar" aria-valuenow="${feitas}" aria-valuemax="${total}"><i style="width:${Math.round(feitas / Math.max(1, total) * 100)}%"></i></div>
   <div class="tr-trilha">${s.itens.map((x, k) => {
     const ok = x.series.every(y => y.feito), meio = x.series.some(y => y.feito);
@@ -7927,6 +8054,77 @@ function linhaTreinoCartao(t){
 /* solta a tela no fim do treino, a não ser que um bloco de foco esteja segurando */
 function soltarTelaTreino(){
   try{ if(!(state.foco && state.foco.fase === 'foco' && state.focoCfg.telaAcesa)) soltarTela(); }catch(e){}
+}
+
+/* ---------- a diária na Rotina, quando ela segue o treino ---------- */
+const diasDoPlanoTxt = () => ORDEM_SEMANA.filter(d => diasDeTreino().has(d)).map(d => DIAS_CURTOS[d]).join(', ');
+function blocoDiariaTreino(tipo, ok, linhaAlvo){
+  const dia = state.diaria, xp = xpDaDiaria(tipo), s = sessaoAtiva();
+  const botoes = `<div class="linha2 mt8">
+      <button class="btn fantasma" data-ac="editar-diaria">Ajustar</button>
+      <button class="btn fantasma" data-ac="desligar-diaria">Desligar</button>
+    </div>`;
+  const andamento = s ? `<div class="item"><div class="corpo"><strong>${esc(s.nome)}</strong>
+      <div class="sub"><span>treino em andamento</span><span>${seriesFeitas(s)} de ${seriesTotal(s)} séries</span></div></div>
+      <button class="btn mini solid" data-ac="tr-abrir">Continuar</button></div>` : '';
+  if(tipo === 'treino'){
+    const fs = fichasDeHoje();
+    return `<h2 class="title">Diária · dia de treino${ok ? ' · cumprida' : ''}</h2>
+    <div class="painel${ok ? ' cumprida' : ''}">
+      ${andamento || fs.map(f => `<div class="item"><div class="corpo"><strong>${esc(f.nome)}</strong>
+        <div class="sub"><span>${f.itens.length} ${f.itens.length === 1 ? 'exercício' : 'exercícios'}</span>${gruposTxt(gruposDaFicha(f).slice(0, 3))}</div></div>
+        ${ok ? '' : `<button class="btn mini solid" data-ac="tr-comecar" data-id="${esc(f.id)}">Começar</button>`}</div>`).join('')}
+      <div class="nota">${ok ? `Cumprida hoje. Valeu ${xp} XP.`
+        : `O treino do dia é a diária: terminar com pelo menos 70% das séries rende <b class="cor-ouro">${xp} XP</b>. Dia virado sem treinar cobra metade disso.`}</div>
+      ${botoes}
+    </div>`;
+  }
+  if(tipo === 'descanso'){
+    return `<h2 class="title">Diária · descanso ativo${ok ? ' · cumprida' : ''}</h2>
+    <div class="painel${ok ? ' cumprida' : ''}">
+      ${andamento}
+      ${(dia.alvosDescanso || []).map(linhaAlvo).join('')}
+      <div class="nota">${ok ? `Cumprida hoje. Valeu ${xp} XP.`
+        : `Hoje não tem treino marcado, então a diária é leve. Tudo marcado rende <b class="cor-ouro">${xp} XP</b>, e um treino concluído hoje também cumpre. Dia virado sem cumprir cobra metade disso.`}</div>
+      ${botoes}
+    </div>`;
+  }
+  return `<h2 class="title">Diária · dia de descanso</h2>
+  <div class="painel">
+    ${andamento}
+    <div class="vazio">Hoje não tem treino marcado.<br>A diária fica livre: não cobra nem paga.</div>
+    ${botoes}
+  </div>`;
+}
+/* na diária de sempre: o caminho para ela seguir o treino */
+function dicaDiariaTreino(){
+  const dia = state.diaria || {};
+  if(temPlanoDeTreino() && dia.segueTreino === false)
+    return `<button class="btn mt8" data-ac="diaria-segue">Fazer a diária seguir o treino</button>`;
+  if((treinoDados().fichas || []).some(f => f.itens.length) && !temPlanoDeTreino())
+    return `<div class="nota">Marque os dias da semana nas suas fichas do Treino e a diária passa a seguir o treino.</div>`;
+  return '';
+}
+function formDiariaTreino(){
+  const dia = state.diaria, alvos = dia.alvosDescanso || [];
+  folha(`<div class="folha">
+    <h3>Diária do treino</h3>
+    <div class="nota sem-topo">Nos dias marcados nas fichas (${esc(diasDoPlanoTxt())}), a diária é o treino do dia.
+      Nos outros dias, é o descanso ativo.</div>
+    <label class="campo"><span class="lbl">Descanso ativo</span>
+      <textarea id="dnDescanso" class="alto" placeholder="Minutos de alongamento : 10">${esc(alvos.map(a => `${a.nome} : ${a.meta}`).join('\n'))}</textarea></label>
+    <div class="nota">Uma linha por alvo, no formato <b>nome : número</b>. Sem nenhum alvo, o dia de descanso fica livre: não cobra nem paga.</div>
+    <label class="campo"><span class="lbl">Vale quanto, cumprida</span>
+      <select id="dnXp">
+        <option value="120"${dia.xp == 120 ? ' selected' : ''}>Leve · 120 XP</option>
+        <option value="220"${dia.xp == 220 ? ' selected' : ''}>Normal · 220 XP</option>
+        <option value="400"${dia.xp == 400 ? ' selected' : ''}>Pesada · 400 XP</option>
+      </select></label>
+    <div class="nota sem-topo">O dia de treino vale isso; o descanso ativo vale metade.</div>
+    <button class="btn solid" data-ac="salvar-diaria-treino">Salvar</button>
+    <button class="btn fantasma mt8" data-ac="diaria-fixa">Usar a diária de sempre</button>
+    <button class="btn fantasma mt8" data-ac="fechar">Cancelar</button>
+  </div>`);
 }
 
 /* ---------- o tique de um segundo, para o relógio do treino ---------- */
@@ -8183,6 +8381,27 @@ const ACOES_TREINO = {
       <button class="btn fantasma mt8" data-ac="fechar">Continuar treinando</button></div>`);
   },
   'tr-descartar-sim'(){ fecharFolha(); cancelarTreino(); soltarTelaTreino(); atualizar(); },
+  'diaria-segue'(){
+    state.diaria.segueTreino = true; fecharFolha();
+    anotar('A diária passou a seguir o treino', '');
+    atualizar(); toast(temPlanoDeTreino() ? 'A diária agora segue o treino' : 'Vale quando uma ficha tiver dias marcados', 'bom');
+  },
+  'diaria-fixa'(){
+    state.diaria.segueTreino = false; fecharFolha();
+    anotar('A diária voltou a ser a de sempre', '');
+    atualizar(); toast('A diária voltou a ser a de sempre', '');
+  },
+  'diaria-segue-alternar'(){ ACOES_TREINO[state.diaria.segueTreino !== false ? 'diaria-fixa' : 'diaria-segue'](); },
+  'salvar-diaria-treino'(){
+    const alvos = lerAlvosDiaria(($('dnDescanso') || {}).value || '');
+    const antes = state.diaria.alvosDescanso || [];
+    alvos.forEach(a => { const v = antes.find(x => x.nome === a.nome); if(v){ a.id = v.id; a.feito = Math.min(a.meta, +v.feito || 0); } });
+    state.diaria.alvosDescanso = alvos;
+    state.diaria.xp = +(($('dnXp') || {}).value || 220) || 220;
+    anotar('Diária do treino ajustada', '');
+    fecharFolha(); atualizar();
+    toast(alvos.length ? 'Diária do treino salva' : 'Salvo: os dias de descanso ficam livres', 'bom');
+  },
   'tr-som'(){ const t = treinoDados(); t.som = t.som === false; atualizar(); },
   'tr-tela'(){
     const t = treinoDados(); t.tela = t.tela === false;
@@ -8691,6 +8910,8 @@ function confirmarRecaida(vid){
   </div>`);
 }
 function formDiaria(){
+  /* seguindo o treino, o que se ajusta é o descanso ativo e o valor */
+  if(state.diaria && state.diaria.ativa && tipoDaDiaria(hoje()) !== 'fixa'){ formDiariaTreino(); return; }
   const dia = state.diaria || {ativa:true, xp:220, alvos:[]};
   const alvos = Array.isArray(dia.alvos) ? dia.alvos : [];
   folha(`<div class="folha">
@@ -8706,17 +8927,21 @@ function formDiaria(){
         <option value="400"${dia.xp==400?' selected':''}>Pesada · 400 XP</option>
       </select></label>
     <button class="btn solid" data-ac="salvar-diaria">Salvar</button>
+    ${temPlanoDeTreino() && dia.segueTreino === false ? `<button class="btn mt8" data-ac="diaria-segue">Fazer a diária seguir o treino</button>` : ''}
     <button class="btn fantasma mt8" data-ac="fechar">Cancelar</button>
   </div>`);
 }
-function salvarDiaria(){
-  const cru = (($('dnAlvos')||{}).value || '');
-  const alvos = cru.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+/* "nome : número", uma linha por alvo */
+function lerAlvosDiaria(cru){
+  return String(cru || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
     const i = l.lastIndexOf(':');
     const nome = (i > 0 ? l.slice(0,i) : l).trim().slice(0,60);
     const meta = Math.max(1, Math.round(+(i > 0 ? l.slice(i+1) : '1').trim() || 1));
     return nome ? {id:id(), nome, meta, feito:0} : null;
   }).filter(Boolean).slice(0,8);
+}
+function salvarDiaria(){
+  const alvos = lerAlvosDiaria(($('dnAlvos')||{}).value || '');
   if(!alvos.length){ toast('Escreva pelo menos um alvo', 'mau'); return; }
   /* o que já foi feito hoje continua feito: o alvo é reconhecido pelo nome */
   const antes = (state.diaria && Array.isArray(state.diaria.alvos)) ? state.diaria.alvos : [];

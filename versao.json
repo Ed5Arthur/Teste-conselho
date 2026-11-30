@@ -1,4 +1,4 @@
 {
-  "versao": "1.6.0",
-  "notas": "Chegou a aba Treino. Dá para montar fichas com os exercícios, as séries, as repetições, a carga e o descanso de cada um, e escolher os dias da semana. Na hora de treinar, cada série é marcada com um toque e o descanso corre sozinho até o celular avisar. São 39 exercícios de calistenia e de academia, cada um com o passo a passo desenhado. O app guarda o histórico, a última carga de cada exercício e os recordes, e cumprir a meta da semana vale XP. Os outros veem na Mesa quantos treinos cada um fez na semana."
+  "versao": "1.7.0",
+  "notas": "A diária agora segue o treino. Quem tem ficha com dias marcados ganha uma diária que acompanha a semana: no dia de treino, a diária é o treino do dia (terminar com pelo menos 70% das séries cumpre); nos outros dias, é um descanso ativo leve, como alongar e caminhar, que vale metade. Dá para mudar os alvos do descanso, deixar o dia de descanso livre ou voltar para a diária de sempre. Quem não tem treino montado continua com a diária de sempre."
 }
