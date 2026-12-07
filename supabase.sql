@@ -205,20 +205,322 @@ begin
 end;
 $$;
 
+-- ============================================================
+--  AVISOS FORA DO APP
+--  Cada celular que liga os avisos deixa aqui o endereço dele no serviço de
+--  aviso (Google, Apple, Mozilla). A cada mensagem nova no canal, o banco chama
+--  a função conselho-aviso (Edge Function), que entrega o texto cifrado em
+--  cada celular, menos no de quem escreveu. A chave de aviso (VAPID) é gerada
+--  no app do Dokja e fica guardada só aqui dentro.
+-- ============================================================
+create table if not exists public.conselho_avisos (
+  endpoint  text primary key,
+  quem      text        not null,
+  p256dh    text        not null,
+  auth      text        not null,
+  aparelho  text,
+  criado    timestamptz not null default now()
+);
+create index if not exists conselho_avisos_quem on public.conselho_avisos (quem);
+alter table public.conselho_avisos enable row level security;
+
+create table if not exists public.conselho_aviso_cfg (
+  id        int primary key default 1 check (id = 1),
+  url       text,
+  apikey    text,
+  publica   text,
+  privada   text,
+  assunto   text,
+  ligado    boolean not null default false
+);
+insert into public.conselho_aviso_cfg (id) values (1) on conflict (id) do nothing;
+alter table public.conselho_aviso_cfg enable row level security;
+
+-- O pg_net deixa o banco chamar a função pela internet. No Supabase ele já vem
+-- pronto para ligar; fora dele, os avisos só ficam desligados.
+do $$
+begin
+  begin
+    create extension if not exists pg_net with schema extensions;
+  exception when others then
+    begin
+      create extension if not exists pg_net;
+    exception when others then
+      raise notice 'pg_net indisponível: os avisos fora do app ficam desligados';
+    end;
+  end;
+end
+$$;
+
+-- Existe o pg_net (net.http_post) neste banco?
+create or replace function public.conselho_tem_pgnet()
+returns boolean language sql stable as $$
+  select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                  where n.nspname = 'net' and p.proname = 'http_post')
+$$;
+
+-- Chama a função de aviso. Nunca deixa um erro daqui atrapalhar quem chamou.
+create or replace function public.conselho_aviso_enviar(p_alvos jsonb, p_aviso jsonb)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  c   public.conselho_aviso_cfg%rowtype;
+  v_id bigint;
+begin
+  select * into c from conselho_aviso_cfg where id = 1;
+  if not found or not c.ligado or c.url is null or c.publica is null or c.privada is null then
+    return null;
+  end if;
+  if jsonb_array_length(coalesce(p_alvos, '[]'::jsonb)) = 0 then return null; end if;
+  if not conselho_tem_pgnet() then return null; end if;
+  -- os celulares que o serviço de aviso disse que sumiram (404/410) saem da lista
+  begin
+    execute $q$
+      delete from public.conselho_avisos a
+       where a.endpoint in (
+         select jsonb_array_elements_text(r.content::jsonb -> 'mortos')
+           from net._http_response r
+          where r.created > now() - interval '1 day'
+            and r.content like '{%"mortos":[%')
+    $q$;
+  exception when others then null;
+  end;
+  execute 'select net.http_post(url := $1, body := $2, params := $3, headers := $4, timeout_milliseconds := $5)'
+     into v_id
+    using c.url,
+          jsonb_build_object('vapid', jsonb_build_object('publica', c.publica, 'privada', c.privada, 'assunto', c.assunto),
+                             'alvos', p_alvos, 'aviso', p_aviso),
+          '{}'::jsonb,
+          jsonb_build_object('Content-Type', 'application/json', 'apikey', coalesce(c.apikey, ''),
+                             'Authorization', 'Bearer ' || coalesce(c.apikey, '')),
+          8000;
+  return v_id;
+exception when others then
+  return null;
+end;
+$$;
+
+create or replace function public.conselho_nome(p_quem text)
+returns text language sql immutable as $$
+  select case p_quem when 'dokja' then 'Arthur' when 'zoro' then 'Yago'
+                     when 'takaba' then 'Vinícius' when 'ekko' then 'Gustavo' else 'Conselho' end
+$$;
+
+-- A cada mensagem nova: os celulares de todo mundo, menos os de quem escreveu.
+create or replace function public.conselho_aviso_disparar()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_alvos jsonb;
+begin
+  select coalesce(jsonb_agg(jsonb_build_object('endpoint', a.endpoint, 'p256dh', a.p256dh, 'auth', a.auth)), '[]'::jsonb)
+    into v_alvos
+    from conselho_avisos a
+   where a.quem <> new.quem;
+  perform conselho_aviso_enviar(v_alvos, jsonb_build_object(
+    'tipo', 'canal', 'quem', new.quem, 'nome', conselho_nome(new.quem), 'texto', left(new.texto, 500), 'id', new.id));
+  return new;
+exception when others then
+  return new;
+end;
+$$;
+drop trigger if exists conselho_mensagens_aviso on public.conselho_mensagens;
+create trigger conselho_mensagens_aviso after insert on public.conselho_mensagens
+  for each row execute function public.conselho_aviso_disparar();
+
+-- O que o app precisa saber: se os avisos estão ligados, a chave pública para
+-- inscrever o celular e se este celular já está inscrito.
+create or replace function public.conselho_aviso_estado(p_quem text, p_chave text, p_endpoint text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  c public.conselho_aviso_cfg%rowtype;
+begin
+  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then
+    return jsonb_build_object('ok', false, 'erro', 'chave');
+  end if;
+  select * into c from conselho_aviso_cfg where id = 1;
+  return jsonb_build_object('ok', true,
+    'ligado', coalesce(c.ligado, false) and c.publica is not null and c.url is not null,
+    'publica', c.publica, 'url', c.url,
+    'pgnet', conselho_tem_pgnet(),
+    'inscrito', p_endpoint is not null and exists (select 1 from conselho_avisos a where a.endpoint = p_endpoint and a.quem = p_quem),
+    'celulares', (select count(*) from conselho_avisos a where a.quem = p_quem));
+end;
+$$;
+
+-- Inscrever este celular. Cada assento guarda no máximo cinco celulares.
+create or replace function public.conselho_aviso_inscrever(
+  p_quem text, p_chave text, p_endpoint text, p_p256dh text, p_auth text, p_aparelho text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then
+    return jsonb_build_object('ok', false, 'erro', 'chave');
+  end if;
+  if p_endpoint is null or p_endpoint !~ '^https://' or length(p_endpoint) > 1000
+     or p_p256dh is null or length(p_p256dh) not between 80 and 100
+     or p_auth is null or length(p_auth) not between 16 and 30 then
+    return jsonb_build_object('ok', false, 'erro', 'tamanho');
+  end if;
+  insert into conselho_avisos (endpoint, quem, p256dh, auth, aparelho, criado)
+       values (p_endpoint, p_quem, p_p256dh, p_auth, left(p_aparelho, 60), now())
+  on conflict (endpoint) do update
+     set quem = excluded.quem, p256dh = excluded.p256dh, auth = excluded.auth,
+         aparelho = excluded.aparelho, criado = now();
+  delete from conselho_avisos a
+   where a.quem = p_quem
+     and a.endpoint not in (select b.endpoint from conselho_avisos b where b.quem = p_quem order by b.criado desc limit 5);
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+create or replace function public.conselho_aviso_sair(p_quem text, p_chave text, p_endpoint text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then
+    return jsonb_build_object('ok', false, 'erro', 'chave');
+  end if;
+  delete from conselho_avisos a where a.endpoint = p_endpoint and a.quem = p_quem;
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+-- Ligar os avisos no servidor. Só o assento do Dokja. A chave privada entra
+-- e nunca mais sai por nenhuma função. Chave nova derruba as inscrições velhas
+-- (elas foram feitas com a outra chave); cada app se inscreve de novo sozinho.
+create or replace function public.conselho_aviso_config(
+  p_quem text, p_chave text, p_url text, p_apikey text, p_publica text, p_privada text, p_assunto text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_antiga text;
+begin
+  if p_quem is distinct from 'dokja'
+     or not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then
+    return jsonb_build_object('ok', false, 'erro', 'chave');
+  end if;
+  if p_url is null or p_url !~ '^https://[^/]+/functions/v1/[a-z0-9_-]+$' then
+    return jsonb_build_object('ok', false, 'erro', 'url');
+  end if;
+  select c.publica into v_antiga from conselho_aviso_cfg c where c.id = 1;
+  if p_publica is not null and (p_privada is null or length(p_publica) not between 80 and 100 or length(p_privada) not between 40 and 50) then
+    return jsonb_build_object('ok', false, 'erro', 'tamanho');
+  end if;
+  update conselho_aviso_cfg
+     set url = p_url, apikey = left(p_apikey, 300), assunto = left(p_assunto, 300), ligado = true,
+         publica = coalesce(p_publica, publica), privada = coalesce(p_privada, privada)
+   where id = 1;
+  if p_publica is not null and v_antiga is distinct from p_publica then
+    delete from conselho_avisos;
+  end if;
+  return jsonb_build_object('ok', true, 'publica', (select c.publica from conselho_aviso_cfg c where c.id = 1),
+    'pgnet', conselho_tem_pgnet());
+end;
+$$;
+
+-- Teste: manda um aviso só para os celulares de quem pediu.
+create or replace function public.conselho_aviso_testar(p_quem text, p_chave text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_alvos jsonb;
+  v_id bigint;
+begin
+  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then
+    return jsonb_build_object('ok', false, 'erro', 'chave');
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object('endpoint', a.endpoint, 'p256dh', a.p256dh, 'auth', a.auth)), '[]'::jsonb)
+    into v_alvos from conselho_avisos a where a.quem = p_quem;
+  if jsonb_array_length(v_alvos) = 0 then
+    return jsonb_build_object('ok', false, 'erro', 'sem_celular');
+  end if;
+  v_id := conselho_aviso_enviar(v_alvos, jsonb_build_object('tipo', 'teste', 'quem', p_quem, 'nome', conselho_nome(p_quem)));
+  if v_id is null then
+    return jsonb_build_object('ok', false, 'erro', 'desligado');
+  end if;
+  return jsonb_build_object('ok', true, 'pedido', v_id, 'alvos', jsonb_array_length(v_alvos));
+end;
+$$;
+
+-- O que a função respondeu ao teste: para o app explicar o que deu errado.
+create or replace function public.conselho_aviso_resultado(p_quem text, p_chave text, p_pedido bigint)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v jsonb;
+begin
+  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then
+    return jsonb_build_object('ok', false, 'erro', 'chave');
+  end if;
+  begin
+    execute 'select jsonb_build_object(''status'', r.status_code, ''conteudo'', left(r.content, 400),
+                                       ''erro'', r.error_msg, ''tempo'', r.timed_out)
+               from net._http_response r where r.id = $1'
+       into v using p_pedido;
+  exception when others then
+    return jsonb_build_object('ok', true, 'pronto', false);
+  end;
+  if v is null then return jsonb_build_object('ok', true, 'pronto', false); end if;
+  return jsonb_build_object('ok', true, 'pronto', true) || v;
+end;
+$$;
+
 -- Permissões, escritas uma a uma: os projetos novos do Supabase
 -- não liberam mais nada sozinhos.
 revoke all on function public.conselho_gravar(text, text, jsonb, jsonb, bigint, boolean) from public;
 revoke all on function public.conselho_abrir(text, text) from public;
 revoke all on function public.conselho_canal(text, text, bigint, text) from public;
 revoke all on function public.conselho_canal_regra(text, text, int) from public;
+revoke all on function public.conselho_aviso_enviar(jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.conselho_aviso_disparar() from public, anon, authenticated;
+revoke all on function public.conselho_aviso_estado(text, text, text) from public;
+revoke all on function public.conselho_aviso_inscrever(text, text, text, text, text, text) from public;
+revoke all on function public.conselho_aviso_sair(text, text, text) from public;
+revoke all on function public.conselho_aviso_config(text, text, text, text, text, text, text) from public;
+revoke all on function public.conselho_aviso_testar(text, text) from public;
+revoke all on function public.conselho_aviso_resultado(text, text, bigint) from public;
 grant execute on function public.conselho_gravar(text, text, jsonb, jsonb, bigint, boolean) to anon, authenticated;
 grant execute on function public.conselho_abrir(text, text) to anon, authenticated;
 grant execute on function public.conselho_canal(text, text, bigint, text) to anon, authenticated;
 grant execute on function public.conselho_canal_regra(text, text, int) to anon, authenticated;
+grant execute on function public.conselho_aviso_estado(text, text, text) to anon, authenticated;
+grant execute on function public.conselho_aviso_inscrever(text, text, text, text, text, text) to anon, authenticated;
+grant execute on function public.conselho_aviso_sair(text, text, text) to anon, authenticated;
+grant execute on function public.conselho_aviso_config(text, text, text, text, text, text, text) to anon, authenticated;
+grant execute on function public.conselho_aviso_testar(text, text) to anon, authenticated;
+grant execute on function public.conselho_aviso_resultado(text, text, bigint) to anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on table public.conselho_perfis to anon, authenticated;
 revoke all on table public.conselho_cofres from anon, authenticated;
 revoke all on table public.conselho_mensagens from anon, authenticated;
 revoke all on table public.conselho_regras from anon, authenticated;
+revoke all on table public.conselho_avisos from anon, authenticated;
+revoke all on table public.conselho_aviso_cfg from anon, authenticated;
 
 notify pgrst, 'reload schema';

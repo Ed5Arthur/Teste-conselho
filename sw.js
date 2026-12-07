@@ -3,7 +3,7 @@
    se vier inteira: HTML cortado é pior que nenhum, porque trava pra sempre.
    Pedido para outro endereço (o servidor do conselho) passa direto: nada
    daqui encosta nele. */
-const VERSAO = '1.7.0';
+const VERSAO = '1.8.0';
 const CACHE  = 'conselho-v' + VERSAO;
 const CASCA = ['./','./index.html','./manifest.webmanifest',
   './icon-192.png','./icon-512.png','./icon-maskable.png',
@@ -80,15 +80,64 @@ self.addEventListener('fetch', ev => {
   })());
 });
 
-/* tocar no aviso do celular traz o conselho para a frente */
+/* tocar no aviso do celular traz o conselho para a frente (e abre o canal, se veio dele) */
 self.addEventListener('notificationclick', ev => {
   ev.notification.close();
   const alvo = (ev.notification.data && ev.notification.data.url) || BASE;
+  const canal = /abrir=canal/.test(alvo);
   ev.waitUntil((async () => {
     const abertas = await self.clients.matchAll({type:'window', includeUncontrolled:true});
     for(const cl of abertas){
-      if(cl.url.indexOf(self.location.origin + BASE) === 0 && 'focus' in cl) return cl.focus();
+      if(cl.url.indexOf(self.location.origin + BASE) === 0 && 'focus' in cl){
+        if(canal){ try{ cl.postMessage({conselho:'abrir', aba:'canal'}); }catch(e){} }
+        return cl.focus();
+      }
     }
     if(self.clients.openWindow) return self.clients.openWindow(alvo);
   })());
+});
+
+/* =====================================================================
+   AVISO DE FORA — o servidor manda a cada mensagem nova no canal, mesmo com o
+   app fechado. Com o app aberto na frente, o canal já mostra: aqui só avisa a
+   página para buscar na hora. Várias mensagens seguidas viram um aviso só.
+   ===================================================================== */
+const MARCA_PIADA_SW = '🎤 ', MARCA_VEREDITO_SW = '🎤 Veredito da plateia: ', MARCA_ROUBO_SW = '🗡️ ';
+function textoDoAviso(d){
+  const nome = String(d.nome || 'Conselho'), t = String(d.texto || '').replace(/\s+/g, ' ').trim();
+  if(d.tipo === 'teste') return {titulo:'Avisos do Conselho', corpo:'Funcionou: as mensagens do canal chegam aqui mesmo com o app fechado.', linha:''};
+  if(t.startsWith(MARCA_VEREDITO_SW)){ const r = t.slice(MARCA_VEREDITO_SW.length); return {titulo:'Veredito da plateia', corpo:r, linha:'Veredito: ' + r}; }
+  if(t.startsWith(MARCA_PIADA_SW)){ const r = t.slice(MARCA_PIADA_SW.length); return {titulo:nome + ' subiu ao palco', corpo:r + ' · vote no canal', linha:nome + ' subiu ao palco: ' + r}; }
+  if(t.startsWith(MARCA_ROUBO_SW)){ const r = t.slice(MARCA_ROUBO_SW.length); return {titulo:nome + ' roubou XP', corpo:nome + ' ' + r, linha:nome + ' ' + r}; }
+  return {titulo:nome, corpo:t, linha:nome + ': ' + t};
+}
+async function mostrarAviso(d){
+  const janelas = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+  janelas.forEach(c => { try{ c.postMessage({conselho:'push', tipo:d.tipo || ''}); }catch(e){} });
+  const naFrente = janelas.some(c => c.visibilityState === 'visible' && c.focused);
+  if(naFrente && d.tipo !== 'teste') return;
+  const a = textoDoAviso(d);
+  const tag = d.tipo === 'teste' ? 'conselho-teste' : 'conselho-canal';
+  let linhas = [];
+  if(tag === 'conselho-canal'){
+    try{
+      const velhas = await self.registration.getNotifications({tag});
+      velhas.forEach(n => { linhas = linhas.concat((n.data && n.data.linhas) || []); });
+    }catch(e){}
+    linhas.push(a.linha);
+    linhas = linhas.slice(-6);
+  }
+  const varias = linhas.length > 1;
+  return self.registration.showNotification(varias ? `Canal do Conselho · ${linhas.length} mensagens` : a.titulo, {
+    body: varias ? linhas.join('\n') : a.corpo,
+    tag, renotify:true, icon:'icon-192.png', badge:'selo-aviso.png', vibrate:[90, 60, 90], timestamp:Date.now(),
+    data:{url:BASE + '?abrir=canal', linhas}
+  });
+}
+self.addEventListener('push', ev => {
+  let d = {};
+  try{ d = ev.data ? ev.data.json() : {}; }catch(e){ try{ d = {texto:ev.data.text()}; }catch(x){ d = {}; } }
+  if(!d || typeof d !== 'object') d = {};
+  ev.waitUntil(mostrarAviso(d).catch(() => self.registration.showNotification('Conselho', {body:'Mensagem nova no canal.',
+    tag:'conselho-canal', icon:'icon-192.png', badge:'selo-aviso.png', data:{url:BASE + '?abrir=canal', linhas:[]}})));
 });
