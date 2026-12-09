@@ -3,7 +3,7 @@
    se vier inteira: HTML cortado é pior que nenhum, porque trava pra sempre.
    Pedido para outro endereço (o servidor do conselho) passa direto: nada
    daqui encosta nele. */
-const VERSAO = '1.8.0';
+const VERSAO = '1.11.0';
 const CACHE  = 'conselho-v' + VERSAO;
 const CASCA = ['./','./index.html','./manifest.webmanifest',
   './icon-192.png','./icon-512.png','./icon-maskable.png',
@@ -102,13 +102,21 @@ self.addEventListener('notificationclick', ev => {
    app fechado. Com o app aberto na frente, o canal já mostra: aqui só avisa a
    página para buscar na hora. Várias mensagens seguidas viram um aviso só.
    ===================================================================== */
-const MARCA_PIADA_SW = '🎤 ', MARCA_VEREDITO_SW = '🎤 Veredito da plateia: ', MARCA_ROUBO_SW = '🗡️ ';
+const MARCA_PIADA_SW = '🎤 ', MARCA_VEREDITO_SW = '🎤 Veredito da plateia: ', MARCA_ROUBO_SW = '🗡️ ', MARCA_TROCA_SW = '⛓️ ';
 function textoDoAviso(d){
   const nome = String(d.nome || 'Conselho'), t = String(d.texto || '').replace(/\s+/g, ' ').trim();
   if(d.tipo === 'teste') return {titulo:'Avisos do Conselho', corpo:'Funcionou: as mensagens do canal chegam aqui mesmo com o app fechado.', linha:''};
   if(t.startsWith(MARCA_VEREDITO_SW)){ const r = t.slice(MARCA_VEREDITO_SW.length); return {titulo:'Veredito da plateia', corpo:r, linha:'Veredito: ' + r}; }
   if(t.startsWith(MARCA_PIADA_SW)){ const r = t.slice(MARCA_PIADA_SW.length); return {titulo:nome + ' subiu ao palco', corpo:r + ' · vote no canal', linha:nome + ' subiu ao palco: ' + r}; }
-  if(t.startsWith(MARCA_ROUBO_SW)){ const r = t.slice(MARCA_ROUBO_SW.length); return {titulo:nome + ' roubou XP', corpo:nome + ' ' + r, linha:nome + ' ' + r}; }
+  if(t.startsWith(MARCA_ROUBO_SW)){
+    const r = t.slice(MARCA_ROUBO_SW.length), o = /^roubou \d+ moedas?\b/.test(r) ? 'moedas' : 'XP';
+    return {titulo:nome + ' roubou ' + o, corpo:nome + ' ' + r, linha:nome + ' ' + r};
+  }
+  if(t.startsWith(MARCA_TROCA_SW)){
+    const r = t.slice(MARCA_TROCA_SW.length);
+    const titulo = /^travou/.test(r) ? 'Troca travada' : /^cobrou/.test(r) ? 'Cobrança na troca' : /^alcan/.test(r) ? 'A troca voltou a andar' : 'Troca';
+    return {titulo, corpo:nome + ' ' + r, linha:nome + ' ' + r};
+  }
   return {titulo:nome, corpo:t, linha:nome + ': ' + t};
 }
 async function mostrarAviso(d){

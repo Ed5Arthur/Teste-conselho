@@ -430,8 +430,9 @@ begin
      set url = p_url, apikey = left(p_apikey, 300), assunto = left(p_assunto, 300), ligado = true,
          publica = coalesce(p_publica, publica), privada = coalesce(p_privada, privada)
    where id = 1;
+  -- (com where: o Supabase recusa delete sem where vindo pela API — pg-safeupdate)
   if p_publica is not null and v_antiga is distinct from p_publica then
-    delete from conselho_avisos;
+    delete from conselho_avisos where endpoint is not null;
   end if;
   return jsonb_build_object('ok', true, 'publica', (select c.publica from conselho_aviso_cfg c where c.id = 1),
     'pgnet', conselho_tem_pgnet());

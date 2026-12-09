@@ -1345,6 +1345,7 @@ body[data-tema="zaun"] .canal-evento{font-family:var(--mono);font-size:11.5px}
 .corrida-barra i{display:block;height:100%;background:var(--c);border-radius:4px;transition:width .35s ease}
 .corrida-n{font-variant-numeric:tabular-nums;color:var(--gelo);white-space:nowrap}
 .corrida-l.convidado .corrida-n,.corrida-l.fora .corrida-n{color:var(--mute);font-style:italic}
+.roubo-bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .roubo-l{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:8px 10px;
   border-radius:var(--raio-p);border:1px dashed color-mix(in srgb,var(--ruim) 60%,transparent);font-size:13px}
 .parada-l.quase span{color:var(--ouro)}
@@ -1355,6 +1356,27 @@ body[data-tema="zaun"] .canal-evento{font-family:var(--mono);font-size:11.5px}
   border-radius:var(--raio-p);border:1px solid var(--linha);font-size:12.5px;color:var(--mute)}
 .aviso-canal b{color:var(--gelo)}
 @media (prefers-reduced-motion:reduce){.corrida-barra i{transition:none}}
+
+/* ---------- 1.9.0: a troca ---------- */
+.troca{margin-top:10px;padding:9px 11px 10px;border-radius:var(--raio-p);border:1px solid var(--linha)}
+.troca.travada{border-color:color-mix(in srgb,var(--ruim) 55%,transparent);background:color-mix(in srgb,var(--ruim) 6%,transparent)}
+.troca.segurando{border-color:color-mix(in srgb,var(--ouro) 60%,transparent);background:color-mix(in srgb,var(--ouro) 7%,transparent)}
+.troca-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12px;color:var(--mute)}
+.troca-cab b{color:var(--gelo);font-weight:700}
+.troca .corrida{margin:8px 0 6px}
+.troca-obra{font-size:12px;line-height:1.5;color:var(--mute)}
+.troca-st{margin-top:6px;font-size:13px;line-height:1.5;color:var(--gelo)}
+.troca.travada .troca-st b{color:var(--ruim)}
+.troca.segurando .troca-st b{color:var(--ouro)}
+.troca-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;color:var(--mute)}
+.troca-l.travada span{color:var(--ruim)}
+.troca-l.segurando span{color:var(--ouro);font-weight:600}
+.troca-cartao span{color:var(--ruim)}
+.troca-cartao.segurando span{color:var(--ouro);font-weight:600}
+.troca-alerta{border-color:color-mix(in srgb,var(--ouro) 60%,transparent);background:color-mix(in srgb,var(--ouro) 8%,transparent)}
+.troca-alerta .texto + .texto{margin-top:8px}
+.troca-alerta b{color:var(--ouro)}
+.canal-evento.troca-evento{border-color:color-mix(in srgb,var(--ouro) 60%,transparent)}
 
 /* =====================================================================
    TREINO — as figuras e a aba
@@ -1641,7 +1663,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.8.0';
+const VERSAO = '1.11.0';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -1668,6 +1690,8 @@ const PESSOAS = {
       {n:'Leitor Constante',          xp:0,    b:'+10% XP em obra concluída'},
       {n:'Olho do Leitor Onisciente', xp:600,  b:'+20% XP · vê a nota dos outros antes de assistir'},
       {n:'A Quarta Parede',           xp:1800, b:'+25% XP · penalidade reduzida em 40%'},
+      /* 1.10.0: o primeiro modificador de constelação dele, do 73º Reino Demoníaco */
+      {n:'Rei Demônio da Salvação',   xp:3000, b:'+30% XP · com a Quarta Parede de pé, penalidade reduzida em 50%'},
       {n:'Encenador de Lendas',       xp:4200, b:'+35% XP · Ler Adiante custa metade'},
       {n:'O Sonho Mais Antigo',       xp:9000, b:'+50% XP · nenhuma penalidade tira seu rank'}
     ]
@@ -1683,7 +1707,7 @@ const PESSOAS = {
     poder:{ id:'nada-aconteceu', n:'Nada Aconteceu',
       d:'Uma vez por semana, absorve uma penalidade inteira sem perder a sequência.' },
     rota:[
-      {n:'Espadachim Errante',        xp:0,    b:'+4% XP por dia de sequência (até +40%)'},
+      {n:'Caçador de Piratas',        xp:0,    b:'+4% XP por dia de sequência (até +40%)'},
       {n:'Santoryu',                  xp:600,  b:'+6% por dia (até +60%) · três metas no mesmo dia rendem bônus'},
       {n:'Ashura',                    xp:1800, b:'+8% por dia (até +80%)'},
       {n:'Rei do Inferno',            xp:4200, b:'+10% por dia (até +100%) · Nada Aconteceu duas vezes por semana'},
@@ -1709,7 +1733,7 @@ const PESSOAS = {
     ]
   },
   ekko: {
-    nome:'Ekko', real:'Gustavo', constelacao:'O Menino que Partiu o Tempo',
+    nome:'Ekko', real:'Gustavo', constelacao:'O Rapaz que Estilhaçou o Tempo',
     chave:'591a1318a189c85a0e1c641c37c1a03076f243cc5483fcaf67e0217bd2387d3d',
     cor:'#5FE8E0', icone:'◷', tema:'zaun', voz:'Z-Drive',
     classe:'O Inventor', obra:'Arcane',
@@ -1720,18 +1744,20 @@ const PESSOAS = {
       d:'Gaste uma carga para rebobinar um dia perdido: a penalidade some e a sequência volta.' },
     rota:[
       {n:'Inventor de Zaun',          xp:0,    b:'1 carga a cada 5 metas cumpridas · guarda até 2'},
-      {n:'Firelight',                 xp:600,  b:'1 carga a cada 4 metas · guarda até 3'},
+      {n:'Líder dos Firelights',      xp:600,  b:'1 carga a cada 4 metas · guarda até 3'},
       {n:'Z-Drive',                   xp:1800, b:'1 carga a cada 3 metas · guarda até 4 · rebobina 2 dias'},
-      {n:'Hora Zero',                 xp:4200, b:'1 carga a cada 2 metas · guarda até 5'},
-      {n:'O Menino que Partiu o Tempo',xp:9000,b:'1 carga por meta · guarda até 6 · rebobina a semana'}
+      {n:'Cronoquebra',               xp:4200, b:'1 carga a cada 2 metas · guarda até 5'},
+      {n:'O Rapaz que Estilhaçou o Tempo',xp:9000,b:'1 carga por meta · guarda até 6 · rebobina a semana'}
     ]
   }
 };
 
 /* =====================================================================
    EQUIPAMENTO — O CAMINHO ATÉ O AUGE
-   Cinco peças por pessoa, compradas com moeda. Cada uma faz alguma coisa
-   de verdade; a quinta só abre no fim da rota e é o auge do personagem.
+   Peças compradas com moeda: oito por pessoa (eram cinco até a 1.10.0, que
+   deu mais três ao Dokja, e a 1.11.0 aos outros três). Cada uma faz alguma
+   coisa de verdade. A última só abre no fim da rota: é a peça de auge, e o
+   efeito dela vale assim que ela é comprada. "No auge" é ter as oito.
    O 'b' é o bloco de bônus e a linguagem é sempre a mesma:
      xp     somado ao multiplicador
      pena   corta a cobrança
@@ -1751,9 +1777,15 @@ const EQUIP = {
        d:'Uma espada de grau D partida ao meio, trocada na Bolsa do Dokkaebi. Corta pouco e quebra fácil, e foi a primeira lâmina de verdade dele.'},
       {id:'fio', n:'O Celular do Metrô', c:650, b:{moeda:0.25},
        d:'Foi nele, no vagão, que ele leu os 3.149 capítulos de Três Maneiras de Sobreviver ao Apocalipse.'},
+      {id:'sobretudo', n:'Sobretudo Branco', c:900, b:{pena:0.10, moeda:0.10},
+       d:'O sobretudo branco que virou a cara dele. O primeiro ficou com o Yoo Joonghyuk da 1863ª regressão; o Produtor em Massa fez outro, melhor que o original.'},
       {id:'manto', n:'Fé Inquebrável', c:1200, b:{xp:0.10, pena:0.10},
        d:'A relíquia do herói Kaizenix. Saiu da Caixa de Item Aleatório quando a Fé Quebrada entrou junto com o núcleo de um demônio de 7º grau. Vira lâmina de fogo, de trevas ou divina.'},
-      {id:'parede', n:'A Quarta Parede', c:2000, rota:4, b:{parede:true, auge:true},
+      {id:'jade', n:'A Jade do Rei Demônio', c:1500, rota:3, b:{xp:0.08, pena:0.08},
+       d:'No 73º Reino Demoníaco, quem pegasse a jade virava o rei demônio. O Yoo Joonghyuk pegou primeiro; ele tomou da mão dele, virou o rei e pediu aos companheiros que o matassem. Prometeu voltar, e voltou.'},
+      {id:'aro', n:'Aro Dourado', c:1800, b:{moeda:0.20},
+       d:'O aro do Grande Sábio, Igual ao Céu, o patrocinador que mandava moedas desde os primeiros cenários. Quando o Sábio se soltou do selo, o aro passou para ele, e com ele o modificador: Prisioneiro do Aro Dourado.'},
+      {id:'parede', n:'A Quarta Parede', c:2000, rota:5, b:{parede:true, auge:true},
        d:'Ela não te protege porque gosta de você. Protege porque já leu o final.'}
     ]
   },
@@ -1764,10 +1796,16 @@ const EQUIP = {
        d:'Enquanto está na cabeça, ele não está brincando.'},
       {id:'wado', n:'Wado Ichimonji', c:300, b:{xp:0.06},
        d:'A promessa que ele carrega na boca. A única espada que nunca vai trocar.'},
+      {id:'haramaki', n:'Haramaki', c:450, b:{pena:0.10},
+       d:'A faixa verde na barriga. Já estava lá no dia em que o Luffy o achou amarrado no pátio da base da Marinha, em Shells Town.'},
       {id:'kitetsu', n:'Sandai Kitetsu', c:650, b:{pena:0.20},
        d:'Espada maldita. Aceitou ser carregada por ele — e só por ele.'},
+      {id:'brincos', n:'Três Brincos', c:900, b:{seq:0.10, moeda:0.10},
+       d:'Os três brincos dourados da orelha esquerda. Balançam a cada golpe.'},
       {id:'enma', n:'Enma', c:1200, b:{xp:0.12, seq:0.20},
        d:'Suga mais do que você tem. É exatamente por isso que ela ensina.'},
+      {id:'cicatriz', n:'A Cicatriz do Mihawk', c:1500, b:{xp:0.08, pena:0.10},
+       d:'No Baratie, ele abriu os braços e deixou o Mihawk cortar o peito, porque cicatriz nas costas é a vergonha de um espadachim. Caído, prometeu ao Luffy que nunca mais ia perder.'},
       {id:'haki', n:'Haki Avançado', c:2000, rota:4, b:{auge:true, xp:0.20, pena:0.35},
        d:'Corta sem tocar. E a sequência não quebra mais por cobrança nenhuma.'}
     ]
@@ -1779,10 +1817,16 @@ const EQUIP = {
        d:'Antes do Jogo do Abate eram só ele, o microfone e uma plateia que não ria.'},
       {id:'terno', n:'Terno e Gravata Xadrez', c:300, b:{moeda:0.25},
        d:'O figurino de comediante profissional, de antes do Kenjaku mexer na cabeça dele.'},
+      {id:'ken', n:'O Conselho do Ken', c:450, b:{pena:0.12},
+       d:'O veterano Ken disse que é impossível cem de cem pessoas acharem alguém engraçado, e que ele mesmo não desgostava do material dele. Contra o Kenjaku, o Takaba entendeu que aquilo era um pedido para não desistir.'},
       {id:'holofote', n:'Fantasia de Super-Herói', c:650, b:{piada:0.08},
        d:'O collant azul com o cinto de carinha sorrindo: a roupa do primeiro herói que o fez rir até chorar. Foi com ela que ele entrou no Jogo do Abate.'},
+      {id:'entrada', n:'Entrada em Cena', c:900, b:{piada:0.04, moeda:0.10},
+       d:'No Jogo do Abate, do nada, ele entrou na briga do Megumi contra o Reggie e o Hazenoki. Ninguém tinha pedido.'},
       {id:'plateia', n:'A Plateia', c:1200, b:{xp:0.12, piada:0.05},
        d:'Sozinho ele é um cara estranho. Com plateia, ele é uma técnica. Contra o Kenjaku a plateia era imaginária, e funcionou do mesmo jeito.'},
+      {id:'yuta', n:'O Golpe do Yuta', c:1500, b:{xp:0.10},
+       d:'Ele segurou o Kenjaku no palco do Comediante até o Yuta chegar e cortar a cabeça dele. Foi essa dupla que derrubou o Kenjaku.'},
       {id:'absoluta', n:'Comediante', c:2000, rota:4, b:{auge:true, piada:0.12},
        d:'A técnica inata dele: o que ele acha engraçado vira real. O narrador avisou que ela podia rivalizar com a do Gojo.'}
     ]
@@ -1794,10 +1838,16 @@ const EQUIP = {
        d:'Feito de sucata. Vai mais rápido que qualquer coisa comprada.'},
       {id:'mascara', n:'Máscara dos Firelights', c:300, b:{pena:0.20},
        d:'Ninguém sabe quem é. Todo mundo sabe o que ela significa.'},
+      {id:'giratempo', n:'Giratempo', c:450, b:{xp:0.05, moeda:0.10},
+       d:'O aparelho que ele arremessa: abre um campo que distorce o tempo e depois volta sozinho para a mão dele, de onde estiver.'},
       {id:'bastao', n:'Bastão de Zaun', c:650, b:{moeda:0.25},
        d:'Engrenagem, cano e teimosia.'},
+      {id:'convergencia', n:'Convergência Paralela', c:900, b:{carga:1},
+       d:'Ele parte a linha do tempo e deixa uma anomalia onde estava. Foi uma anomalia do Hexcore que o jogou, com o Heimerdinger, no mundo onde a Powder nunca virou Jinx.'},
       {id:'cristal', n:'Cristal Hextech', c:1200, b:{carga:1, xp:0.08},
        d:'Energia roubada de cima, usada embaixo.'},
+      {id:'danca', n:'A Dança com a Powder', c:1500, b:{xp:0.08, pena:0.10},
+       d:'No outro mundo, enquanto o Heimerdinger "melhorava" o aparelho na oficina, ele e a Powder foram a uma festa e dançaram. De volta ao mundo dele, ele senta sozinho no lugar em que se sentou com ela.'},
       {id:'zdrive', n:'Z-Drive', c:2000, rota:4, b:{auge:true, carga:2},
        d:'Volta no tempo e recarrega sozinho uma vez por semana.'}
     ]
@@ -2093,11 +2143,26 @@ const FALAS = {
     + `Marque o capítulo, diga que está em dia ou pare de acompanhar.」`,
   obraQuaseParada: nomes => `「${nomes.length === 1 ? `"${nomes[0]}" está` : `${nomes.map(n => `"${n}"`).join(', ')} estão`} há 7 dias sem você marcar onde parou.\n\n`
     + `A partir de amanhã, cada dia parado custa ${PARADA.xp} XP.」`,
-  roubado: (nome, titulo, v, g, u) => `「${nome} está ${g} ${u === 'ep' ? (g === 1 ? 'episódio' : 'episódios') : (g === 1 ? 'capítulo' : 'capítulos')} à frente em "${titulo}" e levou ${v} XP de você.\n\n`
+  roubado: (nome, titulo, v, g, u, m) => `「${nome} está ${g} ${u === 'ep' ? (g === 1 ? 'episódio' : 'episódios') : (g === 1 ? 'capítulo' : 'capítulos')} à frente em "${titulo}" e levou ${m === 'moeda' ? `${v} moedas` : `${v} XP`} de você.\n\n`
     + `Quem lê junto não espera sentado. Alcance, e o roubo para.」`,
+  /* a troca: quem ficou 10 à frente para, quem ficou atrás é cobrado */
+  trocaTravou: (nome, t) => `「A troca com ${nome} travou.\n\n`
+    + `Você está no ${rotuloOnde(t.eu.tipo, t.eu.n)} de "${t.eu.titulo}", e ${naObra(nome, t.ele.tipo, t.ele.n, t.ele.titulo)}: `
+    + `${t.difInt} ${unidadesTxt(t.eu.tipo, t.difInt)} à frente${t.mistura ? ', contando pelo tempo' : ''}.\n\n`
+    + `Daqui você não passa até ${nome} chegar no ${rotuloOnde(t.ele.tipo, t.alvo)}. A cobrança vai para o Canal, `
+    + `e enquanto isso a obra não conta como parada.」`,
+  trocaSegurando: (nome, t) => `「${nome} parou na troca esperando você.\n\n`
+    + `${nome} está no ${rotuloOnde(t.ele.tipo, t.ele.n)} de "${t.ele.titulo}", a obra que você indicou, e você está `
+    + `${t.eu.n > 0 ? `no ${rotuloOnde(t.eu.tipo, t.eu.n)} de` : 'sem começar'} "${t.eu.titulo}", a que ${nome} indicou: `
+    + `${t.difInt} ${unidadesTxt(t.ele.tipo, t.difInt)} de diferença${t.mistura ? ', contando pelo tempo' : ''}.\n\n`
+    + `Até você chegar no ${rotuloOnde(t.eu.tipo, t.alvo)}, ${nome} não passa daí. A indicação está em Obras.」`,
+  trocaLiberou: (nome, t) => `「${nome} chegou no ${rotuloOnde(t.ele.tipo, t.ele.n)} de "${t.ele.titulo}".\n\n`
+    + `A troca voltou a andar: em "${t.eu.titulo}" você ${Number.isFinite(t.teto) ? `pode ir até o ${rotuloOnde(t.eu.tipo, t.teto)}` : 'pode seguir'}.」`,
+  trocaAlcancou: (nome, t) => `「Você chegou no ${rotuloOnde(t.eu.tipo, t.eu.n)} de "${t.eu.titulo}", e ${nome} voltou a andar na troca.\n\n`
+    + `Indicação respondida é indicação respeitada.」`,
   conviteJunto: (nome, titulo, r) => `「${nome} chamou você para ler "${titulo}" junto.\n\n`
     + `Cada um marca o próprio capítulo, e os dois veem onde o outro está.`
-    + (r ? ` Quem ficar ${r} capítulos para trás pode ter o XP roubado.` : '') + `\n\nO convite está em Obras.」`,
+    + (r ? ` Quem ficar ${r} capítulos para trás pode ter XP ou moedas roubados.` : '') + `\n\nO convite está em Obras.」`,
   servidorLigou: `「O conselho passou a existir fora deste aparelho.\n\n`
     + `A partir de agora cada constelação enxerga as outras sem precisar de código, `
     + `e o seu progresso fica guardado no Fluxo de Estrelas.」`
@@ -2962,6 +3027,25 @@ const VOZ_PAREDE = {
     'anota a vantagem na margem. "leitor que corre leva o espólio."',
     'diz: "o Kim Dokja também lia mais rápido que todo mundo. e cobrava por isso."'
   ],
+  troca_travou: [
+    'cruza os braços na frente da página. "parou. esperar o outro também é leitura."',
+    'diz: "dez à frente. até o protagonista espera o grupo, de vez em quando."',
+    'marca a página e senta em cima dela. "daqui você não passa."'
+  ],
+  troca_segura: [
+    'aponta para a indicação parada. "tem gente esperando você nessa página."',
+    'diz: "o outro parou por sua causa. sem pressão. muita pressão."',
+    'bate o dedo no capítulo que você não leu. "anda."'
+  ],
+  troca_andou: [
+    'diz: "a troca andou. os dois de novo na mesma cena."',
+    'solta a página que estava segurando. "pode seguir."'
+  ],
+  roubo_moeda: [
+    'conta as moedas uma por uma. "o Kim Dokja guardava moeda para comprar a vitória na hora certa."',
+    'diz: "moeda, não XP. quem já leu o final sabe o que vale mais."',
+    'guarda as moedas no bolso do sobretudo. "a Bolsa do Dokkaebi agradece."'
+  ],
   roubado: [
     'diz: "ficou para trás e pagou o pedágio. lê, que ele para."',
     'fecha o livro na sua frente. "capítulo atrasado custa caro."',
@@ -3098,6 +3182,22 @@ const VOZ_LAMINAS = {
   roubo: [
     'Mais rápido que o rival. O espólio é seu por direito.',
     'Wado corta a distância: capítulo de vantagem não se perdoa.'
+  ],
+  troca_travou: [
+    'A lâmina volta à bainha. Espera o companheiro alcançar.',
+    'Dez passos à frente. Espadachim não abandona quem luta ao lado.'
+  ],
+  troca_segura: [
+    'Alguém baixou a espada esperando você. Não faça o rival esperar.',
+    'Wado aponta para a página parada. Quem fica para trás desonra a troca.'
+  ],
+  troca_andou: [
+    'A troca voltou a andar. As lâminas seguem juntas.',
+    'Distância cortada. O caminho está aberto de novo.'
+  ],
+  roubo_moeda: [
+    'O espólio veio em berries. As lâminas não reclamam.',
+    'Moeda tomada no duelo. Uma espada nova não se compra sozinha.'
   ],
   roubado: [
     'Ficou para trás e levou o corte. Treine a leitura.',
@@ -3255,8 +3355,24 @@ const VOZ_PLATEIA = {
     '( a plateia vaia o assalto, mas ri. )',
     '( alguém grita "pega ladrão!" e ninguém se mexe. )'
   ],
+  troca_travou: [
+    '( a plateia segura o riso: o protagonista parou no meio da cena esperando o parceiro. )',
+    '( alguém na primeira fila olha o relógio. o outro ator está atrasado. )'
+  ],
+  troca_segura: [
+    '( a plateia vira para você. o parceiro está no palco esperando a deixa. )',
+    '( "entra logo!", grita o fundo da sala. )'
+  ],
+  troca_andou: [
+    '( a cena volta a andar. aplausos de alívio. )',
+    '( o parceiro chegou. a peça continua. )'
+  ],
+  roubo_moeda: [
+    '( a plateia confere a carteira, por via das dúvidas. )',
+    '( alguém grita "devolve o troco!" e ninguém devolve. )'
+  ],
   roubado: [
-    '( a plateia aponta e ri: perdeu XP por preguiça. )',
+    '( a plateia aponta e ri: ficou para trás por preguiça. )',
     '( "volta pro livro!", grita a primeira fila. )'
   ]
 };
@@ -3392,11 +3508,27 @@ const VOZ_ZDRIVE = {
   ],
   roubo: [
     'transferência concluída. a linha do tempo premia quem corre.',
-    'diferença de capítulos detectada. XP realocado.'
+    'diferença de capítulos detectada. recurso realocado.'
+  ],
+  troca_travou: [
+    'limite de 10 atingido. avanço bloqueado até a outra linha do tempo alcançar.',
+    'trava ativa. esperar também é sincronizar.'
+  ],
+  troca_segura: [
+    'alerta: outra linha do tempo travada esperando a sua.',
+    'dessincronia detectada. o outro lado parou por você.'
+  ],
+  troca_andou: [
+    'linhas do tempo sincronizadas. trava liberada.',
+    'diferença corrigida. a troca voltou a rodar.'
+  ],
+  roubo_moeda: [
+    'moedas transferidas. sucata nova para a oficina.',
+    'crédito realocado. o Benzo aprovaria o negócio.'
   ],
   roubado: [
-    'XP desviado: você ficou para trás nessa linha do tempo.',
-    'alerta: alguém leu mais rápido e levou parte do seu XP.'
+    'desvio detectado: você ficou para trás nessa linha do tempo.',
+    'alerta: alguém leu mais rápido e levou parte do que era seu.'
   ]
 };
 
@@ -3437,7 +3569,8 @@ function voz(evento){
    ===================================================================== */
 const inicial = () => ({
   quem:null, entrou:null,
-  xp:0, xpTotal:0, rota:0,
+  /* rotaV: a versão da rota em que o número 'rota' foi gravado (2 = com o Rei Demônio) */
+  xp:0, xpTotal:0, rota:0, rotaV:2,
   moedas:0, moedasTotal:0,
   metas:[], obras:[], registro:[],
   sequencia:0, ultimoDia:null, melhorSequencia:0,
@@ -3492,6 +3625,9 @@ const inicial = () => ({
   /* ler junto: convites recusados (e leituras de que saiu), roubos feitos e sofridos;
      e desde quando a regra da obra parada vale neste progresso */
   juntosNao:[], juntosFim:[], roubos:[], roubosSofridos:[], paradaDesde:0,
+  /* a troca: de onde cada par começou a contar e a cobrança aberta; e desde quando a regra
+     vale neste progresso (a troca que já existia antes dela conta do zero) */
+  trocas:{}, trocaDesde:0,
   /* o canal: a cópia das mensagens no prazo, e a metade do Conselho aberta.
      Os dois são só deste aparelho — não sobem para o cofre. */
   canal:{msgs:[], ultimo:0, visto:0, horas:72},
@@ -3629,6 +3765,10 @@ function bonusEquip(chave){
 }
 const temPeca  = pid => guardadas().includes(pid);
 const noAuge   = () => PECAS().length > 0 && PECAS().every(x => temPeca(x.id));
+/* a peça de auge liga o efeito dela assim que é comprada: com mais peças na coleção
+   (1.10.0 e 1.11.0), ninguém perde o que já tinha por faltar uma peça nova */
+const pecaDeAuge = () => PECAS().find(x => x.b && x.b.auge) || null;
+const temAuge    = () => { const p = pecaDeAuge(); return !!p && temPeca(p.id); };
 const nomeAuge = () => EQUIP[state.quem] ? EQUIP[state.quem].auge : '';
 
 /* multiplicador de XP — é aqui que as quatro classes deixam de ser cosmética */
@@ -3636,7 +3776,7 @@ function multiplicador(){
   const p = EU(); if(!p) return 1;
   const i = Math.min(state.rota, p.rota.length-1);
   const eq = bonusEquip('xp') + xpDoDia();   // equipamento + item usado hoje
-  if(state.quem === 'dokja')  return 1 + [0.10,0.20,0.25,0.35,0.50][i] + eq;
+  if(state.quem === 'dokja')  return 1 + [0.10,0.20,0.25,0.30,0.35,0.50][i] + eq;
   if(state.quem === 'zoro'){
     const porDia = [0.04,0.06,0.08,0.10,0.12][i], teto = [0.40,0.60,0.80,1.00,1.20][i];
     const seq = state.sequencia * (1 + bonusEquip('seq'));
@@ -3663,13 +3803,21 @@ const paredePresente = () => state.quem === 'dokja';
 const paredeAcordada = () => paredePresente() && !state.paredeDorme;
 const temParede = () => paredePresente() && temPeca('parede');
 const paredeEspessura = () => !paredePresente() ? 0 : temParede() ? 3 : state.rota >= 2 ? 2 : 1;
+/* a etapa da rota pelo nome: a rota do Dokja ganhou um degrau no meio (1.10.0) e
+   o que depende de uma etapa não pode depender do número dela */
+const etapa = nome => { const p = EU(); return p ? p.rota.findIndex(e => e.n === nome) : -1; };
+const chegouEm = nome => { const i = etapa(nome); return i >= 0 && state.rota >= i; };
 function filtroParede(){
   if(!temParede() || state.paredeDorme) return {corta:0, chance:0};
-  return {corta: Math.min(0.96, 0.55 + state.rota * 0.08),
-          chance: Math.min(0.55, 0.10 + state.rota * 0.08)};
+  /* a conta é a de antes do Rei Demônio: no fim da rota, o mesmo corte de sempre */
+  const d = Math.min(4, state.rota >= 3 ? state.rota - 1 : state.rota);
+  return {corta: Math.min(0.96, 0.55 + d * 0.08),
+          chance: Math.min(0.55, 0.10 + d * 0.08)};
 }
 const reducaoPena = () => Math.min(0.9,
-  (paredeAcordada() && state.rota >= 2 ? 0.4 : 0) + bonusEquip('pena'));
+  (paredeAcordada() && state.rota >= 2 ? (chegouEm('Rei Demônio da Salvação') ? 0.5 : 0.4) : 0) + bonusEquip('pena'));
+/* O Sonho Mais Antigo: nenhuma cobrança tira o grau de história que ele já tem */
+const pisoDoRank = () => state.quem === 'dokja' && chegouEm('O Sonho Mais Antigo') ? RANK().xp : 0;
 function checarSonoParede(){
   if(!paredePresente()){ state.paredeDorme = false; return; }
   const d = hoje();
@@ -3716,27 +3864,42 @@ function ganhar(base, motivo){
   checarAvanco();
   return v;
 }
+/* A Parede age sozinha: não precisa ser chamada e não avisa antes. Devolve true se riscou. */
+function paredeRiscou(f, motivo){
+  if(!f.chance || !(Math.random() < f.chance)) return false;
+  state.paredeCortes = (+state.paredeCortes||0) + 1;
+  anotar(`A Quarta Parede riscou a cobrança · ${motivo}`, 'bom');
+  avisar('A Quarta Parede', `${narra('diz: "' + fala(PD_CORTES, 'dokja:corte') + '"')}\n\n`
+    + `A cobrança por "${motivo}" foi riscada antes de encostar em você.\n\n`
+    + `O registro continua lá. O dano, não.`, false, {titulo:'Riscado', mudo:true});
+  return true;
+}
 function perder(base, motivo, cobranca){
-  /* A Parede age sozinha: não precisa ser chamada e não avisa antes. */
   const f = filtroParede();
-  if(f.chance && Math.random() < f.chance){
-    state.paredeCortes = (+state.paredeCortes||0) + 1;
-    anotar(`A Quarta Parede riscou a cobrança · ${motivo}`, 'bom');
-    avisar('A Quarta Parede', `${narra('diz: "' + fala(PD_CORTES, 'dokja:corte') + '"')}\n\n`
-      + `A cobrança por "${motivo}" foi riscada antes de encostar em você.\n\n`
-      + `O registro continua lá. O dano, não.`, false, {titulo:'Riscado', mudo:true});
-    return 0;
-  }
+  if(paredeRiscou(f, motivo)) return 0;
   const r = (1 - reducaoPena()) * (1 - f.corta);
   const v  = Math.round(base * r);
   const mo = Math.round(porMoeda(base) * r);
+  const piso = pisoDoRank();
   state.xp      = Math.max(0, state.xp - v);
-  state.xpTotal = Math.max(0, state.xpTotal - v);
+  state.xpTotal = Math.max(piso, state.xpTotal - v);
   state.moedas  = Math.max(0, state.moedas - mo);
   anotar(`${motivo} · −${v} XP${mo?` · −${mo} moeda${mo===1?'':'s'}`:''}`, 'mau');
   /* a cobrança de verdade (diária, meta, vaia) fica lembrada: um item pode curar metade */
   if(cobranca && (v > 0 || mo > 0)) state.ultimaPerda = {xp:v, mo, q:Date.now(), motivo:String(motivo).slice(0,80)};
   return v;
+}
+/* Tirar moeda direto, sem XP (o roubo de moedas). Passa pelas mesmas defesas da
+   cobrança: a Parede pode riscar, e o corte das peças vale. Devolve quanto saiu. */
+function perderMoedas(base, motivo, cobranca){
+  const f = filtroParede();
+  if(paredeRiscou(f, motivo)) return 0;
+  const r = (1 - reducaoPena()) * (1 - f.corta);
+  const mo = Math.min(Math.max(0, Math.round(+state.moedas || 0)), Math.max(0, Math.round(base * r)));
+  state.moedas = Math.max(0, (+state.moedas || 0) - mo);
+  anotar(`${motivo} · −${mo} moeda${mo===1?'':'s'}`, 'mau');
+  if(cobranca && mo > 0) state.ultimaPerda = {xp:0, mo, q:Date.now(), motivo:String(motivo).slice(0,80)};
+  return mo;
 }
 function checarAvanco(){
   const p = EU(); if(!p) return;
@@ -3826,8 +3989,8 @@ function virarDia(){
   if(dia && Array.isArray(dia.alvosDescanso)) dia.alvosDescanso.forEach(a => { a.feito = 0; });
   /* obras paradas há mais de uma semana cobram cada dia parado; e a véspera avisa */
   try{ cobrarObrasParadas(anterior); avisarObrasQuaseParadas(); }catch(e){}
-  /* Z-Drive no auge recarrega sozinho uma vez por semana */
-  if(state.quem === 'ekko' && noAuge()){
+  /* o Z-Drive (a peça de auge do Ekko) recarrega sozinho uma vez por semana */
+  if(state.quem === 'ekko' && temAuge()){
     if(!state.recargaEm || diasEntre(state.recargaEm, d) >= 7){
       if(state.cargas < tetoCargas()){
         state.cargas++; state.recargaEm = d;
@@ -3856,11 +4019,11 @@ function virarDia(){
          adiantado — é o que o poder sempre prometeu e nunca tinha cobrado — e a
          partir de Encenador de Lendas esse dobro cai pela metade. */
       const conta = vencidas.reduce((t, m) => t + (m.antecipada
-        ? Math.round((+m.valor||60) * 0.4) * (state.rota >= 3 ? 1 : 2) : 40), 0);
+        ? Math.round((+m.valor||60) * 0.4) * (chegouEm('Encenador de Lendas') ? 1 : 2) : 40), 0);
       perder(conta, `${n} ${n===1?'meta venceu':'metas venceram'}`, true);
       state.penalidades += n;
-      /* O Haki Avançado é o auge dele: cobrança nenhuma encosta na sequência. */
-      if(state.quem === 'zoro' && noAuge()) protegido = true;
+      /* O Haki Avançado é a peça de auge dele: cobrança nenhuma encosta na sequência. */
+      if(state.quem === 'zoro' && temAuge()) protegido = true;
       else if(state.quem !== 'zoro' || state.rota < 4) state.sequencia = 0;
       else state.sequencia = Math.max(0, state.sequencia - 3);
       avisar('Penalidade', FALAS.penalidade(n), true, {voz:'cobranca'});
@@ -4067,6 +4230,8 @@ function sanear(){
   state.roubosSofridos = sofridosSaneados(state.roubosSofridos);
   /* a regra da obra parada começa a contar a partir de quando chegou a este progresso */
   if(!(+state.paradaDesde > 0)) state.paradaDesde = Date.now();
+  state.trocas = trocasSaneadas(state.trocas);
+  if(!(+state.trocaDesde > 0)) state.trocaDesde = Date.now();
   state.canal = canalSaneado(state.canal);
   state.subConselho = state.subConselho === 'canal' ? 'canal' : 'mesa';
   state.registro = state.registro.filter(r => objeto(r) && r.t).slice(0, 220);
@@ -4108,7 +4273,14 @@ function sanear(){
   /* números fora da casinha não podem virar NaN mais adiante */
   state.xp       = Math.max(0, +state.xp || 0);
   state.xpTotal  = Math.max(0, +state.xpTotal || 0);
-  state.rota     = Math.max(0, Math.min(4, Math.round(+state.rota || 0)));
+  /* 1.10.0: a rota do Dokja ganhou o Rei Demônio da Salvação no 4º degrau. Quem já
+     estava do Encenador de Lendas para cima sobe um número para continuar no mesmo lugar. */
+  if(!(+state.rotaV >= 2)){
+    if(state.quem === 'dokja' && Math.round(+state.rota || 0) >= 3) state.rota = Math.round(+state.rota) + 1;
+    state.rotaV = 2;
+  }
+  const ultimaEtapa = (PESSOAS[state.quem] ? PESSOAS[state.quem].rota.length : 5) - 1;
+  state.rota     = Math.max(0, Math.min(ultimaEtapa, Math.round(+state.rota || 0)));
   state.sequencia= Math.max(0, Math.round(+state.sequencia || 0));
   state.melhorSequencia = Math.max(state.sequencia, Math.round(+state.melhorSequencia || 0));
   state.cargas   = Math.max(0, Math.round(+state.cargas || 0));
@@ -4297,6 +4469,7 @@ function focoEncerrar(){ state.foco = null; }
    parou", que é o que os outros veem */
 function contarVisto(oid){
   const o = acharObra(oid); if(!o) return 0;
+  if(travaDaTroca(o, numOnde(o.onde) + 1)) return -1;   // travada na troca: nem a pausa passa
   o.vistos = (+o.vistos||0) + 1;
   if(o.status === 'pendente'){ o.status = 'aceita'; o.aceitaEm = o.aceitaEm || Date.now(); }
   if(possoMarcar(o)) marcarOnde(o.id, numOnde(o.onde) + 1);
@@ -4411,7 +4584,7 @@ function publicoDeMim(){
   (state.obras||[]).filter(o => o.para === state.quem && o.de !== state.quem).slice(0,80).forEach(o => {
     resp[o.id] = {status:o.status, nota:o.nota||'', justificativa:o.justificativa||'',
                   tipo:o.tipo, vistos:+o.vistos||0, onde:numOnde(o.onde), ondeEm:+o.ondeEm||0,
-                  estrelas:+o.estrelas||0, dias:o.dias == null ? -1 : +o.dias};
+                  estrelas:+o.estrelas||0, dias:o.dias == null ? -1 : +o.dias, e:o.emDia ? 1 : 0};
   });
   return {
     v:1, aparelho:aparelhoId(), salvoEm:Date.now(),
@@ -4431,6 +4604,8 @@ function publicoDeMim(){
     /* ler junto: as minhas leituras conjuntas (é o convite e o capítulo), os convites recusados e os roubos */
     juntos:juntosParaRede(), juntosNao:(state.juntosNao || []).slice(0, 30), juntosFim:finsDaRede(state.juntosFim),
     roubos:roubosParaRede(),
+    /* a troca: de onde eu comecei a contar em cada par (o resto os dois apps calculam) */
+    trocas:trocasParaRede(),
     /* a estante: o que terminou, com nota e tempo */
     fim:estanteParaRede(),
     /* o treino: só a semana, o último treino e se está treinando agora */
@@ -4473,8 +4648,8 @@ function perfilDaRede(pub, rev, atualizado){
   const p = (pub && typeof pub === 'object' && !Array.isArray(pub)) ? pub : {};
   const f = p.foco;
   return {
-    xpTotal:n(p.xpTotal), rota:Math.min(4, n(p.rota)), seq:n(p.seq), obras:n(p.obras),
-    pecas:Math.min(5, n(p.pecas)), auge:p.auge ? 1 : 0, diasPerfeitos:n(p.diasPerfeitos),
+    xpTotal:n(p.xpTotal), rota:Math.min(8, n(p.rota)), seq:n(p.seq), obras:n(p.obras),
+    pecas:Math.min(12, n(p.pecas)), auge:p.auge ? 1 : 0, diasPerfeitos:n(p.diasPerfeitos),
     dia:typeof p.dia === 'string' ? p.dia.slice(0,10) : '',
     habitos:Array.isArray(p.habitos) ? [n(p.habitos[0]), n(p.habitos[1])] : [0,0],
     diaria:[0, 1, 2].includes(p.diaria) ? p.diaria : -1,
@@ -4488,6 +4663,7 @@ function perfilDaRede(pub, rev, atualizado){
     onde:ondeDaRede(p.onde),
     juntos:juntosDaRede(p.juntos), juntosNao:listaDeIds(p.juntosNao), juntosFim:finsDaRede(p.juntosFim),
     roubos:roubosDaRede(p.roubos),
+    trocas:trocasDaRede(p.trocas),
     fim:estanteDaRede(p.fim),
     treino:treinoDaRede(p.treino),
     piadas:piadasSaneadas(p.piadas).slice(0,6),
@@ -4525,10 +4701,11 @@ function mesclarObras(k, pub){
     const onde = numOnde(r.onde), ondeEm = Math.max(0, +r.ondeEm || 0);
     const estrelas = Math.max(0, Math.min(5, Math.round(+r.estrelas || 0)));
     const dias = Number.isFinite(+r.dias) && +r.dias >= 0 ? Math.round(+r.dias) : null;
+    const emDia = !!r.e;                 // ele está em dia com a obra (esperando lançamento)
     if(antes === r.status && (o.nota||'') === nota && (o.justificativa||'') === just
        && (+o.vistos||0) === (+r.vistos||0) && numOnde(o.onde) === onde
-       && (+o.estrelas||0) === estrelas && (o.dias == null ? null : +o.dias) === dias) return;
-    o.status = r.status; o.nota = nota; o.justificativa = just;
+       && (+o.estrelas||0) === estrelas && (o.dias == null ? null : +o.dias) === dias && !!o.eleEmDia === emDia) return;
+    o.status = r.status; o.nota = nota; o.justificativa = just; o.eleEmDia = emDia;
     o.estrelas = estrelas; o.dias = dias;
     o.vistos = Math.max(0, Math.round(+r.vistos||0));
     o.onde = onde; o.ondeEm = ondeEm;
@@ -4557,7 +4734,9 @@ function adotarEstado(est, rev){
   try{ const atual = localStorage.getItem(CHAVE); if(atual) localStorage.setItem(CH_RESERVA, atual); }catch(e){}
   /* o que é só deste aparelho fica: os outros, a conversa e a metade aberta */
   const k = state.quem, perfis = state.perfis, canal = state.canal, sub = state.subConselho, sessao = state.treinoSessao;
-  state = Object.assign(inicial(), (est && typeof est === 'object' && !Array.isArray(est)) ? est : {});
+  const veio = (est && typeof est === 'object' && !Array.isArray(est)) ? est : {};
+  state = Object.assign(inicial(), veio);
+  if(!('rotaV' in veio) && Object.keys(veio).length) state.rotaV = 0;   // cofre de antes da 1.10.0
   state.quem = k; state.perfis = perfis || {}; state.canal = canal; state.subConselho = sub;
   state.treinoSessao = sessao || null;     // o treino aberto é deste aparelho: não sobe e não é apagado
   sanear();
@@ -4690,6 +4869,8 @@ const Nuvem = {
       /* os roubos dos outros chegam por aqui: só este app tira XP deste assento */
       try{ if(this.estado === 'viva' && aplicarRoubos().length){ mudou = true; salvar(); } }catch(e){}
       if(this.estado === 'viva' && !this.conflito) await this.empurrar(false);
+      /* a troca, depois de subir: quem recebe a cobrança já encontra o meu número novo */
+      try{ if(this.estado === 'viva'){ const ev = checarTrocas(); if(ev.length){ mudou = true; salvar(); } } }catch(e){}
       if(mudou || forcarDesenho || antes !== this.estado){
         try{ if(typeof desenhar === 'function') desenhar(); }catch(e){}
       }
@@ -4999,6 +5180,7 @@ function marcarOnde(oid, n){
   const o = acharObra(oid);
   if(!possoMarcar(o)) return -1;
   const antes = numOnde(o.onde), novo = numOnde(n);
+  if(travaDaTroca(o, novo)) return -1;      // a troca não deixa passar de 10 à frente
   o.onde = novo; o.ondeEm = Date.now();
   if(novo > antes) o.emDia = false;          // capítulo novo lido: já não está esperando lançamento
   if(o.status === 'pendente'){ o.status = 'aceita'; o.aceitaEm = o.aceitaEm || Date.now(); }
@@ -5076,14 +5258,15 @@ const PARADA = {dias:7, xp:20, tetoDia:60, diasMax:7};
 const DIA_MS = 86400000;
 /* a última vez que a pessoa mexeu na obra; nunca antes da chegada da regra */
 function ultimaMexida(o){
-  return Math.max(+o.ondeEm || 0, +o.criado || 0, +o.aceitaEm || 0, +o.emDiaEm || 0, +state.paradaDesde || 0);
+  return Math.max(+o.ondeEm || 0, +o.criado || 0, +o.aceitaEm || 0, +o.emDiaEm || 0, +o.trocaEm || 0, +state.paradaDesde || 0);
 }
 /* tudo o que conta para a regra: o que tem capítulo ou episódio e não está em dia */
 function obrasCobraveis(){
   const r = [];
   (state.lendo || []).forEach(o => { if(unidadeDe(o.tipo) && !o.emDia) r.push(o); });
   (state.obras || []).forEach(o => {
-    if(o.para === state.quem && o.de !== state.quem && o.status === 'aceita' && unidadeDe(o.tipo) && !o.emDia) r.push(o);
+    if(o.para === state.quem && o.de !== state.quem && o.status === 'aceita' && unidadeDe(o.tipo) && !o.emDia
+       && !trocaSegura(o)) r.push(o);         // travada na troca: esperar o amigo não é largar a obra
   });
   return r;
 }
@@ -5142,14 +5325,18 @@ function marcarEmDia(oid, sim){
    um junta as peças. O convite é a entrada de quem convidou com o meu nome
    na lista de membros; aceitar é publicar a minha entrada com o mesmo id.
 
-   ROUBO DE XP
+   ROUBO
    Na leitura conjunta com roubo ligado, quem está N capítulos à frente de um
-   amigo (N escolhido ao criar: 10, 20 ou 30) pode roubar 40 XP dele, uma vez
-   por dia. O ladrão ganha na hora; o roubo sobe no público dele e o app do
-   amigo cobra quando vê — só o app de cada um mexe no XP de cada um. O roubo
-   também vai para o canal, para todo mundo ver.
+   amigo (N escolhido ao criar: 10, 20 ou 30) pode roubar dele 40 XP ou 40
+   moedas — quem rouba escolhe —, uma vez por dia. O ladrão ganha na hora; o
+   roubo sobe no público dele e o app do amigo cobra quando vê — só o app de
+   cada um mexe no XP e nas moedas de cada um. O roubo também vai para o
+   canal, para todo mundo ver.
    ===================================================================== */
-const JUNTO = {membrosMax:4, roubo:40, limites:[0, 10, 20, 30], limitePadrao:20, roubosGuardados:12, diasRoubo:10};
+const JUNTO = {membrosMax:4, roubo:40, rouboMoedas:40, limites:[0, 10, 20, 30], limitePadrao:20, roubosGuardados:12, diasRoubo:10};
+/* o que se rouba: 'xp' ou 'moeda', e quanto */
+const quantoRoubo = m => m === 'moeda' ? JUNTO.rouboMoedas : JUNTO.roubo;
+const textoRoubo = (m, v) => m === 'moeda' ? `${v} ${v === 1 ? 'moeda' : 'moedas'}` : `${v} XP`;
 const MARCA_ROUBO = '🗡️ ';
 
 function juntoSaneado(j){
@@ -5279,18 +5466,26 @@ function rouboPossivel(o, k){
   if(dif < o.junto.r) return null;
   return {dif, hoje:roubouHoje(o.junto.j, k)};
 }
-function roubar(oid, k){
+/* m: 'xp' (o de sempre) ou 'moeda'. O XP roubado passa pelo multiplicador de quem rouba,
+   como todo XP ganho; a moeda roubada é a conta exata, sem bônus por cima. */
+function roubar(oid, k, m){
   const o = (state.lendo || []).find(x => x.id === oid);
   const p = rouboPossivel(o, k);
   if(!p) return {ok:false, msg:'Agora não dá para roubar dessa pessoa.'};
   if(p.hoje) return {ok:false, msg:`Já roubou de ${nomeDe(k)} hoje nesta leitura.`};
-  const r = {id:id(), a:k, j:o.junto.j, t:o.titulo.slice(0, 60), v:JUNTO.roubo, g:p.dif, u:unidadeDe(o.tipo), q:Date.now()};
+  const moeda = m === 'moeda', v = quantoRoubo(moeda ? 'moeda' : 'xp');
+  const r = {id:id(), a:k, j:o.junto.j, t:o.titulo.slice(0, 60), v, m:moeda ? 'moeda' : 'xp', g:p.dif, u:unidadeDe(o.tipo), q:Date.now()};
   if(!Array.isArray(state.roubos)) state.roubos = [];
   state.roubos.unshift(r);
   state.roubos = state.roubos.filter(x => Date.now() - x.q < JUNTO.diasRoubo * DIA_MS).slice(0, JUNTO.roubosGuardados);
-  const xp = ganhar(JUNTO.roubo, `Roubou XP de ${nomeDe(k)} em "${o.titulo}" (${p.dif} ${unidadesTxt(o.tipo, p.dif)} à frente)`);
-  publicar(`roubou ${JUNTO.roubo} XP de ${nomeDe(k)} em ${o.titulo}`);
-  return {ok:true, xp, roubo:r, texto:`roubou ${JUNTO.roubo} XP de ${nomeDe(k)} em ${o.titulo}: `
+  const onde = `em "${o.titulo}" (${p.dif} ${unidadesTxt(o.tipo, p.dif)} à frente)`;
+  let xp = 0;
+  if(moeda){
+    state.moedas = (+state.moedas || 0) + v; state.moedasTotal = (+state.moedasTotal || 0) + v;
+    anotar(`Roubou moedas de ${nomeDe(k)} ${onde} · +${v} moedas`, 'bom');
+  } else xp = ganhar(v, `Roubou XP de ${nomeDe(k)} ${onde}`);
+  publicar(`roubou ${textoRoubo(r.m, v)} de ${nomeDe(k)} em ${o.titulo}`);
+  return {ok:true, xp, moedas:moeda ? v : 0, roubo:r, texto:`roubou ${textoRoubo(r.m, v)} de ${nomeDe(k)} em ${o.titulo}: `
     + `${p.dif} ${unidadesTxt(o.tipo, p.dif)} à frente.`};
 }
 /* do lado de quem foi roubado: só o app de cada um tira XP de cada um */
@@ -5307,14 +5502,17 @@ function aplicarRoubos(){
       if(state.roubosSofridos.some(y => y.de === k && y.j === x.j && y.d === dataDe(x.q))) return;
       ja.add(x.id);
       state.roubosSofridos.unshift({id:x.id, de:k, j:x.j, d:dataDe(x.q), q:Date.now()});
-      const v = Math.min(JUNTO.roubo, Math.max(0, Math.round(+x.v || 0)));
-      perder(v, `${nomeDe(k)} roubou XP em "${x.t}"`, true);
-      feitos.push({de:k, v, t:x.t, g:x.g, u:x.u});
+      const m = x.m === 'moeda' ? 'moeda' : 'xp';
+      const v = Math.min(quantoRoubo(m), Math.max(0, Math.round(+x.v || 0)));
+      /* as mesmas defesas da cobrança valem para os dois: a Quarta Parede, o corte das peças */
+      const levou = m === 'moeda' ? perderMoedas(v, `${nomeDe(k)} roubou moedas em "${x.t}"`, true)
+                                  : perder(v, `${nomeDe(k)} roubou XP em "${x.t}"`, true);
+      feitos.push({de:k, v, m, levou, t:x.t, g:x.g, u:x.u});
     });
   });
   state.roubosSofridos = state.roubosSofridos.slice(0, 60);
-  feitos.slice(0, 3).forEach(f => avisar('Roubo', FALAS.roubado(nomeDe(f.de), f.t, f.v, f.g, f.u), true,
-    {voz:'roubado', titulo:'Roubaram seu XP'}));
+  feitos.slice(0, 3).forEach(f => avisar('Roubo', FALAS.roubado(nomeDe(f.de), f.t, f.v, f.g, f.u, f.m), true,
+    {voz:'roubado', titulo:f.m === 'moeda' ? 'Roubaram suas moedas' : 'Roubaram seu XP'}));
   return feitos;
 }
 
@@ -5334,9 +5532,10 @@ const roubosParaRede = () => (state.roubos || []).filter(x => Date.now() - x.q <
   .slice(0, JUNTO.roubosGuardados);
 function roubosDaRede(l){
   return (Array.isArray(l) ? l : []).filter(x => x && typeof x.id === 'string' && PESSOAS[x.a] && typeof x.j === 'string')
-    .slice(0, JUNTO.roubosGuardados).map(x => ({id:x.id.slice(0, 40), a:x.a, j:x.j.slice(0, 40), t:String(x.t || '').slice(0, 60),
-      v:Math.min(JUNTO.roubo, Math.max(0, Math.round(+x.v || 0))), g:Math.max(0, Math.round(+x.g || 0)),
-      u:x.u === 'ep' ? 'ep' : 'cap', q:Math.max(0, +x.q || 0)}));
+    .slice(0, JUNTO.roubosGuardados).map(x => { const m = x.m === 'moeda' ? 'moeda' : 'xp';
+      return {id:x.id.slice(0, 40), a:x.a, j:x.j.slice(0, 40), t:String(x.t || '').slice(0, 60),
+      v:Math.min(quantoRoubo(m), Math.max(0, Math.round(+x.v || 0))), m, g:Math.max(0, Math.round(+x.g || 0)),
+      u:x.u === 'ep' ? 'ep' : 'cap', q:Math.max(0, +x.q || 0)}; });
 }
 function finsDaRede(l){
   return (Array.isArray(l) ? l : []).filter(x => x && typeof x.j === 'string' && x.j).slice(0, 20)
@@ -5350,6 +5549,244 @@ function sofridosSaneados(l){
       d:String(x.d || '').slice(0, 10), q:Math.max(0, +x.q || 0)}));
 }
 const ehRoubo = m => !!m && typeof m.texto === 'string' && m.texto.startsWith(MARCA_ROUBO);
+
+/* =====================================================================
+   A TROCA
+   A obra que você indicou para um amigo e a que ele indicou para você formam
+   a troca entre os dois. Se houver mais de uma em andamento de um lado, vale a
+   que a pessoa está vendo de fato: a aceita antes da que espera resposta, e entre
+   elas a mais adiantada. Quem fica 10 episódios ou capítulos à frente na troca para: o
+   app não deixa marcar além disso até o outro alcançar, e o outro recebe a
+   cobrança no Canal. Tipos diferentes contam pelo tempo — um episódio de anime
+   vale três capítulos de mangá — senão quem lê mangá dispara sem ler mais.
+
+   Ninguém mexe no número de ninguém. Cada um publica de onde começou a contar
+   na troca (a base) e os dois apps fazem a mesma conta com os mesmos números.
+   A base existe para a troca nova nascer empatada: quem já estava no ep. 37
+   da obra do amigo e indica uma obra nova não deixa o amigo 37 atrás. A troca
+   que já existia quando a regra chegou conta do zero, como está.
+
+   Só o app de quem está na frente trava, e só ele manda o "travou" ao Canal;
+   o "alcançou" sai do app de quem estava atrás. Enquanto a troca segura você,
+   o relógio da obra parada não corre nessa obra.
+   ===================================================================== */
+const TROCA = {limite:10, folga:3, largada:3};   // folga: quanto o outro tem que andar para a cobrança fechar
+const MARCA_TROCA = '⛓️ ';
+
+/* minutos de uma unidade da obra: é o que põe anime, mangá e livro na mesma régua */
+const minDaUnidade = o => { const p = pausaDaObra(o); return p && p.min > 0 ? p.min : 8; };
+/* a obra conta na troca enquanto está aceita ou esperando resposta, e se tem capítulo ou episódio */
+const abertaNaTroca = o => !!o && !!unidadeDe(o.tipo) && (o.status === 'aceita' || o.status === 'pendente');
+/* de cada lado entra a indicação que está em jogo: a aceita antes da que espera resposta;
+   entre elas, a mais adiantada (pelo tempo); empate, a mais antiga. Os dois apps têm os
+   mesmos números, então escolhem a mesma. */
+const emJogo = l => l.slice().sort((a, b) => (b.status === 'aceita') - (a.status === 'aceita')
+  || numOnde(b.onde) * minDaUnidade(b) - numOnde(a.onde) * minDaUnidade(a)
+  || (+a.quando || 0) - (+b.quando || 0) || String(a.id).localeCompare(String(b.id)))[0] || null;
+
+/* o par da troca com k: e (o que eu indiquei para k) e r (o que k indicou para mim) */
+function parDe(k){
+  if(!PESSOAS[k] || k === state.quem || !state.perfis || !state.perfis[k]) return null;
+  const e = emJogo((state.obras || []).filter(o => o.de === state.quem && o.para === k && abertaNaTroca(o)));
+  const r = emJogo((state.obras || []).filter(o => o.de === k && o.para === state.quem && abertaNaTroca(o)));
+  return e && r ? {e, r} : null;
+}
+/* a minha base nesta troca: anotada na primeira vez que este app vê o par */
+function registroDaTroca(k, par){
+  if(!state.trocas || typeof state.trocas !== 'object' || Array.isArray(state.trocas)) state.trocas = {};
+  let g = state.trocas[k];
+  if(!g || g.e !== par.e.id || g.r !== par.r.id){
+    const antiga = Math.max(+par.e.quando || 0, +par.r.quando || 0) < (+state.trocaDesde || 0);
+    g = state.trocas[k] = {e:par.e.id, r:par.r.id, b:antiga ? 0 : numOnde(par.r.onde), desde:Date.now(),
+      trav:0, frente:'', avisou:0, tentou:0, vi:0, cob:''};
+  }
+  return g;
+}
+/* a base que k publicou para o mesmo par; sem ela (app antigo, ou ainda não viu), conta do zero */
+function baseDele(k, par){
+  const x = (((state.perfis[k] || {}).trocas) || []).find(y => y.k === state.quem && y.r === par.e.id && y.e === par.r.id);
+  return x ? numOnde(x.b) : 0;
+}
+const novaDemais = o => o.status === 'pendente' && Date.now() - (+o.quando || 0) < TROCA.largada * DIA_MS;
+
+/* A conta inteira da troca com k, do meu lado. eu = o meu número na obra que k indicou;
+   ele = o número de k na obra que eu indiquei. dif e teto na unidade de quem está na frente. */
+function trocaCom(k){
+  const par = parDe(k); if(!par) return null;
+  const g = registroDaTroca(k, par), {e, r} = par;
+  const eu  = {n:numOnde(r.onde), b:numOnde(g.b), tipo:r.tipo, titulo:r.titulo, min:minDaUnidade(r), emDia:!!r.emDia, obra:r};
+  const ele = {n:numOnde(e.onde), b:baseDele(k, par), tipo:e.tipo, titulo:e.titulo, min:minDaUnidade(e), emDia:!!e.eleEmDia, obra:e};
+  eu.ef = Math.max(0, eu.n - eu.b); ele.ef = Math.max(0, ele.n - ele.b);
+  const tEu = eu.ef * eu.min, tEle = ele.ef * ele.min;
+  const t = {k, par, g, eu, ele, largada:novaDemais(e) || novaDemais(r), mistura:eu.min !== ele.min,
+    frente:'', dif:0, difInt:0, travada:false, alvo:0, teto:Infinity, tetoDele:Infinity, atrasEmDia:false};
+  if(tEu > tEle){ t.frente = 'eu'; t.dif = (tEu - tEle) / eu.min; }
+  else if(tEle > tEu){ t.frente = 'ele'; t.dif = (tEle - tEu) / ele.min; }
+  const atras = t.frente === 'eu' ? ele : t.frente === 'ele' ? eu : null;
+  t.atrasEmDia = !!(atras && atras.emDia);
+  /* até onde cada um pode ir sem passar de 10 à frente (só vale se o outro puder andar) */
+  const tetoEu = eu.b + Math.floor(TROCA.limite + tEle / eu.min + 1e-9);
+  const tetoEle = ele.b + Math.floor(TROCA.limite + tEu / ele.min + 1e-9);
+  if(!t.largada && !ele.emDia) t.teto = tetoEu;
+  if(!t.largada && !eu.emDia) t.tetoDele = tetoEle;
+  /* travada = quem está na frente não pode dar nem mais um passo. E o alvo é onde quem está
+     atrás precisa chegar para esse passo voltar a caber. */
+  if(t.frente === 'eu'){
+    t.travada = eu.n >= t.teto;
+    t.alvo = ele.b + Math.max(0, Math.ceil((eu.ef + 1 - TROCA.limite) * eu.min / ele.min - 1e-9));
+  }
+  if(t.frente === 'ele'){
+    t.travada = ele.n >= t.tetoDele;
+    t.alvo = eu.b + Math.max(0, Math.ceil((ele.ef + 1 - TROCA.limite) * ele.min / eu.min - 1e-9));
+  }
+  /* com tipos diferentes, a trava pode chegar um pouco antes do 10 redondo: mostra 10 */
+  t.difInt = Math.floor(t.dif + 1e-9);
+  if(t.travada) t.difInt = Math.max(TROCA.limite, t.difInt);
+  return t;
+}
+const trocas = () => outros().map(trocaCom).filter(Boolean);
+/* as trocas em que alguém parou esperando por mim */
+const trocasSegurando = () => trocas().filter(t => t.travada && t.frente === 'ele');
+
+/* posso marcar n nesta obra? '' se pode; senão, o motivo — a troca só barra subir */
+function travaDaTroca(o, n){
+  if(!o || ehPessoal(o) || o.para !== state.quem || o.de === state.quem || !PESSOAS[o.de]) return '';
+  const t = trocaCom(o.de);
+  if(!t || t.par.r !== o) return '';
+  const atual = numOnde(o.onde);
+  if(!(n > atual) || n <= t.teto) return '';
+  const nome = nomeDe(t.k);
+  if(atual >= t.teto) return `Troca travada: ${nome} precisa chegar no ${rotuloOnde(t.ele.tipo, Math.max(t.alvo, t.ele.n + 1))} `
+    + `de "${t.ele.titulo}" para você seguir.`;
+  return `Na troca com ${nome}, o máximo agora é o ${rotuloOnde(t.eu.tipo, t.teto)}: dali você fica ${TROCA.limite} à frente.`;
+}
+/* a obra está parada pela troca? (o relógio da obra parada não corre nela) */
+function trocaSegura(o){
+  if(!o || ehPessoal(o) || o.para !== state.quem || !PESSOAS[o.de] || o.de === state.quem) return false;
+  const t = trocaCom(o.de);
+  return !!(t && t.par.r === o && t.travada && t.frente === 'eu');
+}
+
+/* ---------- os textos que vão ao Canal (o nome de quem manda vem na frente) ---------- */
+const naObra = (quem, tipo, n, titulo) => n > 0 ? `${quem} no ${rotuloOnde(tipo, n)} de "${titulo}"` : `${quem} sem começar "${titulo}"`;
+function textoTravou(t){
+  const nome = nomeDe(t.k);
+  return `travou na troca com ${nome}: está no ${rotuloOnde(t.eu.tipo, t.eu.n)} de "${t.eu.titulo}", e `
+    + `${naObra(nome, t.ele.tipo, t.ele.n, t.ele.titulo)}. Volta a andar quando ${nome} chegar no ${rotuloOnde(t.ele.tipo, t.alvo)}.`;
+}
+function textoCobrou(t){
+  const nome = nomeDe(t.k);
+  return `cobrou ${nome} na troca: parado no ${rotuloOnde(t.eu.tipo, t.eu.n)} de "${t.eu.titulo}" esperando `
+    + `${nome} chegar no ${rotuloOnde(t.ele.tipo, t.alvo)} de "${t.ele.titulo}"${t.ele.n > 0 ? ` (está no ${rotuloOnde(t.ele.tipo, t.ele.n)})` : ''}.`;
+}
+function textoAlcancou(t){
+  const nome = nomeDe(t.k);
+  return `alcançou ${nome} na troca: chegou no ${rotuloOnde(t.eu.tipo, t.eu.n)} de "${t.eu.titulo}", e ${nome} voltou a andar em "${t.ele.titulo}".`;
+}
+
+/* manda ao Canal sem mandar duas vezes a mesma coisa ao mesmo tempo */
+const trocaEnviando = {};
+async function postarTroca(k, texto){
+  if(trocaEnviando[k]) return false;
+  trocaEnviando[k] = true;
+  try{ const r = await mandarAoCanal((MARCA_TROCA + texto).slice(0, 480)); return !!(r && r.ok); }
+  catch(e){ return false; }
+  finally{ trocaEnviando[k] = false; }
+}
+const cobrouHoje = t => !!t && t.g.cob === hoje();
+async function cobrarTroca(k){
+  const t = trocaCom(k);
+  if(!t || !t.travada || t.frente !== 'eu') return {ok:false, msg:'A troca não está travada esperando ninguém.'};
+  if(cobrouHoje(t)) return {ok:false, msg:`Você já cobrou ${nomeDe(k)} hoje.`};
+  if(!palcoNoServidor()) return {ok:false, msg:'Sem o Canal ligado, a cobrança não tem por onde ir.'};
+  const ok = await postarTroca(k, textoCobrou(t));
+  if(!ok) return {ok:false, msg:'O Canal não respondeu agora. Tente de novo daqui a pouco.'};
+  const g = state.trocas[k]; if(g) g.cob = hoje();
+  anotar(`Cobrou ${nomeDe(k)} na troca`, '');
+  return {ok:true};
+}
+
+/* Depois de cada ida ao servidor: abre e fecha a cobrança de cada troca, segura o
+   relógio da obra parada e avisa quem precisa saber. Devolve o que aconteceu. */
+function checarTrocas(){
+  const ev = [];
+  if(!state.quem || typeof Nuvem === 'undefined' || !Nuvem.ligada()) return ev;
+  if(!state.trocas || typeof state.trocas !== 'object' || Array.isArray(state.trocas)) state.trocas = {};
+  outros().forEach(k => {
+    const t = trocaCom(k);
+    if(!t){ if(state.trocas[k]){ delete state.trocas[k]; ev.push({tipo:'sumiu', k}); } return; }
+    const g = t.g;
+    /* enquanto a troca me segura, a obra conta como mexida todo dia */
+    if(t.travada && t.frente === 'eu' && dataDe(+t.eu.obra.trocaEm || 0) !== hoje()){
+      t.eu.obra.trocaEm = Date.now(); ev.push({tipo:'relogio', k});
+    }
+    /* virou a mão: a cobrança velha fecha calada e a nova abre */
+    if(g.trav && t.travada && g.frente !== t.frente){ g.trav = 0; g.frente = ''; g.avisou = 0; g.vi = 0; }
+    if(t.travada && !g.trav){ g.trav = Date.now(); g.frente = t.frente; g.avisou = 0; g.tentou = 0; g.vi = 0; ev.push({tipo:'abriu', k}); }
+    if(g.trav && t.travada){
+      if(!g.vi){
+        g.vi = Date.now();
+        ev.push({tipo:t.frente === 'eu' ? 'travou' : 'segurando', k, t});
+        if(t.frente === 'eu') avisar('Troca', FALAS.trocaTravou(nomeDe(k), t), false, {voz:'troca_travou', titulo:'A troca travou'});
+        else avisar('Troca', FALAS.trocaSegurando(nomeDe(k), t), true, {voz:'troca_segura', titulo:'Estão esperando você'});
+      }
+      /* o "travou" vai ao Canal uma vez; se o Canal falhar, tenta de novo a cada minuto */
+      if(t.frente === 'eu' && !g.avisou && !trocaEnviando[k] && Date.now() - (+g.tentou || 0) > 60000 && palcoNoServidor()){
+        g.tentou = Date.now();
+        const texto = textoTravou(t);
+        postarTroca(k, texto).then(ok => {
+          const h = state.trocas && state.trocas[k];
+          if(ok && h && h.trav){ h.avisou = Date.now(); salvar(); }
+        });
+        ev.push({tipo:'postou', k});
+      }
+      return;
+    }
+    /* a cobrança fecha quando quem estava atrás chega a 7 ou menos (a folga evita o liga e desliga) */
+    if(g.trav && (!t.frente || t.frente !== g.frente || t.largada || t.atrasEmDia
+       || t.dif <= TROCA.limite - TROCA.folga + 1e-9)){
+      const quem = g.frente;
+      g.trav = 0; g.frente = ''; g.avisou = 0; g.vi = 0;
+      if(quem === 'eu'){
+        t.eu.obra.trocaEm = Date.now();       // o relógio da obra parada recomeça daqui, não de antes da trava
+        ev.push({tipo:'liberou', k, t});
+        avisar('Troca', FALAS.trocaLiberou(nomeDe(k), t), false, {voz:'troca_andou', titulo:'A troca andou'});
+      } else {
+        ev.push({tipo:'alcancei', k, t});
+        anotar(`Alcançou ${nomeDe(k)} na troca`, 'bom');
+        avisar('Troca', FALAS.trocaAlcancou(nomeDe(k), t), false, {voz:'troca_andou', titulo:'Você alcançou'});
+        if(palcoNoServidor()) postarTroca(k, textoAlcancou(t));
+      }
+    }
+  });
+  return ev;
+}
+
+/* ---------- o que sobe e o que chega ---------- */
+function trocasParaRede(){
+  const g = state.trocas && typeof state.trocas === 'object' && !Array.isArray(state.trocas) ? state.trocas : {};
+  return Object.keys(g).filter(k => PESSOAS[k] && k !== state.quem && g[k] && g[k].e && g[k].r).slice(0, 3)
+    .map(k => ({k, e:String(g[k].e).slice(0, 40), r:String(g[k].r).slice(0, 40), b:numOnde(g[k].b)}));
+}
+function trocasDaRede(l){
+  return (Array.isArray(l) ? l : []).filter(x => x && typeof x === 'object' && PESSOAS[x.k]
+      && typeof x.e === 'string' && x.e && typeof x.r === 'string' && x.r).slice(0, 3)
+    .map(x => ({k:x.k, e:x.e.slice(0, 40), r:x.r.slice(0, 40), b:numOnde(x.b)}));
+}
+function trocasSaneadas(g){
+  const r = {};
+  if(!g || typeof g !== 'object' || Array.isArray(g)) return r;
+  Object.keys(g).forEach(k => {
+    const x = g[k];
+    if(!PESSOAS[k] || k === state.quem || !x || typeof x !== 'object' || typeof x.e !== 'string' || typeof x.r !== 'string') return;
+    r[k] = {e:x.e.slice(0, 40), r:x.r.slice(0, 40), b:numOnde(x.b), desde:Math.max(0, +x.desde || 0),
+      trav:Math.max(0, +x.trav || 0), frente:x.frente === 'eu' || x.frente === 'ele' ? x.frente : '',
+      avisou:Math.max(0, +x.avisou || 0), tentou:Math.max(0, +x.tentou || 0), vi:Math.max(0, +x.vi || 0),
+      cob:typeof x.cob === 'string' ? x.cob.slice(0, 10) : ''};
+  });
+  return r;
+}
+const ehTroca = m => !!m && typeof m.texto === 'string' && m.texto.startsWith(MARCA_TROCA);
 
 /* =====================================================================
    ITENS DA HISTÓRIA — a mochila e o que está valendo
@@ -5675,7 +6112,7 @@ function fecharPiada(p, vs){
   let salva = null;
   if(nao > 0 && quantosGuardados('piadaSalva')){ salva = gastarGuardado('piadaSalva'); ri++; nao--; }
   let cod = vereditoDe(ri, nao);
-  const vaiaPerdoada = cod === 'vaia' && noAuge();      // com o auge, a vaia não castiga
+  const vaiaPerdoada = cod === 'vaia' && temAuge();     // com a peça de auge, a vaia não castiga
   if(vaiaPerdoada) cod = 'amarelo';
   const curto = `"${p.texto.slice(0, 40)}${p.texto.length > 40 ? '…' : ''}"`;
   let xp = 0;
@@ -6230,7 +6667,7 @@ function alvosSaneados(l){
 
 /* O script do servidor, igual ao arquivo supabase.sql. Fica dentro do app para o
    Arthur copiar com um toque, sem precisar abrir arquivo nenhum no celular. */
-const SQL_SERVIDOR = "-- ============================================================\n--  CONSELHO · servidor\n--  Cole este script inteiro no SQL Editor do Supabase e toque em Run.\n--  Pode rodar de novo quando quiser: rodar o script não apaga nada.\n-- ============================================================\n\n-- O que os quatro enxergam uns dos outros.\ncreate table if not exists public.conselho_perfis (\n  quem        text primary key,\n  publico     jsonb       not null default '{}'::jsonb,\n  rev         bigint      not null default 0,\n  atualizado  timestamptz not null default now()\n);\n\n-- O progresso inteiro de cada um. Ninguém lê isto pela internet:\n-- só as duas funções lá embaixo, e só com a chave do assento.\ncreate table if not exists public.conselho_cofres (\n  quem        text primary key,\n  chave       text        not null,\n  estado      jsonb,\n  atualizado  timestamptz not null default now()\n);\n\nalter table public.conselho_perfis enable row level security;\nalter table public.conselho_cofres enable row level security;\n\n-- Os quatro podem ler os perfis; ninguém altera a tabela direto.\ndo $$\nbegin\n  if not exists (select 1 from pg_policies\n                  where schemaname = 'public' and tablename = 'conselho_perfis'\n                    and policyname = 'conselho_todos_leem') then\n    create policy conselho_todos_leem on public.conselho_perfis\n      for select to anon, authenticated using (true);\n  end if;\nend\n$$;\n\n-- Os quatro assentos. A chave não é a senha: é o resumo dela.\ninsert into public.conselho_cofres (quem, chave) values\n  ('dokja',  'ddc24315af5836f8bd5047b8c1fb77647bbe3e81ce4a73f9428976e48ce00150'),\n  ('zoro',   'c96a1cfd54c3e485037f597e9b0a0832e9ab111c9e74204211ac8d02189cc9b5'),\n  ('takaba', '7597ae88cef4dc7c274abe995a480af03d94b08e133cbd6db409e6bfbcaff5b0'),\n  ('ekko',   '591a1318a189c85a0e1c641c37c1a03076f243cc5483fcaf67e0217bd2387d3d')\non conflict (quem) do update set chave = excluded.chave;\n\ninsert into public.conselho_perfis (quem) values\n  ('dokja'), ('zoro'), ('takaba'), ('ekko')\non conflict (quem) do nothing;\n\n-- Gravar. Só passa com a chave do assento, e não deixa um aparelho\n-- apagar calado o que outro aparelho do mesmo assento gravou depois.\ncreate or replace function public.conselho_gravar(\n  p_quem text, p_chave text, p_publico jsonb, p_estado jsonb,\n  p_base bigint default null, p_forcar boolean default false)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_rev bigint;\nbegin\n  if not exists (select 1 from conselho_cofres c where c.quem = p_quem and c.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_publico is null or p_estado is null\n     or octet_length(p_publico::text) > 200000\n     or octet_length(p_estado::text)  > 900000 then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n\n  select p.rev into v_rev from conselho_perfis p where p.quem = p_quem for update;\n  if not found then\n    insert into conselho_perfis (quem) values (p_quem);\n    v_rev := 0;\n  end if;\n\n  if v_rev > 0 and not coalesce(p_forcar, false) and (p_base is null or p_base <> v_rev) then\n    return jsonb_build_object('ok', false, 'erro', 'conflito', 'rev', v_rev,\n      'aparelho',   (select p.publico->>'aparelho' from conselho_perfis p where p.quem = p_quem),\n      'atualizado', (select p.atualizado from conselho_perfis p where p.quem = p_quem));\n  end if;\n\n  update conselho_perfis\n     set publico = p_publico, rev = v_rev + 1, atualizado = now()\n   where quem = p_quem;\n  update conselho_cofres\n     set estado = p_estado, atualizado = now()\n   where quem = p_quem;\n  return jsonb_build_object('ok', true, 'rev', v_rev + 1);\nend;\n$$;\n\n-- Abrir. Devolve o progresso guardado, para quem trocou de celular.\ncreate or replace function public.conselho_abrir(p_quem text, p_chave text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_estado jsonb;\n  v_rev bigint;\nbegin\n  select c.estado into v_estado\n    from conselho_cofres c where c.quem = p_quem and c.chave = p_chave;\n  if not found then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select p.rev into v_rev from conselho_perfis p where p.quem = p_quem;\n  return jsonb_build_object('ok', true, 'estado', v_estado, 'rev', coalesce(v_rev, 0));\nend;\n$$;\n\n-- O canal: a conversa dos quatro. A tabela não abre para ninguém pela\n-- internet; só a função conselho_canal lê e escreve, e só com a chave de um\n-- assento. Cada mensagem vence sozinha: a que passou do prazo some antes de\n-- qualquer leitura.\ncreate table if not exists public.conselho_mensagens (\n  id      bigint generated by default as identity primary key,\n  quem    text        not null,\n  texto   text        not null,\n  criada  timestamptz not null default now()\n);\ncreate index if not exists conselho_mensagens_criada on public.conselho_mensagens (criada);\nalter table public.conselho_mensagens enable row level security;\n\n-- Quanto tempo uma mensagem vive. Só o assento do Dokja muda, pelo app.\ncreate table if not exists public.conselho_regras (\n  id           int primary key default 1 check (id = 1),\n  canal_horas  int not null default 72 check (canal_horas between 1 and 720)\n);\ninsert into public.conselho_regras (id) values (1) on conflict (id) do nothing;\nalter table public.conselho_regras enable row level security;\n\n-- Ler e escrever no canal. Sem texto, só traz o que veio depois de p_depois.\ncreate or replace function public.conselho_canal(\n  p_quem text, p_chave text, p_depois bigint default 0, p_texto text default null)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_horas  int;\n  v_texto  text := btrim(coalesce(p_texto, ''));\n  v_id     bigint;\n  v_corte  bigint;\nbegin\n  if not exists (select 1 from conselho_cofres c where c.quem = p_quem and c.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select r.canal_horas into v_horas from conselho_regras r where r.id = 1;\n  v_horas := coalesce(v_horas, 72);\n\n  -- o que venceu sai primeiro; e o canal nunca guarda mais de mil mensagens\n  delete from conselho_mensagens m where m.criada < now() - make_interval(hours => v_horas);\n  select m.id into v_corte from conselho_mensagens m order by m.id desc offset 1000 limit 1;\n  if v_corte is not null then\n    delete from conselho_mensagens m where m.id <= v_corte;\n  end if;\n\n  if v_texto <> '' then\n    if char_length(v_texto) > 500 then\n      return jsonb_build_object('ok', false, 'erro', 'tamanho');\n    end if;\n    if (select count(*) from conselho_mensagens m\n         where m.quem = p_quem and m.criada > now() - interval '1 minute') >= 20 then\n      return jsonb_build_object('ok', false, 'erro', 'pressa');\n    end if;\n    insert into conselho_mensagens (quem, texto) values (p_quem, v_texto) returning id into v_id;\n  end if;\n\n  return jsonb_build_object('ok', true, 'horas', v_horas, 'agora', now(), 'enviada', v_id,\n    'maior', (select max(m.id) from conselho_mensagens m),\n    'msgs', coalesce((\n      select jsonb_agg(jsonb_build_object('id', t.id, 'quem', t.quem, 'texto', t.texto,\n                                          'criada', t.criada) order by t.id)\n        from (select m.id, m.quem, m.texto, m.criada\n                from conselho_mensagens m\n               where m.id > coalesce(p_depois, 0)\n               order by m.id desc\n               limit 200) t), '[]'::jsonb));\nend;\n$$;\n\n-- Mudar o prazo do canal. Só o assento do Dokja.\ncreate or replace function public.conselho_canal_regra(p_quem text, p_chave text, p_horas int)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\nbegin\n  if p_quem is distinct from 'dokja'\n     or not exists (select 1 from conselho_cofres c where c.quem = p_quem and c.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_horas is null or p_horas < 1 or p_horas > 720 then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n  update conselho_regras set canal_horas = p_horas where id = 1;\n  return jsonb_build_object('ok', true, 'horas', p_horas);\nend;\n$$;\n\n-- ============================================================\n--  AVISOS FORA DO APP\n--  Cada celular que liga os avisos deixa aqui o endereço dele no serviço de\n--  aviso (Google, Apple, Mozilla). A cada mensagem nova no canal, o banco chama\n--  a função conselho-aviso (Edge Function), que entrega o texto cifrado em\n--  cada celular, menos no de quem escreveu. A chave de aviso (VAPID) é gerada\n--  no app do Dokja e fica guardada só aqui dentro.\n-- ============================================================\ncreate table if not exists public.conselho_avisos (\n  endpoint  text primary key,\n  quem      text        not null,\n  p256dh    text        not null,\n  auth      text        not null,\n  aparelho  text,\n  criado    timestamptz not null default now()\n);\ncreate index if not exists conselho_avisos_quem on public.conselho_avisos (quem);\nalter table public.conselho_avisos enable row level security;\n\ncreate table if not exists public.conselho_aviso_cfg (\n  id        int primary key default 1 check (id = 1),\n  url       text,\n  apikey    text,\n  publica   text,\n  privada   text,\n  assunto   text,\n  ligado    boolean not null default false\n);\ninsert into public.conselho_aviso_cfg (id) values (1) on conflict (id) do nothing;\nalter table public.conselho_aviso_cfg enable row level security;\n\n-- O pg_net deixa o banco chamar a função pela internet. No Supabase ele já vem\n-- pronto para ligar; fora dele, os avisos só ficam desligados.\ndo $$\nbegin\n  begin\n    create extension if not exists pg_net with schema extensions;\n  exception when others then\n    begin\n      create extension if not exists pg_net;\n    exception when others then\n      raise notice 'pg_net indisponível: os avisos fora do app ficam desligados';\n    end;\n  end;\nend\n$$;\n\n-- Existe o pg_net (net.http_post) neste banco?\ncreate or replace function public.conselho_tem_pgnet()\nreturns boolean language sql stable as $$\n  select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace\n                  where n.nspname = 'net' and p.proname = 'http_post')\n$$;\n\n-- Chama a função de aviso. Nunca deixa um erro daqui atrapalhar quem chamou.\ncreate or replace function public.conselho_aviso_enviar(p_alvos jsonb, p_aviso jsonb)\nreturns bigint\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  c   public.conselho_aviso_cfg%rowtype;\n  v_id bigint;\nbegin\n  select * into c from conselho_aviso_cfg where id = 1;\n  if not found or not c.ligado or c.url is null or c.publica is null or c.privada is null then\n    return null;\n  end if;\n  if jsonb_array_length(coalesce(p_alvos, '[]'::jsonb)) = 0 then return null; end if;\n  if not conselho_tem_pgnet() then return null; end if;\n  -- os celulares que o serviço de aviso disse que sumiram (404/410) saem da lista\n  begin\n    execute $q$\n      delete from public.conselho_avisos a\n       where a.endpoint in (\n         select jsonb_array_elements_text(r.content::jsonb -> 'mortos')\n           from net._http_response r\n          where r.created > now() - interval '1 day'\n            and r.content like '{%\"mortos\":[%')\n    $q$;\n  exception when others then null;\n  end;\n  execute 'select net.http_post(url := $1, body := $2, params := $3, headers := $4, timeout_milliseconds := $5)'\n     into v_id\n    using c.url,\n          jsonb_build_object('vapid', jsonb_build_object('publica', c.publica, 'privada', c.privada, 'assunto', c.assunto),\n                             'alvos', p_alvos, 'aviso', p_aviso),\n          '{}'::jsonb,\n          jsonb_build_object('Content-Type', 'application/json', 'apikey', coalesce(c.apikey, ''),\n                             'Authorization', 'Bearer ' || coalesce(c.apikey, '')),\n          8000;\n  return v_id;\nexception when others then\n  return null;\nend;\n$$;\n\ncreate or replace function public.conselho_nome(p_quem text)\nreturns text language sql immutable as $$\n  select case p_quem when 'dokja' then 'Arthur' when 'zoro' then 'Yago'\n                     when 'takaba' then 'Vinícius' when 'ekko' then 'Gustavo' else 'Conselho' end\n$$;\n\n-- A cada mensagem nova: os celulares de todo mundo, menos os de quem escreveu.\ncreate or replace function public.conselho_aviso_disparar()\nreturns trigger\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_alvos jsonb;\nbegin\n  select coalesce(jsonb_agg(jsonb_build_object('endpoint', a.endpoint, 'p256dh', a.p256dh, 'auth', a.auth)), '[]'::jsonb)\n    into v_alvos\n    from conselho_avisos a\n   where a.quem <> new.quem;\n  perform conselho_aviso_enviar(v_alvos, jsonb_build_object(\n    'tipo', 'canal', 'quem', new.quem, 'nome', conselho_nome(new.quem), 'texto', left(new.texto, 500), 'id', new.id));\n  return new;\nexception when others then\n  return new;\nend;\n$$;\ndrop trigger if exists conselho_mensagens_aviso on public.conselho_mensagens;\ncreate trigger conselho_mensagens_aviso after insert on public.conselho_mensagens\n  for each row execute function public.conselho_aviso_disparar();\n\n-- O que o app precisa saber: se os avisos estão ligados, a chave pública para\n-- inscrever o celular e se este celular já está inscrito.\ncreate or replace function public.conselho_aviso_estado(p_quem text, p_chave text, p_endpoint text default null)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  c public.conselho_aviso_cfg%rowtype;\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select * into c from conselho_aviso_cfg where id = 1;\n  return jsonb_build_object('ok', true,\n    'ligado', coalesce(c.ligado, false) and c.publica is not null and c.url is not null,\n    'publica', c.publica, 'url', c.url,\n    'pgnet', conselho_tem_pgnet(),\n    'inscrito', p_endpoint is not null and exists (select 1 from conselho_avisos a where a.endpoint = p_endpoint and a.quem = p_quem),\n    'celulares', (select count(*) from conselho_avisos a where a.quem = p_quem));\nend;\n$$;\n\n-- Inscrever este celular. Cada assento guarda no máximo cinco celulares.\ncreate or replace function public.conselho_aviso_inscrever(\n  p_quem text, p_chave text, p_endpoint text, p_p256dh text, p_auth text, p_aparelho text default null)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_endpoint is null or p_endpoint !~ '^https://' or length(p_endpoint) > 1000\n     or p_p256dh is null or length(p_p256dh) not between 80 and 100\n     or p_auth is null or length(p_auth) not between 16 and 30 then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n  insert into conselho_avisos (endpoint, quem, p256dh, auth, aparelho, criado)\n       values (p_endpoint, p_quem, p_p256dh, p_auth, left(p_aparelho, 60), now())\n  on conflict (endpoint) do update\n     set quem = excluded.quem, p256dh = excluded.p256dh, auth = excluded.auth,\n         aparelho = excluded.aparelho, criado = now();\n  delete from conselho_avisos a\n   where a.quem = p_quem\n     and a.endpoint not in (select b.endpoint from conselho_avisos b where b.quem = p_quem order by b.criado desc limit 5);\n  return jsonb_build_object('ok', true);\nend;\n$$;\n\ncreate or replace function public.conselho_aviso_sair(p_quem text, p_chave text, p_endpoint text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  delete from conselho_avisos a where a.endpoint = p_endpoint and a.quem = p_quem;\n  return jsonb_build_object('ok', true);\nend;\n$$;\n\n-- Ligar os avisos no servidor. Só o assento do Dokja. A chave privada entra\n-- e nunca mais sai por nenhuma função. Chave nova derruba as inscrições velhas\n-- (elas foram feitas com a outra chave); cada app se inscreve de novo sozinho.\ncreate or replace function public.conselho_aviso_config(\n  p_quem text, p_chave text, p_url text, p_apikey text, p_publica text, p_privada text, p_assunto text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_antiga text;\nbegin\n  if p_quem is distinct from 'dokja'\n     or not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_url is null or p_url !~ '^https://[^/]+/functions/v1/[a-z0-9_-]+$' then\n    return jsonb_build_object('ok', false, 'erro', 'url');\n  end if;\n  select c.publica into v_antiga from conselho_aviso_cfg c where c.id = 1;\n  if p_publica is not null and (p_privada is null or length(p_publica) not between 80 and 100 or length(p_privada) not between 40 and 50) then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n  update conselho_aviso_cfg\n     set url = p_url, apikey = left(p_apikey, 300), assunto = left(p_assunto, 300), ligado = true,\n         publica = coalesce(p_publica, publica), privada = coalesce(p_privada, privada)\n   where id = 1;\n  if p_publica is not null and v_antiga is distinct from p_publica then\n    delete from conselho_avisos;\n  end if;\n  return jsonb_build_object('ok', true, 'publica', (select c.publica from conselho_aviso_cfg c where c.id = 1),\n    'pgnet', conselho_tem_pgnet());\nend;\n$$;\n\n-- Teste: manda um aviso só para os celulares de quem pediu.\ncreate or replace function public.conselho_aviso_testar(p_quem text, p_chave text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_alvos jsonb;\n  v_id bigint;\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select coalesce(jsonb_agg(jsonb_build_object('endpoint', a.endpoint, 'p256dh', a.p256dh, 'auth', a.auth)), '[]'::jsonb)\n    into v_alvos from conselho_avisos a where a.quem = p_quem;\n  if jsonb_array_length(v_alvos) = 0 then\n    return jsonb_build_object('ok', false, 'erro', 'sem_celular');\n  end if;\n  v_id := conselho_aviso_enviar(v_alvos, jsonb_build_object('tipo', 'teste', 'quem', p_quem, 'nome', conselho_nome(p_quem)));\n  if v_id is null then\n    return jsonb_build_object('ok', false, 'erro', 'desligado');\n  end if;\n  return jsonb_build_object('ok', true, 'pedido', v_id, 'alvos', jsonb_array_length(v_alvos));\nend;\n$$;\n\n-- O que a função respondeu ao teste: para o app explicar o que deu errado.\ncreate or replace function public.conselho_aviso_resultado(p_quem text, p_chave text, p_pedido bigint)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v jsonb;\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  begin\n    execute 'select jsonb_build_object(''status'', r.status_code, ''conteudo'', left(r.content, 400),\n                                       ''erro'', r.error_msg, ''tempo'', r.timed_out)\n               from net._http_response r where r.id = $1'\n       into v using p_pedido;\n  exception when others then\n    return jsonb_build_object('ok', true, 'pronto', false);\n  end;\n  if v is null then return jsonb_build_object('ok', true, 'pronto', false); end if;\n  return jsonb_build_object('ok', true, 'pronto', true) || v;\nend;\n$$;\n\n-- Permissões, escritas uma a uma: os projetos novos do Supabase\n-- não liberam mais nada sozinhos.\nrevoke all on function public.conselho_gravar(text, text, jsonb, jsonb, bigint, boolean) from public;\nrevoke all on function public.conselho_abrir(text, text) from public;\nrevoke all on function public.conselho_canal(text, text, bigint, text) from public;\nrevoke all on function public.conselho_canal_regra(text, text, int) from public;\nrevoke all on function public.conselho_aviso_enviar(jsonb, jsonb) from public, anon, authenticated;\nrevoke all on function public.conselho_aviso_disparar() from public, anon, authenticated;\nrevoke all on function public.conselho_aviso_estado(text, text, text) from public;\nrevoke all on function public.conselho_aviso_inscrever(text, text, text, text, text, text) from public;\nrevoke all on function public.conselho_aviso_sair(text, text, text) from public;\nrevoke all on function public.conselho_aviso_config(text, text, text, text, text, text, text) from public;\nrevoke all on function public.conselho_aviso_testar(text, text) from public;\nrevoke all on function public.conselho_aviso_resultado(text, text, bigint) from public;\ngrant execute on function public.conselho_gravar(text, text, jsonb, jsonb, bigint, boolean) to anon, authenticated;\ngrant execute on function public.conselho_abrir(text, text) to anon, authenticated;\ngrant execute on function public.conselho_canal(text, text, bigint, text) to anon, authenticated;\ngrant execute on function public.conselho_canal_regra(text, text, int) to anon, authenticated;\ngrant execute on function public.conselho_aviso_estado(text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_inscrever(text, text, text, text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_sair(text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_config(text, text, text, text, text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_testar(text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_resultado(text, text, bigint) to anon, authenticated;\ngrant usage on schema public to anon, authenticated;\ngrant select on table public.conselho_perfis to anon, authenticated;\nrevoke all on table public.conselho_cofres from anon, authenticated;\nrevoke all on table public.conselho_mensagens from anon, authenticated;\nrevoke all on table public.conselho_regras from anon, authenticated;\nrevoke all on table public.conselho_avisos from anon, authenticated;\nrevoke all on table public.conselho_aviso_cfg from anon, authenticated;\n\nnotify pgrst, 'reload schema';\n";
+const SQL_SERVIDOR = "-- ============================================================\n--  CONSELHO · servidor\n--  Cole este script inteiro no SQL Editor do Supabase e toque em Run.\n--  Pode rodar de novo quando quiser: rodar o script não apaga nada.\n-- ============================================================\n\n-- O que os quatro enxergam uns dos outros.\ncreate table if not exists public.conselho_perfis (\n  quem        text primary key,\n  publico     jsonb       not null default '{}'::jsonb,\n  rev         bigint      not null default 0,\n  atualizado  timestamptz not null default now()\n);\n\n-- O progresso inteiro de cada um. Ninguém lê isto pela internet:\n-- só as duas funções lá embaixo, e só com a chave do assento.\ncreate table if not exists public.conselho_cofres (\n  quem        text primary key,\n  chave       text        not null,\n  estado      jsonb,\n  atualizado  timestamptz not null default now()\n);\n\nalter table public.conselho_perfis enable row level security;\nalter table public.conselho_cofres enable row level security;\n\n-- Os quatro podem ler os perfis; ninguém altera a tabela direto.\ndo $$\nbegin\n  if not exists (select 1 from pg_policies\n                  where schemaname = 'public' and tablename = 'conselho_perfis'\n                    and policyname = 'conselho_todos_leem') then\n    create policy conselho_todos_leem on public.conselho_perfis\n      for select to anon, authenticated using (true);\n  end if;\nend\n$$;\n\n-- Os quatro assentos. A chave não é a senha: é o resumo dela.\ninsert into public.conselho_cofres (quem, chave) values\n  ('dokja',  'ddc24315af5836f8bd5047b8c1fb77647bbe3e81ce4a73f9428976e48ce00150'),\n  ('zoro',   'c96a1cfd54c3e485037f597e9b0a0832e9ab111c9e74204211ac8d02189cc9b5'),\n  ('takaba', '7597ae88cef4dc7c274abe995a480af03d94b08e133cbd6db409e6bfbcaff5b0'),\n  ('ekko',   '591a1318a189c85a0e1c641c37c1a03076f243cc5483fcaf67e0217bd2387d3d')\non conflict (quem) do update set chave = excluded.chave;\n\ninsert into public.conselho_perfis (quem) values\n  ('dokja'), ('zoro'), ('takaba'), ('ekko')\non conflict (quem) do nothing;\n\n-- Gravar. Só passa com a chave do assento, e não deixa um aparelho\n-- apagar calado o que outro aparelho do mesmo assento gravou depois.\ncreate or replace function public.conselho_gravar(\n  p_quem text, p_chave text, p_publico jsonb, p_estado jsonb,\n  p_base bigint default null, p_forcar boolean default false)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_rev bigint;\nbegin\n  if not exists (select 1 from conselho_cofres c where c.quem = p_quem and c.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_publico is null or p_estado is null\n     or octet_length(p_publico::text) > 200000\n     or octet_length(p_estado::text)  > 900000 then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n\n  select p.rev into v_rev from conselho_perfis p where p.quem = p_quem for update;\n  if not found then\n    insert into conselho_perfis (quem) values (p_quem);\n    v_rev := 0;\n  end if;\n\n  if v_rev > 0 and not coalesce(p_forcar, false) and (p_base is null or p_base <> v_rev) then\n    return jsonb_build_object('ok', false, 'erro', 'conflito', 'rev', v_rev,\n      'aparelho',   (select p.publico->>'aparelho' from conselho_perfis p where p.quem = p_quem),\n      'atualizado', (select p.atualizado from conselho_perfis p where p.quem = p_quem));\n  end if;\n\n  update conselho_perfis\n     set publico = p_publico, rev = v_rev + 1, atualizado = now()\n   where quem = p_quem;\n  update conselho_cofres\n     set estado = p_estado, atualizado = now()\n   where quem = p_quem;\n  return jsonb_build_object('ok', true, 'rev', v_rev + 1);\nend;\n$$;\n\n-- Abrir. Devolve o progresso guardado, para quem trocou de celular.\ncreate or replace function public.conselho_abrir(p_quem text, p_chave text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_estado jsonb;\n  v_rev bigint;\nbegin\n  select c.estado into v_estado\n    from conselho_cofres c where c.quem = p_quem and c.chave = p_chave;\n  if not found then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select p.rev into v_rev from conselho_perfis p where p.quem = p_quem;\n  return jsonb_build_object('ok', true, 'estado', v_estado, 'rev', coalesce(v_rev, 0));\nend;\n$$;\n\n-- O canal: a conversa dos quatro. A tabela não abre para ninguém pela\n-- internet; só a função conselho_canal lê e escreve, e só com a chave de um\n-- assento. Cada mensagem vence sozinha: a que passou do prazo some antes de\n-- qualquer leitura.\ncreate table if not exists public.conselho_mensagens (\n  id      bigint generated by default as identity primary key,\n  quem    text        not null,\n  texto   text        not null,\n  criada  timestamptz not null default now()\n);\ncreate index if not exists conselho_mensagens_criada on public.conselho_mensagens (criada);\nalter table public.conselho_mensagens enable row level security;\n\n-- Quanto tempo uma mensagem vive. Só o assento do Dokja muda, pelo app.\ncreate table if not exists public.conselho_regras (\n  id           int primary key default 1 check (id = 1),\n  canal_horas  int not null default 72 check (canal_horas between 1 and 720)\n);\ninsert into public.conselho_regras (id) values (1) on conflict (id) do nothing;\nalter table public.conselho_regras enable row level security;\n\n-- Ler e escrever no canal. Sem texto, só traz o que veio depois de p_depois.\ncreate or replace function public.conselho_canal(\n  p_quem text, p_chave text, p_depois bigint default 0, p_texto text default null)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_horas  int;\n  v_texto  text := btrim(coalesce(p_texto, ''));\n  v_id     bigint;\n  v_corte  bigint;\nbegin\n  if not exists (select 1 from conselho_cofres c where c.quem = p_quem and c.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select r.canal_horas into v_horas from conselho_regras r where r.id = 1;\n  v_horas := coalesce(v_horas, 72);\n\n  -- o que venceu sai primeiro; e o canal nunca guarda mais de mil mensagens\n  delete from conselho_mensagens m where m.criada < now() - make_interval(hours => v_horas);\n  select m.id into v_corte from conselho_mensagens m order by m.id desc offset 1000 limit 1;\n  if v_corte is not null then\n    delete from conselho_mensagens m where m.id <= v_corte;\n  end if;\n\n  if v_texto <> '' then\n    if char_length(v_texto) > 500 then\n      return jsonb_build_object('ok', false, 'erro', 'tamanho');\n    end if;\n    if (select count(*) from conselho_mensagens m\n         where m.quem = p_quem and m.criada > now() - interval '1 minute') >= 20 then\n      return jsonb_build_object('ok', false, 'erro', 'pressa');\n    end if;\n    insert into conselho_mensagens (quem, texto) values (p_quem, v_texto) returning id into v_id;\n  end if;\n\n  return jsonb_build_object('ok', true, 'horas', v_horas, 'agora', now(), 'enviada', v_id,\n    'maior', (select max(m.id) from conselho_mensagens m),\n    'msgs', coalesce((\n      select jsonb_agg(jsonb_build_object('id', t.id, 'quem', t.quem, 'texto', t.texto,\n                                          'criada', t.criada) order by t.id)\n        from (select m.id, m.quem, m.texto, m.criada\n                from conselho_mensagens m\n               where m.id > coalesce(p_depois, 0)\n               order by m.id desc\n               limit 200) t), '[]'::jsonb));\nend;\n$$;\n\n-- Mudar o prazo do canal. Só o assento do Dokja.\ncreate or replace function public.conselho_canal_regra(p_quem text, p_chave text, p_horas int)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\nbegin\n  if p_quem is distinct from 'dokja'\n     or not exists (select 1 from conselho_cofres c where c.quem = p_quem and c.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_horas is null or p_horas < 1 or p_horas > 720 then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n  update conselho_regras set canal_horas = p_horas where id = 1;\n  return jsonb_build_object('ok', true, 'horas', p_horas);\nend;\n$$;\n\n-- ============================================================\n--  AVISOS FORA DO APP\n--  Cada celular que liga os avisos deixa aqui o endereço dele no serviço de\n--  aviso (Google, Apple, Mozilla). A cada mensagem nova no canal, o banco chama\n--  a função conselho-aviso (Edge Function), que entrega o texto cifrado em\n--  cada celular, menos no de quem escreveu. A chave de aviso (VAPID) é gerada\n--  no app do Dokja e fica guardada só aqui dentro.\n-- ============================================================\ncreate table if not exists public.conselho_avisos (\n  endpoint  text primary key,\n  quem      text        not null,\n  p256dh    text        not null,\n  auth      text        not null,\n  aparelho  text,\n  criado    timestamptz not null default now()\n);\ncreate index if not exists conselho_avisos_quem on public.conselho_avisos (quem);\nalter table public.conselho_avisos enable row level security;\n\ncreate table if not exists public.conselho_aviso_cfg (\n  id        int primary key default 1 check (id = 1),\n  url       text,\n  apikey    text,\n  publica   text,\n  privada   text,\n  assunto   text,\n  ligado    boolean not null default false\n);\ninsert into public.conselho_aviso_cfg (id) values (1) on conflict (id) do nothing;\nalter table public.conselho_aviso_cfg enable row level security;\n\n-- O pg_net deixa o banco chamar a função pela internet. No Supabase ele já vem\n-- pronto para ligar; fora dele, os avisos só ficam desligados.\ndo $$\nbegin\n  begin\n    create extension if not exists pg_net with schema extensions;\n  exception when others then\n    begin\n      create extension if not exists pg_net;\n    exception when others then\n      raise notice 'pg_net indisponível: os avisos fora do app ficam desligados';\n    end;\n  end;\nend\n$$;\n\n-- Existe o pg_net (net.http_post) neste banco?\ncreate or replace function public.conselho_tem_pgnet()\nreturns boolean language sql stable as $$\n  select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace\n                  where n.nspname = 'net' and p.proname = 'http_post')\n$$;\n\n-- Chama a função de aviso. Nunca deixa um erro daqui atrapalhar quem chamou.\ncreate or replace function public.conselho_aviso_enviar(p_alvos jsonb, p_aviso jsonb)\nreturns bigint\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  c   public.conselho_aviso_cfg%rowtype;\n  v_id bigint;\nbegin\n  select * into c from conselho_aviso_cfg where id = 1;\n  if not found or not c.ligado or c.url is null or c.publica is null or c.privada is null then\n    return null;\n  end if;\n  if jsonb_array_length(coalesce(p_alvos, '[]'::jsonb)) = 0 then return null; end if;\n  if not conselho_tem_pgnet() then return null; end if;\n  -- os celulares que o serviço de aviso disse que sumiram (404/410) saem da lista\n  begin\n    execute $q$\n      delete from public.conselho_avisos a\n       where a.endpoint in (\n         select jsonb_array_elements_text(r.content::jsonb -> 'mortos')\n           from net._http_response r\n          where r.created > now() - interval '1 day'\n            and r.content like '{%\"mortos\":[%')\n    $q$;\n  exception when others then null;\n  end;\n  execute 'select net.http_post(url := $1, body := $2, params := $3, headers := $4, timeout_milliseconds := $5)'\n     into v_id\n    using c.url,\n          jsonb_build_object('vapid', jsonb_build_object('publica', c.publica, 'privada', c.privada, 'assunto', c.assunto),\n                             'alvos', p_alvos, 'aviso', p_aviso),\n          '{}'::jsonb,\n          jsonb_build_object('Content-Type', 'application/json', 'apikey', coalesce(c.apikey, ''),\n                             'Authorization', 'Bearer ' || coalesce(c.apikey, '')),\n          8000;\n  return v_id;\nexception when others then\n  return null;\nend;\n$$;\n\ncreate or replace function public.conselho_nome(p_quem text)\nreturns text language sql immutable as $$\n  select case p_quem when 'dokja' then 'Arthur' when 'zoro' then 'Yago'\n                     when 'takaba' then 'Vinícius' when 'ekko' then 'Gustavo' else 'Conselho' end\n$$;\n\n-- A cada mensagem nova: os celulares de todo mundo, menos os de quem escreveu.\ncreate or replace function public.conselho_aviso_disparar()\nreturns trigger\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_alvos jsonb;\nbegin\n  select coalesce(jsonb_agg(jsonb_build_object('endpoint', a.endpoint, 'p256dh', a.p256dh, 'auth', a.auth)), '[]'::jsonb)\n    into v_alvos\n    from conselho_avisos a\n   where a.quem <> new.quem;\n  perform conselho_aviso_enviar(v_alvos, jsonb_build_object(\n    'tipo', 'canal', 'quem', new.quem, 'nome', conselho_nome(new.quem), 'texto', left(new.texto, 500), 'id', new.id));\n  return new;\nexception when others then\n  return new;\nend;\n$$;\ndrop trigger if exists conselho_mensagens_aviso on public.conselho_mensagens;\ncreate trigger conselho_mensagens_aviso after insert on public.conselho_mensagens\n  for each row execute function public.conselho_aviso_disparar();\n\n-- O que o app precisa saber: se os avisos estão ligados, a chave pública para\n-- inscrever o celular e se este celular já está inscrito.\ncreate or replace function public.conselho_aviso_estado(p_quem text, p_chave text, p_endpoint text default null)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  c public.conselho_aviso_cfg%rowtype;\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select * into c from conselho_aviso_cfg where id = 1;\n  return jsonb_build_object('ok', true,\n    'ligado', coalesce(c.ligado, false) and c.publica is not null and c.url is not null,\n    'publica', c.publica, 'url', c.url,\n    'pgnet', conselho_tem_pgnet(),\n    'inscrito', p_endpoint is not null and exists (select 1 from conselho_avisos a where a.endpoint = p_endpoint and a.quem = p_quem),\n    'celulares', (select count(*) from conselho_avisos a where a.quem = p_quem));\nend;\n$$;\n\n-- Inscrever este celular. Cada assento guarda no máximo cinco celulares.\ncreate or replace function public.conselho_aviso_inscrever(\n  p_quem text, p_chave text, p_endpoint text, p_p256dh text, p_auth text, p_aparelho text default null)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_endpoint is null or p_endpoint !~ '^https://' or length(p_endpoint) > 1000\n     or p_p256dh is null or length(p_p256dh) not between 80 and 100\n     or p_auth is null or length(p_auth) not between 16 and 30 then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n  insert into conselho_avisos (endpoint, quem, p256dh, auth, aparelho, criado)\n       values (p_endpoint, p_quem, p_p256dh, p_auth, left(p_aparelho, 60), now())\n  on conflict (endpoint) do update\n     set quem = excluded.quem, p256dh = excluded.p256dh, auth = excluded.auth,\n         aparelho = excluded.aparelho, criado = now();\n  delete from conselho_avisos a\n   where a.quem = p_quem\n     and a.endpoint not in (select b.endpoint from conselho_avisos b where b.quem = p_quem order by b.criado desc limit 5);\n  return jsonb_build_object('ok', true);\nend;\n$$;\n\ncreate or replace function public.conselho_aviso_sair(p_quem text, p_chave text, p_endpoint text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  delete from conselho_avisos a where a.endpoint = p_endpoint and a.quem = p_quem;\n  return jsonb_build_object('ok', true);\nend;\n$$;\n\n-- Ligar os avisos no servidor. Só o assento do Dokja. A chave privada entra\n-- e nunca mais sai por nenhuma função. Chave nova derruba as inscrições velhas\n-- (elas foram feitas com a outra chave); cada app se inscreve de novo sozinho.\ncreate or replace function public.conselho_aviso_config(\n  p_quem text, p_chave text, p_url text, p_apikey text, p_publica text, p_privada text, p_assunto text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_antiga text;\nbegin\n  if p_quem is distinct from 'dokja'\n     or not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  if p_url is null or p_url !~ '^https://[^/]+/functions/v1/[a-z0-9_-]+$' then\n    return jsonb_build_object('ok', false, 'erro', 'url');\n  end if;\n  select c.publica into v_antiga from conselho_aviso_cfg c where c.id = 1;\n  if p_publica is not null and (p_privada is null or length(p_publica) not between 80 and 100 or length(p_privada) not between 40 and 50) then\n    return jsonb_build_object('ok', false, 'erro', 'tamanho');\n  end if;\n  update conselho_aviso_cfg\n     set url = p_url, apikey = left(p_apikey, 300), assunto = left(p_assunto, 300), ligado = true,\n         publica = coalesce(p_publica, publica), privada = coalesce(p_privada, privada)\n   where id = 1;\n  -- (com where: o Supabase recusa delete sem where vindo pela API — pg-safeupdate)\n  if p_publica is not null and v_antiga is distinct from p_publica then\n    delete from conselho_avisos where endpoint is not null;\n  end if;\n  return jsonb_build_object('ok', true, 'publica', (select c.publica from conselho_aviso_cfg c where c.id = 1),\n    'pgnet', conselho_tem_pgnet());\nend;\n$$;\n\n-- Teste: manda um aviso só para os celulares de quem pediu.\ncreate or replace function public.conselho_aviso_testar(p_quem text, p_chave text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_alvos jsonb;\n  v_id bigint;\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  select coalesce(jsonb_agg(jsonb_build_object('endpoint', a.endpoint, 'p256dh', a.p256dh, 'auth', a.auth)), '[]'::jsonb)\n    into v_alvos from conselho_avisos a where a.quem = p_quem;\n  if jsonb_array_length(v_alvos) = 0 then\n    return jsonb_build_object('ok', false, 'erro', 'sem_celular');\n  end if;\n  v_id := conselho_aviso_enviar(v_alvos, jsonb_build_object('tipo', 'teste', 'quem', p_quem, 'nome', conselho_nome(p_quem)));\n  if v_id is null then\n    return jsonb_build_object('ok', false, 'erro', 'desligado');\n  end if;\n  return jsonb_build_object('ok', true, 'pedido', v_id, 'alvos', jsonb_array_length(v_alvos));\nend;\n$$;\n\n-- O que a função respondeu ao teste: para o app explicar o que deu errado.\ncreate or replace function public.conselho_aviso_resultado(p_quem text, p_chave text, p_pedido bigint)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v jsonb;\nbegin\n  if not exists (select 1 from conselho_cofres x where x.quem = p_quem and x.chave = p_chave) then\n    return jsonb_build_object('ok', false, 'erro', 'chave');\n  end if;\n  begin\n    execute 'select jsonb_build_object(''status'', r.status_code, ''conteudo'', left(r.content, 400),\n                                       ''erro'', r.error_msg, ''tempo'', r.timed_out)\n               from net._http_response r where r.id = $1'\n       into v using p_pedido;\n  exception when others then\n    return jsonb_build_object('ok', true, 'pronto', false);\n  end;\n  if v is null then return jsonb_build_object('ok', true, 'pronto', false); end if;\n  return jsonb_build_object('ok', true, 'pronto', true) || v;\nend;\n$$;\n\n-- Permissões, escritas uma a uma: os projetos novos do Supabase\n-- não liberam mais nada sozinhos.\nrevoke all on function public.conselho_gravar(text, text, jsonb, jsonb, bigint, boolean) from public;\nrevoke all on function public.conselho_abrir(text, text) from public;\nrevoke all on function public.conselho_canal(text, text, bigint, text) from public;\nrevoke all on function public.conselho_canal_regra(text, text, int) from public;\nrevoke all on function public.conselho_aviso_enviar(jsonb, jsonb) from public, anon, authenticated;\nrevoke all on function public.conselho_aviso_disparar() from public, anon, authenticated;\nrevoke all on function public.conselho_aviso_estado(text, text, text) from public;\nrevoke all on function public.conselho_aviso_inscrever(text, text, text, text, text, text) from public;\nrevoke all on function public.conselho_aviso_sair(text, text, text) from public;\nrevoke all on function public.conselho_aviso_config(text, text, text, text, text, text, text) from public;\nrevoke all on function public.conselho_aviso_testar(text, text) from public;\nrevoke all on function public.conselho_aviso_resultado(text, text, bigint) from public;\ngrant execute on function public.conselho_gravar(text, text, jsonb, jsonb, bigint, boolean) to anon, authenticated;\ngrant execute on function public.conselho_abrir(text, text) to anon, authenticated;\ngrant execute on function public.conselho_canal(text, text, bigint, text) to anon, authenticated;\ngrant execute on function public.conselho_canal_regra(text, text, int) to anon, authenticated;\ngrant execute on function public.conselho_aviso_estado(text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_inscrever(text, text, text, text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_sair(text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_config(text, text, text, text, text, text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_testar(text, text) to anon, authenticated;\ngrant execute on function public.conselho_aviso_resultado(text, text, bigint) to anon, authenticated;\ngrant usage on schema public to anon, authenticated;\ngrant select on table public.conselho_perfis to anon, authenticated;\nrevoke all on table public.conselho_cofres from anon, authenticated;\nrevoke all on table public.conselho_mensagens from anon, authenticated;\nrevoke all on table public.conselho_regras from anon, authenticated;\nrevoke all on table public.conselho_avisos from anon, authenticated;\nrevoke all on table public.conselho_aviso_cfg from anon, authenticated;\n\nnotify pgrst, 'reload schema';\n";
 /* O código da função conselho-aviso, igual ao arquivo conselho-aviso.ts. Fica dentro do app
    para o Arthur copiar com um toque e colar no editor de funções do Supabase. */
 const FUNCAO_AVISO = "// @ts-nocheck\n/* =====================================================================\n   CONSELHO · conselho-aviso\n   A função que entrega as mensagens do canal no celular de cada um, mesmo com\n   o app fechado. Quem chama é o banco do conselho, a cada mensagem nova: ele\n   manda a chave de aviso (VAPID), os celulares inscritos e o texto. Aqui o\n   texto é cifrado para cada celular (RFC 8291) e entregue ao serviço de aviso\n   dele (Google, Apple, Mozilla, Microsoft). A função não guarda nada e não lê\n   nada do banco: o que ela sabe chega em cada chamada.\n   ===================================================================== */\nconst SERVICOS = /^https:\\/\\/([a-z0-9-]+\\.)*(googleapis\\.com|google\\.com|mozilla\\.com|mozaws\\.net|push\\.apple\\.com|notify\\.windows\\.com)(:\\d+)?\\//i;\nconst te = new TextEncoder();\n\nfunction b64u(bytes) {\n  const u = new Uint8Array(bytes);\n  let s = '';\n  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);\n  return btoa(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\n}\nfunction deB64u(txt) {\n  let s = String(txt || '').replace(/-/g, '+').replace(/_/g, '/');\n  while (s.length % 4) s += '=';\n  const b = atob(s), u = new Uint8Array(b.length);\n  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);\n  return u;\n}\nfunction juntar(...partes) {\n  const r = new Uint8Array(partes.reduce((t, p) => t + p.length, 0));\n  let o = 0;\n  for (const p of partes) { r.set(p, o); o += p.length; }\n  return r;\n}\nasync function hkdf(sal, ikm, info, bytes) {\n  const k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);\n  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: sal, info }, k, bytes * 8));\n}\n/* a chave pública de 65 bytes vira x e y de uma JWK */\nfunction jwkDe(publica, d) {\n  return { kty: 'EC', crv: 'P-256', x: b64u(publica.slice(1, 33)), y: b64u(publica.slice(33, 65)), d, ext: true };\n}\n\n/* RFC 8291 sobre RFC 8188 (aes128gcm), um registro só.\n   fixo = {privada, publica, sal} só nos testes, para conferir com o exemplo da RFC. */\nexport async function cifrar(dados, uaPublica, authSegredo, fixo) {\n  let privada, asPublica, sal;\n  if (fixo) {\n    asPublica = deB64u(fixo.publica);\n    privada = await crypto.subtle.importKey('jwk', jwkDe(asPublica, fixo.privada), { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);\n    sal = deB64u(fixo.sal);\n  } else {\n    const par = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);\n    privada = par.privateKey;\n    asPublica = new Uint8Array(await crypto.subtle.exportKey('raw', par.publicKey));\n    sal = crypto.getRandomValues(new Uint8Array(16));\n  }\n  const uaChave = await crypto.subtle.importKey('raw', uaPublica, { name: 'ECDH', namedCurve: 'P-256' }, false, []);\n  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaChave }, privada, 256));\n  const ikm = await hkdf(authSegredo, ecdh, juntar(te.encode('WebPush: info'), new Uint8Array([0]), uaPublica, asPublica), 32);\n  const cek = await hkdf(sal, ikm, juntar(te.encode('Content-Encoding: aes128gcm'), new Uint8Array([0])), 16);\n  const nonce = await hkdf(sal, ikm, juntar(te.encode('Content-Encoding: nonce'), new Uint8Array([0])), 12);\n  const chave = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);\n  const cifrado = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, chave, juntar(dados, new Uint8Array([2]))));\n  const cabeca = juntar(sal, new Uint8Array([0, 0, 16, 0]), new Uint8Array([asPublica.length]), asPublica);\n  return { corpo: juntar(cabeca, cifrado), ecdh, cek, nonce, cabeca, cifrado };\n}\n\n/* VAPID (RFC 8292): quem manda se identifica com a chave que o celular aceitou */\nexport async function assinarVapid(aud, v, agora) {\n  const pub = deB64u(v.publica);\n  const chave = await crypto.subtle.importKey('jwk', jwkDe(pub, v.privada), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);\n  const cab = b64u(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));\n  const seg = Math.floor((agora || Date.now()) / 1000);\n  const corpo = b64u(te.encode(JSON.stringify({ aud, exp: seg + 12 * 3600, sub: v.assunto || 'mailto:conselho@example.com' })));\n  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, chave, te.encode(cab + '.' + corpo));\n  return cab + '.' + corpo + '.' + b64u(sig);\n}\n\nexport async function entregar(alvo, dados, v, enviar) {\n  const endpoint = String((alvo && alvo.endpoint) || '');\n  if (!SERVICOS.test(endpoint)) return { endpoint, status: 0, erro: 'endereço fora dos serviços de aviso' };\n  try {\n    const { corpo } = await cifrar(dados, deB64u(alvo.p256dh), deB64u(alvo.auth));\n    const jwt = await assinarVapid(new URL(endpoint).origin, v);\n    const r = await (enviar || fetch)(endpoint, {\n      method: 'POST',\n      headers: {\n        'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream',\n        'TTL': '86400', 'Urgency': 'high', 'Authorization': 'vapid t=' + jwt + ', k=' + v.publica,\n      },\n      body: corpo,\n    });\n    return { endpoint, status: r.status };\n  } catch (e) {\n    return { endpoint, status: 0, erro: String((e && e.message) || e) };\n  }\n}\n\nconst resposta = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: { 'Content-Type': 'application/json' } });\n\nexport async function atender(req, enviar) {\n  if (req.method !== 'POST') return new Response('conselho-aviso no ar', { status: 200 });\n  let b;\n  try { b = await req.json(); } catch (e) { return resposta({ ok: false, erro: 'json' }, 400); }\n  const v = b && b.vapid;\n  const alvos = Array.isArray(b && b.alvos) ? b.alvos.slice(0, 40) : [];\n  if (!v || !v.publica || !v.privada) return resposta({ ok: false, erro: 'chave' }, 400);\n  const aviso = (b && b.aviso && typeof b.aviso === 'object') ? b.aviso : {};\n  let dados = te.encode(JSON.stringify(aviso));\n  if (dados.length > 3000) dados = te.encode(JSON.stringify(Object.assign({}, aviso, { texto: String(aviso.texto || '').slice(0, 600) })));\n  const resultados = await Promise.all(alvos.map((a) => entregar(a, dados, v, enviar)));\n  const mortos = resultados.filter((r) => r.status === 404 || r.status === 410).map((r) => r.endpoint);\n  return resposta({\n    ok: true, enviados: resultados.filter((r) => r.status >= 200 && r.status < 300).length, mortos,\n    resultados: resultados.map((r) => ({ status: r.status, erro: r.erro || '' })),\n  });\n}\n\nDeno.serve((req) => atender(req));\n";
@@ -6611,6 +7048,7 @@ function vMesa(){
                   ${d.focoMin ? `<span>${d.focoMin} min de foco</span>` : ''}</div>` : ''}
                 ${emFoco ? `<div class="em-foco">${emFoco.fase === 'foco' ? 'Em foco' : 'Na pausa'} até ${hhmm(emFoco.fim)}</div>` : ''}
                 ${linhaTreinoCartao(d.treino)}
+                ${linhaTrocaCartao(k)}
                 ${k === 'dokja' && d.sono ? `<div class="sub"><span>a Quarta Parede dorme hoje</span></div>` : ''}
                 ${k === 'takaba' ? linhaPalco() : ''}
                 ${ondeNoCartao(k, d.onde, d.fim)}`
@@ -6682,6 +7120,7 @@ function vObras(){
           ${o.vistos ? `<span>${o.vistos} visto(s) nas pausas</span>` : ''}
         </div>
         ${recebida && o.status === 'aceita' && unidadeDe(o.tipo) ? blocoOnde(o) + rotuloParada(o) : ''}
+        ${(o.status === 'aceita' || o.status === 'pendente') ? blocoTrocaDaObra(o, recebida) : ''}
         ${recebida && o.status === 'concluida' && numOnde(o.onde) ? `<div class="sub"><span>parou no ${esc(rotuloOnde(o.tipo, o.onde))}</span></div>` : ''}
         ${!recebida && numOnde(o.onde) && unidadeDe(o.tipo) ? `<div class="sub onde-outro">
           <span>${esc(outro ? outro.real : '—')} ${o.status === 'concluida' ? 'terminou no' : 'está no'} <b>${esc(rotuloOnde(o.tipo, o.onde))}</b></span>
@@ -6706,15 +7145,20 @@ function vObras(){
     Math.max(+b.ondeEm||0, +b.criado||0) - Math.max(+a.ondeEm||0, +a.criado||0));
 
   const convites = convitesParaMim();
+  const segurando = trocasSegurando();
   return `
+  ${segurando.length ? `<div class="painel troca-alerta">
+    ${segurando.map(t => `<div class="texto"><b>${esc(nomeDe(t.k))} parou esperando você.</b>
+      Chegue no ${esc(rotuloOnde(t.eu.tipo, t.alvo))} de "${esc(t.eu.titulo)}" para a troca voltar a andar.</div>`).join('')}
+  </div>` : ''}
   ${convites.length ? `<h2 class="title">Convites para ler junto</h2>
   <div class="painel convites-junto">
     ${convites.map(c => `<div class="item"><div class="corpo">
       <strong>${esc(c.t)}</strong>
       <div class="sub"><span>${esc(c.k)}</span><span>de ${esc(nomeDe(c.de))}</span>
         ${c.m.filter(x => x !== c.de && x !== state.quem).length ? `<span>com ${esc(c.m.filter(x => x !== c.de && x !== state.quem).map(nomeDe).join(', '))}</span>` : ''}</div>
-      <div class="nota">${c.r ? `Quem ficar ${c.r} ${unidadesTxt(c.k, c.r)} para trás pode ter ${JUNTO.roubo} XP roubados, uma vez por dia.`
-        : 'Sem roubo de XP nesta leitura.'}</div>
+      <div class="nota">${c.r ? `Quem ficar ${c.r} ${unidadesTxt(c.k, c.r)} para trás pode ter ${JUNTO.roubo} XP ou ${JUNTO.rouboMoedas} moedas roubados, uma vez por dia.`
+        : 'Sem roubo nesta leitura.'}</div>
       <div class="botoes"><button class="btn mini solid" data-ac="junto-aceitar" data-j="${esc(c.j)}">Ler junto</button>
         <button class="btn mini fantasma" data-ac="junto-recusar" data-j="${esc(c.j)}">Agora não</button></div>
     </div></div>`).join('')}
@@ -6775,8 +7219,15 @@ function vObras(){
       marca "em dia" e o relógio para.
     </div>
     <div class="nota">
+      <b>Troca travada:</b> a obra que você indicou e a que te indicaram andam juntas. Quem fica
+      <b>${TROCA.limite}</b> episódios ou capítulos à frente para até o outro alcançar, e o outro recebe a cobrança no Canal.
+      Tipos diferentes contam pelo tempo (1 ep. de anime vale uns 3 cap. de mangá). Se houver mais de uma
+      indicação em andamento, vale a mais adiantada de cada lado.
+    </div>
+    <div class="nota">
       <b>Ler junto:</b> cada um marca o próprio capítulo e vê o dos outros. Com o roubo ligado, quem está
-      à frente pelo número combinado pode roubar <b>${JUNTO.roubo} XP</b> de quem ficou para trás, uma vez por dia.
+      à frente pelo número combinado pode roubar <b>${JUNTO.roubo} XP</b> ou <b>${JUNTO.rouboMoedas} moedas</b> de quem
+      ficou para trás (quem rouba escolhe), uma vez por dia.
     </div>
   </div>`;
 }
@@ -6795,14 +7246,93 @@ function blocoCorrida(o){
   }).join('')}</div>`;
 }
 function blocoRoubo(o){
-  if(!(o.junto.r > 0)) return `<div class="nota sem-topo">Sem roubo de XP nesta leitura.</div>`;
+  if(!(o.junto.r > 0)) return `<div class="nota sem-topo">Sem roubo nesta leitura.</div>`;
   const alvos = membrosDe(o).map(k => ({k, p:rouboPossivel(o, k)})).filter(x => x.p);
   if(!alvos.length) return `<div class="nota sem-topo">Roubo de XP a partir de ${o.junto.r} ${unidadesTxt(o.tipo, o.junto.r)} de diferença.</div>`;
   return alvos.map(x => `<div class="roubo-l">
-      <span>Você está <b>${x.p.dif} ${unidadesTxt(o.tipo, x.p.dif)}</b> à frente de ${esc(nomeDe(x.k))}.</span>
+      <span>Você está <b>${x.p.dif} ${unidadesTxt(o.tipo, x.p.dif)}</b> à frente de ${esc(nomeDe(x.k))}${x.p.hoje ? '.' : ' e pode roubar:'}</span>
       ${x.p.hoje ? '<span class="cor-mute">roubou hoje</span>'
-        : `<button class="btn mini solid" data-ac="junto-roubar" data-id="${esc(o.id)}" data-k="${x.k}">Roubar ${JUNTO.roubo} XP</button>`}
+        : `<span class="roubo-bt"><button class="btn mini solid" data-ac="junto-roubar" data-id="${esc(o.id)}" data-k="${x.k}" data-m="xp">${JUNTO.roubo} XP</button>
+           <button class="btn mini solid" data-ac="junto-roubar" data-id="${esc(o.id)}" data-k="${x.k}" data-m="moeda">${JUNTO.rouboMoedas} moedas</button></span>`}
     </div>`).join('');
+}
+/* ---------- a troca, nas indicações ---------- */
+function blocoTrocaDaObra(o, recebida){
+  const k = recebida ? o.de : o.para;
+  if(!PESSOAS[k] || k === state.quem) return '';
+  let t = null;
+  try{ t = trocaCom(k); }catch(e){ t = null; }
+  if(!t) return '';
+  if(recebida) return t.par.r === o ? blocoTroca(t) : '';
+  return t.par.e === o ? linhaTrocaEnviada(t) : '';
+}
+/* a régua entre tipos diferentes, com os números desta troca */
+function reguaDaTroca(t){
+  if(!t.mistura) return '';
+  const [a, b] = t.eu.min >= t.ele.min ? [t.eu, t.ele] : [t.ele, t.eu];
+  const x = Math.round(a.min / b.min * 10) / 10;
+  return `1 ${unidadeDe(a.tipo) === 'ep' ? 'ep.' : 'cap.'} de ${a.tipo} ≈ ${String(x).replace('.', ',')} `
+    + `${unidadeDe(b.tipo) === 'ep' ? 'ep.' : 'cap.'} de ${b.tipo}`;
+}
+function blocoTroca(t){
+  const nome = esc(nomeDe(t.k)), tEu = t.eu.ef * t.eu.min, tEle = t.ele.ef * t.ele.min;
+  const maior = Math.max(1, tEu, tEle), w = x => Math.round(x / maior * 100);
+  const un = x => unidadesTxt(x.tipo, t.difInt);
+  const ladoALado = !t.frente || t.difInt < 1;
+  let cls = '', st = '';
+  if(t.largada) st = `Indicação nova: a troca começa a contar quando ela for aceita, ou em até ${TROCA.largada} dias.`;
+  else if(t.travada && t.frente === 'eu'){
+    cls = ' travada';
+    st = `<b>Travada.</b> Você está ${t.difInt} ${un(t.eu)} à frente. Volta a andar quando ${nome} chegar no `
+      + `${esc(rotuloOnde(t.ele.tipo, t.alvo))} de "${esc(t.ele.titulo)}".`;
+  } else if(t.travada){
+    cls = ' segurando';
+    st = `<b>${nome} parou esperando você.</b> Ele está ${t.difInt} ${un(t.ele)} à frente. Chegue no `
+      + `${esc(rotuloOnde(t.eu.tipo, t.alvo))} para ele voltar a andar.`;
+  } else if(t.atrasEmDia && !ladoALado) st = t.frente === 'eu'
+      ? `${nome} está em dia com "${esc(t.ele.titulo)}", esperando lançamento: a troca não trava.`
+      : `Você está em dia com esta obra, esperando lançamento: a troca não trava.`;
+  else if(ladoALado) st = 'Lado a lado.' + (Number.isFinite(t.teto) ? ` Você pode ir até o ${esc(rotuloOnde(t.eu.tipo, t.teto))}.` : '');
+  else if(t.frente === 'eu') st = `Você está ${t.difInt} ${un(t.eu)} à frente. Pode ir até o `
+      + `${esc(rotuloOnde(t.eu.tipo, t.teto))}; dali trava até ${nome} andar.`;
+  else st = `${nome} está ${t.difInt} ${un(t.ele)} à frente. Com ${TROCA.limite}, ele trava até você andar.`;
+  const pos = (x) => x.n ? esc(rotuloOnde(x.tipo, x.n)) : 'começando';
+  const base = [t.eu.b ? `você conta do ${esc(rotuloOnde(t.eu.tipo, t.eu.b))}` : '',
+                t.ele.b ? `${nome} conta do ${esc(rotuloOnde(t.ele.tipo, t.ele.b))}` : ''].filter(Boolean);
+  const regua = reguaDaTroca(t);
+  const cobrar = t.travada && t.frente === 'eu' && palcoNoServidor();
+  return `<div class="troca${cls}">
+    <div class="troca-cab"><span>Troca com <b>${nome}</b></span>${regua ? `<span>${esc(regua)}</span>` : ''}</div>
+    <div class="corrida">
+      <div class="corrida-l eu" style="--c:${corDe(state.quem)}"><span class="corrida-quem">Você</span>
+        <span class="corrida-barra"><i style="width:${w(tEu)}%"></i></span><span class="corrida-n">${pos(t.eu)}</span></div>
+      <div class="corrida-l" style="--c:${corDe(t.k)}"><span class="corrida-quem">${nome}</span>
+        <span class="corrida-barra"><i style="width:${w(tEle)}%"></i></span><span class="corrida-n">${pos(t.ele)}</span></div>
+    </div>
+    <div class="troca-obra">${nome} está em "${esc(t.ele.titulo)}", a que você indicou${base.length ? ` · ${base.join(' · ')}, onde a troca começou` : ''}.</div>
+    <div class="troca-st">${st}</div>
+    ${cobrar ? `<div class="troca-pe">${cobrouHoje(t) ? `<span>Você já cobrou ${nome} hoje.</span>`
+        : `<span>${t.g.avisou ? `${nome} já foi avisado no Canal.` : 'O aviso vai para o Canal.'}</span>
+           <button class="btn mini solid" data-ac="troca-cobrar" data-k="${t.k}">Cobrar ${nome}</button>`}</div>` : ''}
+  </div>`;
+}
+/* na indicação que eu fiz: uma linha só, apontando para a troca */
+function linhaTrocaEnviada(t){
+  const nome = esc(nomeDe(t.k));
+  if(t.travada && t.frente === 'eu') return `<div class="sub troca-l travada"><span>Troca travada: você espera ${nome} chegar no `
+    + `${esc(rotuloOnde(t.ele.tipo, t.alvo))} desta obra</span></div>`;
+  if(t.travada) return `<div class="sub troca-l segurando"><span>Troca: ${nome} parou aqui esperando você em "${esc(t.eu.titulo)}"</span></div>`;
+  return `<div class="sub troca-l"><span>Na troca com "${esc(t.eu.titulo)}", a que ${nome} indicou</span></div>`;
+}
+/* no cartão de um amigo, na Mesa: só quando a troca com ele está travada */
+function linhaTrocaCartao(k){
+  if(k === state.quem) return '';
+  let t = null;
+  try{ t = trocaCom(k); }catch(e){ t = null; }
+  if(!t || !t.travada) return '';
+  return t.frente === 'eu'
+    ? `<div class="sub troca-cartao"><span>troca travada: você parado esperando ele</span></div>`
+    : `<div class="sub troca-cartao segurando"><span>troca travada: ele parado esperando você</span></div>`;
 }
 function rotuloParada(o){
   const s = situacaoParada(o);
@@ -7266,7 +7796,7 @@ function pintarPontos(){
       if(bt){ const p = document.createElement('span'); p.className = 'ponto'; bt.appendChild(p); }
     };
     if(state.obras.some(o => o.para === state.quem && o.status === 'pendente') || convitesParaMim().length
-       || obrasCobraveis().some(o => estaParada(o))) marcar('obras');
+       || obrasCobraveis().some(o => estaParada(o)) || trocasSegurando().length) marcar('obras');
     if(state.foco && (state.foco.fase === 'fimFoco' || state.foco.fase === 'fimPausa')) marcar('rotina');
     const nl = Canal.visivel() ? 0 : canalNaoLidas();
     if(nl) marcar('conselho');
@@ -7539,6 +8069,8 @@ function htmlCanal(){
     if(piadaChegando(m)){ html += htmlPiadaChegando(m); ant = null; return; }
     if(ehRoubo(m)){ html += `<div class="canal-evento roubo-evento" style="--c:${corDe(m.quem)}"><span><b>${esc(nomeDe(m.quem))}</b> `
       + `${esc(m.texto.slice(MARCA_ROUBO.length))}</span></div>`; ant = null; return; }
+    if(ehTroca(m)){ html += `<div class="canal-evento troca-evento" style="--c:${corDe(m.quem)}"><span><b>${esc(nomeDe(m.quem))}</b> `
+      + `${esc(m.texto.slice(MARCA_TROCA.length))}</span></div>`; ant = null; return; }
     const eu = m.quem === state.quem, p = PESSOAS[m.quem];
     const junto = ant && ant.quem === m.quem && m.q - ant.q < 5 * 60000;
     html += `<div class="msg${eu ? ' eu' : ''}${junto ? ' junto' : ''}" style="--c:${corDe(m.quem)}">
@@ -7640,19 +8172,23 @@ async function mudarPrazo(h){
 function blocoOnde(o){
   const n = numOnde(o.onde), u = unidadeDe(o.tipo);
   if(!u) return '';
+  const travado = !!travaDaTroca(o, n + 1);
   return `<div class="onde">
     <div class="onde-v">
       <span class="onde-num">${n ? esc(rotuloOnde(o.tipo, n)) : 'ainda não começou'}</span>
       ${o.ondeEm ? `<span class="onde-q">${haQuanto(o.ondeEm)}</span>` : ''}
     </div>
     <div class="par">
-      <button class="btn mini solid" data-ac="onde-mais" data-id="${esc(o.id)}">+1 ${u === 'ep' ? 'ep.' : 'cap.'}</button>
+      ${travado ? `<button class="btn mini" disabled aria-label="Travado pela troca">travado</button>`
+        : `<button class="btn mini solid" data-ac="onde-mais" data-id="${esc(o.id)}">+1 ${u === 'ep' ? 'ep.' : 'cap.'}</button>`}
       <button class="btn mini fantasma" data-ac="onde-editar" data-id="${esc(o.id)}">Mudar</button>
     </div>
   </div>`;
 }
 function maisUm(oid){
   const o = acharObra(oid); if(!o) return;
+  const barra = travaDaTroca(o, numOnde(o.onde) + 1);
+  if(barra){ toast(barra, 'mau'); desenhar(); return; }
   const n = marcarOnde(o.id, numOnde(o.onde) + 1);
   if(n < 0) return;
   anotar(`Marcou ${rotuloOnde(o.tipo, n)} de "${o.titulo}"`, '');
@@ -7675,17 +8211,35 @@ function formOnde(oid){
     <div class="nota">Os outros três veem esse número. Diminuir corrige sem avisar ninguém.
       Uma semana sem marcar e a obra para: a partir do ${PARADA.dias + 1}º dia, cada dia parado custa ${PARADA.xp} XP.
       Em dia, o relógio para.</div>
+    ${notaTrocaNoForm(o)}
   </div>`);
+}
+/* na folha do "Mudar": o teto que a troca põe nesta obra, quando põe */
+function notaTrocaNoForm(o){
+  if(ehPessoal(o) || !PESSOAS[o.de] || o.de === state.quem) return '';
+  const t = trocaCom(o.de);
+  if(!t || t.par.r !== o || !Number.isFinite(t.teto)) return '';
+  const nome = esc(nomeDe(t.k));
+  return numOnde(o.onde) >= t.teto
+    ? `<div class="nota cor-ruim">Troca travada: você só passa daqui quando ${nome} chegar no ${esc(rotuloOnde(t.ele.tipo, t.alvo))} de "${esc(t.ele.titulo)}".</div>`
+    : `<div class="nota">Na troca com ${nome}, você pode ir até o ${esc(rotuloOnde(t.eu.tipo, t.teto))} agora.</div>`;
 }
 function salvarOnde(oid){
   const o = acharObra(oid); if(!o) return;
   const cru = (($('onN')||{}).value || '').trim();
   if(cru === '' || !/^\d+$/.test(cru)){ toast('Escreva só o número', 'mau'); return; }
-  const n = marcarOnde(o.id, +cru);
+  let alvo = numOnde(+cru), cortou = '';
+  const barra = travaDaTroca(o, alvo);
+  if(barra){
+    const t = trocaCom(o.de), atual = numOnde(o.onde);
+    if(!t || !(t.teto > atual)){ toast(barra, 'mau'); return; }
+    cortou = barra; alvo = t.teto;
+  }
+  const n = marcarOnde(o.id, alvo);
   if(n < 0) return;
   anotar(`Parou no ${rotuloOnde(o.tipo, n)} de "${o.titulo}"`, '');
   fecharFolha(); atualizar();
-  toast(`Anotado: ${rotuloOnde(o.tipo, n)}`, 'bom');
+  toast(cortou ? `Anotado até o ${rotuloOnde(o.tipo, n)}. ${cortou}` : `Anotado: ${rotuloOnde(o.tipo, n)}`, cortou ? 'mau' : 'bom');
 }
 function formLendo(){
   if((state.lendo || []).length >= LENDO_MAX){ toast(`São no máximo ${LENDO_MAX} obras por conta própria`, 'mau'); return; }
@@ -7776,12 +8330,12 @@ function folhaJunto(oid){
     ${livres.length ? `<div class="chips mt4">${livres.map(k => `<button class="chip${juntoFolha.m.includes(k) ? ' on' : ''}"
       data-ac="junto-quem" data-k="${k}" aria-pressed="${juntoFolha.m.includes(k)}">${esc(nomeDe(k))}</button>`).join('')}</div>`
       : `<div class="nota sem-topo">Todo mundo já foi chamado.</div>`}
-    ${o.junto ? `<div class="nota">${o.junto.r ? `Roubo de XP a partir de ${o.junto.r} ${u} de diferença.` : 'Sem roubo de XP nesta leitura.'}</div>`
-      : `<div class="lbl mt12">roubo de XP</div>
+    ${o.junto ? `<div class="nota">${o.junto.r ? `Roubo (de XP ou moedas) a partir de ${o.junto.r} ${u} de diferença.` : 'Sem roubo nesta leitura.'}</div>`
+      : `<div class="lbl mt12">roubo</div>
     <div class="chips mt4">${JUNTO.limites.map(n => `<button class="chip${juntoFolha.r === n ? ' on' : ''}" data-ac="junto-limite"
       data-v="${n}" aria-pressed="${juntoFolha.r === n}">${n ? n : 'Sem roubo'}</button>`).join('')}</div>
-    <div class="nota">${juntoFolha.r ? `Quem estiver ${juntoFolha.r} ${u} à frente de alguém pode roubar ${JUNTO.roubo} XP dessa pessoa,
-      uma vez por dia. O roubo aparece no canal.` : 'Ninguém rouba XP de ninguém: é só para acompanhar junto.'}</div>`}
+    <div class="nota">${juntoFolha.r ? `Quem estiver ${juntoFolha.r} ${u} à frente de alguém pode roubar dessa pessoa ${JUNTO.roubo} XP
+      ou ${JUNTO.rouboMoedas} moedas, à escolha, uma vez por dia. O roubo aparece no canal.` : 'Ninguém rouba nada de ninguém: é só para acompanhar junto.'}</div>`}
     <button class="btn solid mt12" data-ac="junto-chamar" ${livres.length ? '' : 'disabled'}>Chamar</button>
     <button class="btn fantasma mt8" data-ac="fechar">Cancelar</button>
   </div>`);
@@ -7796,12 +8350,12 @@ async function chamarJunto(){
   toast(Nuvem.ligada() ? `Convite enviado: ${f.m.map(nomeDe).join(', ')}` : 'Convite guardado: ele sai quando o servidor estiver ligado', 'bom');
   try{ Nuvem.ciclo(); }catch(e){}
 }
-async function roubarJunto(oid, k){
-  const r = roubar(oid, k);
+async function roubarJunto(oid, k, m){
+  const r = roubar(oid, k, m);
   if(!r.ok){ toast(r.msg, 'mau'); return; }
   salvar(); atualizar();
-  toast(`+${r.xp} XP roubados de ${nomeDe(k)}`, 'bom');
-  comentar('roubo');
+  toast(r.moedas ? `+${r.moedas} moedas roubadas de ${nomeDe(k)}` : `+${r.xp} XP roubados de ${nomeDe(k)}`, 'bom');
+  comentar(r.moedas ? 'roubo_moeda' : 'roubo');
   try{ await mandarAoCanal(MARCA_ROUBO + r.texto); }catch(e){}
   try{ Nuvem.ciclo(); }catch(e){}
 }
@@ -7979,6 +8533,9 @@ function htmlEscolhaEstrelas(){
 }
 function formConcluir(oid){
   const o = acharObra(oid); if(!o) return;
+  /* concluir é andar até o fim: com a troca travada, espera o amigo como no +1 */
+  const barra = travaDaTroca(o, numOnde(o.onde) + 1);
+  if(barra && numOnde(o.onde) >= ((trocaCom(o.de) || {}).teto || Infinity)){ toast(barra, 'mau'); return; }
   const pessoal = ehPessoal(o), dias = diasDaObra(o, Date.now());
   const desde = dias == null ? '' : `${pessoal ? 'Você começou a acompanhar' : 'Você aceitou'} ${dias === 0 ? 'hoje' : `há ${dias} ${dias === 1 ? 'dia' : 'dias'}`}. `;
   folha(`<div class="folha" id="flConcluir" data-e="0">
@@ -8948,7 +9505,8 @@ const AvisoFora = {
     const d = r.dados;
     if(r.ok && d && d.ok) return {ok:true, d};
     if(r.status === 404 || (d && (d.code === 'PGRST202' || d.code === 'PGRST205'))) return {ok:false, semFuncao:true, d};
-    return {ok:false, d, erro:(d && d.erro) || '', msg:Nuvem.explicar(r)};
+    const doServidor = d && (d.message || d.hint || d.details);
+    return {ok:false, d, erro:(d && d.erro) || '', msg:Nuvem.explicar(r) + (doServidor ? ` O servidor disse: ${String(doServidor).slice(0, 160)}` : '')};
   },
   /* pergunta ao servidor como estão os avisos e se este celular está inscrito */
   async conferir(){
@@ -9343,6 +9901,7 @@ function salvarObra(){
     porque:por, status:'pendente', quando:Date.now()
   }));
   const nomes = alvos.map(k => PESSOAS[k].real).join(', ');
+  try{ trocas(); }catch(e){}            // a troca nova anota a base agora: começa empatada
   anotar(`Indicou "${t}" a ${nomes}`, '');
   publicar(`indicou ${t} a ${alvos.length > 1 ? 'todo o conselho' : nomes}`);
   fecharFolha(); atualizar();
@@ -9480,7 +10039,7 @@ function usarPoder(){
       <div class="texto">
         Marque a caixa <b>Ler Adiante</b> ao criar uma meta nova. Você recebe 40% do XP
         na hora; se o prazo passar sem cumprir, a cobrança é o dobro do que foi adiantado${
-          state.rota >= 3 ? ' — no seu degrau atual, só o que foi adiantado' : ''}.</div>
+          chegouEm('Encenador de Lendas') ? ' — no seu degrau atual, só o que foi adiantado' : ''}.</div>
       <button class="btn solid mt12" data-ac="nova-meta">Criar meta antecipada</button>
       <button class="btn fantasma mt8" data-ac="fechar">Fechar</button></div>`);
     return;
@@ -9611,7 +10170,7 @@ function salvarImport(){
   catch(e){ toast('Código corrompido', 'mau'); return; }
   if(!p || !p.k || !PESSOAS[p.k]){ toast('Código corrompido', 'mau'); return; }
   if(p.k === state.quem){ toast('Esse código é o seu', 'mau'); return; }
-  state.perfis[p.k] = {xpTotal:+p.xpTotal||0, rota:Math.max(0, Math.min(4, +p.rota||0)), obras:+p.obras||0,
+  state.perfis[p.k] = {xpTotal:+p.xpTotal||0, rota:Math.max(0, Math.min(PESSOAS[p.k] ? PESSOAS[p.k].rota.length - 1 : 4, +p.rota||0)), obras:+p.obras||0,
     pecas:+p.pecas||0, auge:+p.auge?1:0, seq:+p.seq||0, quando:+p.quando||Date.now()};
   anotar(`Leu notícias de ${PESSOAS[p.k].constelacao}`, '');
   fecharFolha(); aba = 'conselho'; atualizar();
@@ -10099,7 +10658,7 @@ const ACOES = {
     try{ Nuvem.ciclo(); }catch(x){}
   },
   'junto-recusar'(e,el){ recusarConvite(el.dataset.j); salvar(); atualizar(); toast('Convite recusado'); },
-  'junto-roubar'(e,el){ roubarJunto(el.dataset.id, el.dataset.k); },
+  'junto-roubar'(e,el){ roubarJunto(el.dataset.id, el.dataset.k, el.dataset.m === 'moeda' ? 'moeda' : 'xp'); },
   'junto-sair'(e,el){
     if(sairDoJunto(el.dataset.id)){ fecharFolha(); salvar(); atualizar(); toast('Você saiu da leitura junto'); }
   },
@@ -10109,6 +10668,15 @@ const ACOES = {
       toast(o.emDia ? 'Em dia: o relógio da obra parada está parado' : 'Voltou a contar', 'bom'); }
   },
   'ver-onde'(e,el){ folhaOndeDe(el.dataset.k); },
+  /* a troca */
+  async 'troca-cobrar'(e,el){
+    const k = el.dataset.k;
+    el.disabled = true;
+    const r = await cobrarTroca(k);
+    if(!r.ok){ el.disabled = false; toast(r.msg, 'mau'); return; }
+    salvar(); desenhar();
+    toast(`Cobrança mandada no Canal: ${nomeDe(k)} fica sabendo`, 'bom');
+  },
 
   'sub-hoje'(){ state.subRotina = 'hoje'; fixas = {}; desenhar(); },
   'sub-foco'(){ state.subRotina = 'foco'; desenhar(); },
@@ -10180,11 +10748,16 @@ const ACOES = {
   'foco-encerrar'(){ focoEncerrar(); soltarTela(); atualizar(); },
   'foco-visto'(e,el){
     const n = contarVisto(el.dataset.id);
+    if(n < 0){ const o = acharObra(el.dataset.id); toast(travaDaTroca(o, numOnde(o && o.onde) + 1) || 'Não deu para marcar', 'mau'); return; }
     if(n){ toast(textoVisto(el.dataset.id, n), 'bom'); atualizar(); }
   },
   'foco-visto-aviso'(){
     const f = state.foco;
-    if(f && f.obra){ const n = contarVisto(f.obra); if(n) toast(textoVisto(f.obra, n), 'bom'); }
+    if(f && f.obra){
+      const n = contarVisto(f.obra);
+      if(n < 0){ const o = acharObra(f.obra); toast(travaDaTroca(o, numOnde(o && o.onde) + 1) || 'Não deu para marcar', 'mau'); }
+      else if(n) toast(textoVisto(f.obra, n), 'bom');
+    }
     atualizar();
   },
   'foco-som'(){ state.focoCfg.som = !state.focoCfg.som; if(state.focoCfg.som){ armarSom(); tocar(); } atualizar(); },
@@ -10369,7 +10942,10 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden) aoVol
 (function(){
   try{
     const salvo = Guardar.ler();
-    if(salvo) state = Object.assign(inicial(), salvo);
+    if(salvo){
+      state = Object.assign(inicial(), salvo);
+      if(!('rotaV' in salvo)) state.rotaV = 0;     // gravado antes da 1.10.0: a rota é a antiga
+    }
     sanear();
     Nuvem.carregar();
     const veioConvite = conviteDoEndereco();
