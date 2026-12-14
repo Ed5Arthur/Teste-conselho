@@ -1,4 +1,4 @@
 {
-  "versao": "1.13.0",
-  "notas": "Treino: no treino aberto dá para pôr e tirar série, ajustar repetições com − e + e mudar o descanso de cada exercício; no fim, o app mostra o que mudou e pergunta se salva na ficha ou se foi só hoje. Cada exercício ganhou músculo principal e secundários, objetivo, nível, erros comuns e, onde há estudo, o que a pesquisa mediu. 16 variações novas e o botão Trocar, que oferece exercícios do mesmo movimento. Descanso padrão das fichas novas revisto para 90 s."
+  "versao": "1.14.0",
+  "notas": "Treino: as figuras dos exercícios agora se mexem, com a legenda acompanhando a pose (quem liga 'menos movimento' no celular continua vendo os quadros parados). Ao começar o treino, o app sugere um aquecimento montado pelos músculos do dia: algo leve para subir os batimentos, mobilidade em movimento e séries leves do primeiro exercício, tudo guiado com cronômetro. No fim, a volta à calma é opcional, curta ou completa, com alongamentos dos músculos trabalhados. Cada parte explica o que a pesquisa mostra e o que ela não promete."
 }

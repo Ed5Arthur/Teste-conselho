@@ -1574,6 +1574,19 @@ body[data-tema="leitor"] .ex-quadro,body[data-tema="leitor"] .modelo-tr,body[dat
 .ex-var-o{font-size:12px;color:var(--mute);line-height:1.45}
 .ex-var:focus-visible,.ex-det summary:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
 .mudancas{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
+/* ---------- 1.14.0: a figura que se mexe ---------- */
+.ex-anim{margin:10px auto 0;max-width:300px;text-align:center}
+.ex-anim .figura{width:100%;height:auto;display:block}
+.ex-anim figcaption{font-size:12px;color:var(--mute);margin-top:2px;min-height:1.4em}
+/* ---------- 1.14.0: aquecer e voltar à calma ---------- */
+.tr-cartao-guia strong{display:block;font-size:15px;margin-top:2px}
+.tr-cartao-guia .texto{margin-top:4px}
+.tr-guia .tr-nome{margin-top:4px}
+.tr-guia-tempo{font-size:40px;font-weight:700;text-align:center;margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tr-guia-pontos{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:12px}
+.tr-guia-pontos i{width:7px;height:7px;border-radius:50%;background:var(--linha)}
+.tr-guia-pontos i.ok{background:var(--mute)}
+.tr-guia-pontos i.on{background:var(--cor-eu);transform:scale(1.25)}
 
 /* quem pediu menos movimento no celular não ganha página virando nem tela quicando */
 @media (prefers-reduced-motion:reduce){
@@ -1725,7 +1738,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.13.0';
+const VERSAO = '1.14.0';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -2956,6 +2969,196 @@ function equivalentesDe(exId, tipoPreferido){
     .sort((a, b) => ((a.tipo === tp ? 0 : 1) - (b.tipo === tp ? 0 : 1))
       || (Math.abs(INFO_EX[a.id].n - i.n) - Math.abs(INFO_EX[b.id].n - i.n)) || INFO_EX[a.id].n - INFO_EX[b.id].n);
 }
+
+/* =====================================================================
+   1.14.0 — AQUECER E VOLTAR À CALMA
+   Movimentos que não são exercício de ficha: não aparecem na biblioteca e
+   não contam série. O app monta o aquecimento e a volta à calma pelos
+   grupos musculares do treino do dia.
+
+   Aquecimento (uns 5 a 8 minutos): algo leve para subir os batimentos,
+   mobilidade DINÂMICA das articulações do dia e duas séries leves do
+   primeiro exercício. Antes do treino não entra alongamento parado longo.
+   Volta à calma (opcional): alongamento ESTÁTICO dos músculos trabalhados.
+     Curta: 30 s por alongamento (e por lado).
+     Completa: duas vezes 30 s, os uns 60 s por alongamento que o ACSM
+     indica para ganhar flexibilidade.
+   O que a pesquisa diz vai escrito na tela, e o que ela não diz (prevenir
+   lesão, tirar a dor do dia seguinte) o app não promete.
+   ===================================================================== */
+const VB_ALTO = [0, -14, 160, 126];
+const PAREDE = x => ['linhas', [[x, 10, x, 104, 4]]];
+const MOVIMENTOS = [
+  /* ---- para subir os batimentos ---- */
+  {id:'marcha', n:'Marcha no lugar', fase:'aquecer', seg:60, alvo:'O corpo todo, sem impacto',
+   passos:['Marche no lugar subindo bem os joelhos.', 'Os braços acompanham, como numa corrida leve.'],
+   q:[{r:'Um joelho sobe', q:[78,53], m:[[66,50],[92,46]], p:[[100,77],[78,101]], bp:['frente','frente'], foco:['coxa']},
+      {r:'Troca de perna', q:[78,53], m:[[92,46],[66,50]], p:[[78,101],[100,77]], bp:['frente','frente'], foco:['coxa']}]},
+  {id:'polichinelo_leve', n:'Polichinelo leve', fase:'aquecer', seg:45, de:'polichinelo', ciclo:true, alvo:'O corpo todo',
+   passos:['Polichinelo num ritmo confortável, aterrissando na ponta dos pés.', 'Sem pressa: é para esquentar, não para cansar.']},
+  /* ---- mobilidade dinâmica ---- */
+  {id:'circulos_braco', n:'Círculos com os braços', fase:'aquecer', seg:30, ciclo:true, vb:VB_ALTO, alvo:'Ombros',
+   passos:['Braços estendidos, desenhe círculos grandes para a frente.', 'Na metade do tempo, inverta para trás.'],
+   q:[{r:'Embaixo', q:[78,53], m:[[78,54]], foco:['braco']}, {r:'À frente', q:[78,53], m:[[109,23]], foco:['braco']},
+      {r:'Em cima', q:[78,53], m:[[78,-8]], foco:['braco']}, {r:'Atrás', q:[78,53], m:[[47,23]], foco:['braco']}]},
+  {id:'abre_fecha', n:'Abrir e fechar os braços', fase:'aquecer', seg:30, alvo:'Peito e ombros',
+   passos:['Braços estendidos à frente, na altura dos ombros.', 'Abra para os lados e para trás, sem forçar, e volte.'],
+   q:[{r:'Braços à frente', q:[78,53], m:[[109,25]], foco:['braco','tronco']},
+      {r:'Abre para trás', q:[78,53], m:[[50,27]], bm:['baixo'], foco:['braco','tronco']}]},
+  {id:'gato_vaca', n:'Gato e vaca', fase:'aquecer', seg:30, alvo:'Coluna',
+   passos:['Mãos embaixo dos ombros, joelhos embaixo do quadril.', 'Arredonde as costas olhando para o umbigo; depois afunde o peito olhando para a frente.'],
+   q:[{r:'Costas para cima', q:[70,77], t:70, c:50, m:[[100,101]], p:[[46,101]], d:[[38,103]], bp:['baixo'], foco:['tronco']},
+      {r:'Peito para baixo', q:[70,79], t:80, c:-35, m:[[100,101]], p:[[46,101]], d:[[38,103]], bp:['baixo'], foco:['tronco']}]},
+  {id:'circulos_quadril', n:'Círculos de quadril', fase:'aquecer', seg:30, alvo:'Quadril',
+   passos:['Mãos na cintura, pés na largura do quadril.', 'Desenhe círculos grandes com o quadril; na metade do tempo, inverta.'],
+   q:[{r:'Quadril à frente', q:[84,53], t:-10, m:[[86,52]], p:[[80,101]], foco:['quadril']},
+      {r:'Quadril atrás', q:[72,55], t:10, m:[[74,54]], p:[[80,101]], foco:['quadril']}]},
+  {id:'balanco_perna', n:'Balanço de perna', fase:'aquecer', seg:30, lado:true, alvo:'Quadril e posterior de coxa',
+   passos:['Uma mão na parede, o corpo em pé.', 'Balance a perna de fora para a frente e para trás, aumentando aos poucos.'],
+   q:[{r:'Perna à frente', q:[78,53], m:[[116,40],[80,50]], p:[[112,87],[78,101]], bp:['frente','frente'], props:[PAREDE(122)], foco:['coxa','quadril']},
+      {r:'Perna atrás', q:[78,53], m:[[116,40],[80,50]], p:[[50,91],[78,101]], bp:['frente','frente'], props:[PAREDE(122)], foco:['coxa','quadril']}]},
+  {id:'agachamento_lento', n:'Agachamento sem peso, devagar', fase:'aquecer', seg:40, de:'agachamento', alvo:'Joelhos, quadril e tornozelos',
+   passos:['Agache devagar até onde for confortável e suba.', 'A cada repetição, desça um pouco mais.']},
+  {id:'tornozelo', n:'Joelho à frente (tornozelo)', fase:'aquecer', seg:30, lado:true, alvo:'Tornozelo',
+   passos:['Um pé à frente do outro, o calcanhar da frente no chão.', 'Leve o joelho da frente para a frente e volte, sem tirar o calcanhar.'],
+   q:[{r:'Joelho em cima do pé', q:[78,62], m:[[90,70]], p:[[96,101],[56,99]], d:[[105,103],[62,104]], bp:['frente','frente'], foco:['canela']},
+      {r:'Joelho passa da ponta do pé', q:[86,68], m:[[98,74]], p:[[96,101],[56,99]], d:[[105,103],[62,104]], bp:['frente','frente'], foco:['canela']}]},
+
+  /* ---- alongamento parado, para depois ---- */
+  {id:'al_peito', n:'Peito no batente', fase:'alongar', seg:30, lado:true, alvo:'Peitoral e frente do ombro',
+   passos:['Mão no batente da porta, na altura do ombro, braço estendido.', 'Avance o corpo até sentir o peito esticar, sem dor.'],
+   q:[{r:'Mão no batente', q:[78,53], m:[[50,24]], bm:['baixo'], props:[PAREDE(46)], foco:['tronco','braco']},
+      {r:'Avança o corpo', q:[86,53], t:6, m:[[50,24]], bm:['baixo'], props:[PAREDE(46)], foco:['tronco','braco']}]},
+  {id:'al_triceps', n:'Tríceps acima da cabeça', fase:'alongar', seg:30, lado:true, vb:VB_ALTO, alvo:'Tríceps',
+   passos:['Leve um braço para cima e dobre o cotovelo, a mão descendo atrás da cabeça.', 'Com a outra mão, empurre o cotovelo de leve para trás.'],
+   q:[{r:'Braço para cima', q:[78,53], m:[[84,-6]], bm:['frente'], foco:['braco']},
+      {r:'Mão atrás da cabeça', q:[78,53], m:[[70,20],[80,4]], bm:['cima','cima'], foco:['braco']}]},
+  {id:'al_ombro', n:'Ombro cruzado', fase:'alongar', seg:30, lado:true, alvo:'Parte de trás do ombro',
+   passos:['Cruze um braço estendido na frente do peito.', 'Com a outra mão, puxe-o pelo cotovelo em direção ao peito.'],
+   q:[{r:'Braço cruzado', q:[78,53], m:[[88,27],[94,34]], bm:['frente','baixo'], foco:['braco']},
+      {r:'Puxa para o peito', q:[78,53], m:[[84,27],[92,32]], bm:['frente','baixo'], foco:['braco']}]},
+  {id:'al_costas', n:'Postura da criança', fase:'alongar', seg:30, alvo:'Costas e latíssimo',
+   passos:['Ajoelhado, sente nos calcanhares.', 'Leve o peito em direção às coxas e estenda os braços à frente, no chão.'],
+   q:[{r:'Sentado nos calcanhares', q:[62,90], m:[[80,88]], p:[[60,101]], d:[[52,103]], bp:['frente'], foco:['tronco']},
+      {r:'Braços à frente', q:[62,90], t:96, c:20, m:[[122,100]], p:[[60,101]], d:[[52,103]], bp:['frente'], foco:['tronco']}]},
+  {id:'al_quadriceps', n:'Quadríceps em pé', fase:'alongar', seg:30, lado:true, alvo:'Quadríceps',
+   passos:['Uma mão na parede para o equilíbrio.', 'Segure o pé de trás e leve o calcanhar em direção ao glúteo, joelhos juntos.'],
+   q:[{r:'Em pé, mão na parede', q:[78,53], m:[[80,52],[104,40]], p:[[78,101],[78,101]], props:[PAREDE(110)], foco:['coxa']},
+      {r:'Calcanhar no glúteo', q:[78,53], m:[[68,54],[104,40]], p:[[68,54],[78,101]], bp:['baixo','frente'], props:[PAREDE(110)], foco:['coxa']}]},
+  {id:'al_flexor', n:'Afundo ajoelhado', fase:'alongar', seg:30, lado:true, alvo:'Frente do quadril',
+   passos:['Um joelho no chão, o outro pé à frente.', 'Leve o quadril para a frente com o tronco em pé, até sentir a frente do quadril.'],
+   q:[{r:'Um joelho no chão', q:[72,80], m:[[76,78]], p:[[42,100],[104,101]], d:[[34,102],[112,103]], bp:['baixo','frente'], foco:['quadril','coxa']},
+      {r:'Quadril à frente', q:[78,82], m:[[82,80]], p:[[42,100],[104,101]], d:[[34,102],[112,103]], bp:['baixo','frente'], foco:['quadril','coxa']}]},
+  {id:'al_posterior', n:'Posterior sentado', fase:'alongar', seg:30, lado:true, alvo:'Posterior de coxa',
+   passos:['Sentado, uma perna estendida e a outra dobrada para dentro.', 'Incline o tronco à frente, com as costas retas, em direção ao pé.'],
+   q:[{r:'Uma perna estendida', q:[52,96], t:10, m:[[80,94]], p:[[100,100],[66,100]], pe:[-80,0], bp:['cima','cima'], foco:['coxa']},
+      {r:'Inclina o tronco', q:[52,96], t:55, c:10, m:[[104,96]], p:[[100,100],[66,100]], pe:[-80,0], bp:['cima','cima'], foco:['coxa']}]},
+  {id:'al_gluteo', n:'Joelho no peito', fase:'alongar', seg:30, lado:true, alvo:'Glúteo e lombar',
+   passos:['Deitado de costas, pernas estendidas.', 'Abrace um joelho e puxe-o em direção ao peito.'],
+   q:[{r:'Deitado', q:[74,99], t:-90, m:[[78,101]], p:[[122,100],[122,100]], pe:[-80], bm:['cima'], foco:['quadril']},
+      {r:'Joelho no peito', q:[74,99], t:-90, m:[[64,78],[64,78]], p:[[84,80],[122,100]], pe:[0,-80], bm:['cima','cima'], bp:['cima','cima'], foco:['quadril']}]},
+  {id:'al_panturrilha', n:'Panturrilha na parede', fase:'alongar', seg:30, lado:true, alvo:'Panturrilha',
+   passos:['Mãos na parede, uma perna à frente e a outra atrás, esticada.', 'Incline o corpo com o calcanhar de trás no chão.'],
+   q:[{r:'De frente para a parede', q:[84,53], m:[[118,30]], p:[[78,101],[84,101]], props:[PAREDE(124)], foco:['canela']},
+      {r:'Perna de trás esticada', q:[86,60], t:25, m:[[120,30]], p:[[58,101],[104,101]], d:[[67,102],[112,103]], bp:['frente','frente'], props:[PAREDE(124)], foco:['canela']}]},
+  {id:'al_cobra', n:'Cobra', fase:'alongar', seg:30, alvo:'Abdômen',
+   passos:['Deitado de bruços, mãos embaixo dos ombros.', 'Empurre o chão e suba o peito, com o quadril no chão, até onde for confortável.'],
+   q:[{r:'Deitado de bruços', q:[66,98], t:90, m:[[100,101]], p:[[22,100]], bm:['tras'], foco:['tronco']},
+      {r:'Sobe o peito', q:[66,98], t:55, c:-20, m:[[96,101]], p:[[22,100]], bm:['tras'], foco:['tronco']}]}
+];
+/* um movimento que usa os quadros de um exercício (polichinelo, agachamento) pega os de lá */
+MOVIMENTOS.forEach(m => { if(m.de && !m.q){ const e = EX(m.de); if(e){ m.q = e.q; m.vb = m.vb || e.vb; } } });
+const MOV = id => MOVIMENTOS.find(m => m.id === id) || null;
+const figuraPorId = id => EX(id) || MOV(id);
+
+/* o que mexer antes e o que alongar depois, por grupo muscular */
+const MOBILIDADE_DO_GRUPO = {
+  peito:['abre_fecha', 'circulos_braco'], ombros:['circulos_braco', 'abre_fecha'], triceps:['circulos_braco'],
+  biceps:['circulos_braco'], costas:['circulos_braco', 'gato_vaca'], core:['gato_vaca', 'circulos_quadril'],
+  pernas:['agachamento_lento', 'balanco_perna', 'tornozelo'], posterior:['balanco_perna', 'circulos_quadril'],
+  gluteos:['circulos_quadril', 'balanco_perna', 'agachamento_lento'], panturrilha:['tornozelo'], cardio:[]
+};
+const ALONGAR_DO_GRUPO = {
+  peito:['al_peito'], ombros:['al_ombro'], triceps:['al_triceps'], biceps:['al_peito'], costas:['al_costas'],
+  core:['al_cobra'], pernas:['al_quadriceps', 'al_flexor'], posterior:['al_posterior'], gluteos:['al_gluteo'],
+  panturrilha:['al_panturrilha'], cardio:[]
+};
+const GUIA = {mobilidadeMax:4, alongarMax:4, aquecerGeral:['marcha', 'polichinelo_leve']};
+
+/* os grupos do treino, do mais trabalhado para o menos (o grupo principal do exercício pesa mais) */
+function gruposPorPeso(s){
+  const peso = {};
+  ((s && s.itens) || []).forEach(it => {
+    const e = EX(it.ex); if(!e) return;
+    const n = Array.isArray(it.series) ? it.series.length : Math.max(1, +it.series || 1);
+    e.g.forEach((g, i) => { peso[g] = (peso[g] || 0) + n * (i === 0 ? 1 : 0.5); });
+  });
+  return Object.keys(peso).sort((a, b) => peso[b] - peso[a]);
+}
+function escolherPelosGrupos(grupos, mapa, max){
+  const out = [];
+  for(let volta = 0; volta < 3 && out.length < max; volta++){
+    grupos.forEach(g => { const l = mapa[g] || [], id = l[volta]; if(id && !out.includes(id) && out.length < max) out.push(id); });
+  }
+  return out;
+}
+/* passos do guia: cada movimento com lado vira dois passos */
+function passosDe(ids, voltas){
+  const out = [];
+  ids.forEach(id => {
+    const m = MOV(id); if(!m) return;
+    for(let v = 0; v < (voltas || 1); v++){
+      if(m.lado){ out.push({id, seg:m.seg, lado:1}); out.push({id, seg:m.seg, lado:2}); }
+      else out.push({id, seg:m.seg, lado:0});
+    }
+  });
+  return out;
+}
+/* as séries leves do primeiro exercício: com carga, metade dela; sem carga, a variação mais fácil */
+function seriesDeAproximacao(s){
+  const it = s && s.itens && s.itens.find(x => EX(x.ex));
+  const e = it && EX(it.ex);
+  if(!e) return null;
+  const carga = it.series && it.series[0] ? +it.series[0].carga || 0 : 0;
+  if(carga > 0){
+    const meia = Math.max(0, Math.round(carga / 2 / 0.5) * 0.5);
+    return {ex:e.id, txt:`2 séries leves de ${e.n}: a primeira com uns ${kg(meia)} kg, a segunda um pouco mais pesada. As duas longe da falha.`};
+  }
+  /* na academia o peso diminui: o mesmo exercício, mais leve. No peso do corpo, uma versão mais fácil */
+  if(e.tipo === 'academia') return {ex:e.id, txt:`2 séries leves de ${e.n}, com bem menos peso do que o do treino. Longe da falha.`};
+  const i = infoDe(e);
+  const facil = i ? equivalentesDe(e.id, e.tipo).find(v => v.tipo === e.tipo && INFO_EX[v.id] && INFO_EX[v.id].n < i.n) : null;
+  if(facil) return {ex:facil.id, txt:`2 séries leves de ${facil.n}, a versão mais fácil de ${e.n}. Longe da falha.`};
+  return {ex:e.id, txt:`2 séries leves de ${e.n}, com metade das repetições. Longe da falha.`};
+}
+function montarAquecimento(s){
+  const grupos = gruposPorPeso(s);
+  const mob = escolherPelosGrupos(grupos, MOBILIDADE_DO_GRUPO, GUIA.mobilidadeMax);
+  const passos = passosDe(GUIA.aquecerGeral.concat(mob));
+  const ap = seriesDeAproximacao(s);
+  if(ap) passos.push({id:'aproximacao', ex:ap.ex, txt:ap.txt, seg:0, lado:0});
+  return passos;
+}
+function montarVoltaACalma(s, completa){
+  const grupos = gruposPorPeso(s);
+  let ids = escolherPelosGrupos(grupos, ALONGAR_DO_GRUPO, GUIA.alongarMax);
+  if(!ids.length) ids = ['al_quadriceps', 'al_posterior'];
+  return passosDe(ids, completa ? 2 : 1);
+}
+/* minutos que o guia leva (as séries leves contam uns 2 minutos) */
+const minutosDoGuia = passos => Math.max(1, Math.round(passos.reduce((t, p) => t + (p.id === 'aproximacao' ? 120 : (+p.seg || 0)), 0) / 60));
+
+/* o que a pesquisa diz, escrito na tela */
+const POR_QUE_AQUECER = [
+  'Numa meta-análise, o aquecimento melhorou o desempenho em 79% dos critérios medidos (Fradkin et al., 2010).',
+  'Antes do treino o alongamento é em movimento. Na revisão mais citada, segurar um alongamento por 60 s ou mais reduziu o desempenho em uns 4,6%; abaixo de 60 s, em 1,1%; o alongamento dinâmico melhorou 1,3% (Behm et al., 2016).',
+  'As séries leves do primeiro exercício preparam o mesmo movimento que vem a seguir.',
+  'Uma revisão não encontrou estudo sobre aquecer os membros superiores para prevenir lesão (McCrary et al., 2015). Por isso o app não promete isso.'
+];
+const POR_QUE_VOLTAR = [
+  'É opcional. Voltar à calma não mostrou efeito na maior parte dos marcadores de recuperação, e não há sinal de que reduza lesões (Van Hooren e Peake, 2018). Serve para baixar o ritmo com calma.',
+  'Para ganhar flexibilidade, o ACSM indica segurar cada alongamento de 10 a 30 s, somando uns 60 s por alongamento, pelo menos 2 ou 3 vezes por semana (Garber et al., 2011). A versão completa faz isso; a curta fica na metade.'
+];
 
 /* =====================================================================
    AS VOZES
@@ -7144,7 +7347,7 @@ function terminarTreino(){
     t.ultimas[it.ex] = {reps:ult.reps, seg:ult.seg, carga:ult.carga, series:fe.length, q:agora};
   });
   const sess = {id:id(), ficha:s.fichaId, nome:s.nome, inicio:s.inicio, fim:agora, series:feitas, total:seriesTotal(s),
-    volume:Math.round(volume), recordes:recordes.length,
+    volume:Math.round(volume), recordes:recordes.length, aq:!!s.aqueceu, al:!!s.alongou,
     itens:s.itens.map(it => ({ex:it.ex, nome:it.nome, feitas:it.series.filter(x => x.feito).map(x => ({reps:x.reps, seg:x.seg, carga:x.carga}))}))
       .filter(x => x.feitas.length)};
   state.treinoSessao = null;
@@ -7241,6 +7444,7 @@ function treinoSaneado(t){
     id:String(s.id || id()).slice(0, 30), ficha:String(s.ficha || '').slice(0, 30), nome:String(s.nome || 'Treino').slice(0, 40),
     inicio:+s.inicio || +s.fim, fim:+s.fim, series:Math.max(0, Math.round(+s.series || 0)), total:Math.max(0, Math.round(+s.total || 0)),
     volume:Math.max(0, Math.round(+s.volume || 0)), recordes:Math.max(0, Math.round(+s.recordes || 0)),
+    aq:!!s.aq, al:!!s.al,
     itens:(Array.isArray(s.itens) ? s.itens : []).slice(0, TREINO.itensMax).map(it => ({ex:EX(it.ex) ? it.ex : '', nome:String(it.nome || '').slice(0, 50),
       feitas:(Array.isArray(it.feitas) ? it.feitas : []).slice(0, 10).map(x => ({reps:Math.max(0, +x.reps || 0), seg:Math.max(0, +x.seg || 0), carga:Math.max(0, +x.carga || 0)}))}))}));
   const regs = (o, f) => { const r = {}; if(o && typeof o === 'object') Object.keys(o).forEach(k => { if(EX(k) && o[k] && typeof o[k] === 'object') r[k] = f(o[k]); }); return r; };
@@ -7267,8 +7471,59 @@ function sessaoSaneada(s){
     inicio:+s.inicio || Date.now(), atual:Math.max(0, Math.min(itens.length - 1, Math.round(+s.atual || 0))),
     descansoAte:+s.descansoAte || 0, descansoTotal:+s.descansoTotal || 0, avisouDescanso:!!s.avisouDescanso,
     crono:s.crono && Number.isFinite(+s.crono.fim) ? {i:+s.crono.i || 0, j:+s.crono.j || 0, fim:+s.crono.fim} : null, itens,
-    totalPlano:Math.max(0, Math.round(+s.totalPlano || 0))};
+    totalPlano:Math.max(0, Math.round(+s.totalPlano || 0)),
+    guia:guiaSaneado(s.guia), aqueceu:!!s.aqueceu, alongou:!!s.alongou, aqPulado:!!s.aqPulado};
 }
+function guiaSaneado(g){
+  if(!g || typeof g !== 'object' || !Array.isArray(g.passos)) return null;
+  const passos = g.passos.slice(0, 40).map(p => {
+    const x = {id:String((p && p.id) || '').slice(0, 30), seg:Math.max(0, Math.min(600, Math.round(+p.seg || 0))), lado:[1, 2].includes(+p.lado) ? +p.lado : 0};
+    if(x.id === 'aproximacao'){ x.ex = EX(p.ex) ? p.ex : ''; x.txt = String(p.txt || '').slice(0, 240); x.seg = 0; }
+    return x;
+  }).filter(p => p.id === 'aproximacao' ? !!p.ex : !!MOV(p.id));
+  if(!passos.length) return null;
+  return {fase:g.fase === 'calma' ? 'calma' : 'aquecer', passos, i:Math.max(0, Math.min(passos.length - 1, Math.round(+g.i || 0))),
+    fim:Math.max(0, +g.fim || 0), resta:Math.max(0, +g.resta || 0), completa:!!g.completa};
+}
+
+/* =====================================================================
+   1.14.0 — O GUIA DE AQUECER E DE VOLTAR À CALMA
+   Um passo por vez, com cronômetro. O guia mora dentro do treino aberto
+   (sobrevive a fechar o app) e não conta série nem XP: o treino termina
+   igual, só que o histórico mostra que houve aquecimento e alongamento.
+   ===================================================================== */
+function comecarGuia(fase, completa){
+  const s = sessaoAtiva(); if(!s) return null;
+  const passos = fase === 'calma' ? montarVoltaACalma(s, completa) : montarAquecimento(s);
+  if(!passos.length) return null;
+  s.guia = {fase:fase === 'calma' ? 'calma' : 'aquecer', passos, i:0, fim:0, resta:0, completa:!!completa};
+  return s.guia;
+}
+function passoDoGuia(s){ s = s || sessaoAtiva(); const g = s && s.guia; return g ? g.passos[g.i] || null : null; }
+/* começa, pausa ou continua o cronômetro do passo */
+function alternarGuia(){
+  const s = sessaoAtiva(), g = s && s.guia, p = passoDoGuia(s);
+  if(!p || !p.seg) return null;
+  if(g.fim){ g.resta = Math.max(0, g.fim - Date.now()); g.fim = 0; return 'pausado'; }
+  g.fim = Date.now() + (g.resta > 0 ? g.resta : p.seg * 1000); g.resta = 0;
+  return 'rodando';
+}
+/* próximo passo: se o cronômetro estava rodando, o próximo já começa contando */
+function avancarGuia(){
+  const s = sessaoAtiva(), g = s && s.guia; if(!g) return null;
+  const rodava = !!g.fim;
+  g.i++; g.resta = 0; g.fim = 0;
+  if(g.i >= g.passos.length){ terminarGuia(true); return 'fim'; }
+  const p = g.passos[g.i];
+  if(rodava && p.seg) g.fim = Date.now() + p.seg * 1000;
+  return 'proximo';
+}
+function terminarGuia(completo){
+  const s = sessaoAtiva(), g = s && s.guia; if(!g) return;
+  if(completo){ if(g.fase === 'calma') s.alongou = true; else s.aqueceu = true; }
+  s.guia = null;
+}
+function pularAquecimento(){ const s = sessaoAtiva(); if(s){ s.aqPulado = true; s.guia = null; } }
 
 /* =====================================================================
    A DIÁRIA QUE SEGUE O TREINO
@@ -7426,7 +7681,7 @@ function falaFixa(vaga, gerar){
   return fixas[vaga];
 }
 
-function folha(html){ const s = $('sobreposicao'); s.innerHTML = html; s.classList.add('on'); }
+function folha(html){ const s = $('sobreposicao'); s.innerHTML = html; s.classList.add('on'); try{ animarFiguras(); }catch(e){} }
 function fecharFolha(){ const s = $('sobreposicao'); s.classList.remove('on'); s.innerHTML = ''; }
 
 function aplicarTema(){
@@ -8532,6 +8787,7 @@ function desenhar(){
   try{ document.querySelectorAll('#abas button').forEach(b => b.classList.toggle('on', b.dataset.aba === aba)); }catch(e){}
   pintarPontos();
   pintarBarra();
+  try{ animarFiguras(); }catch(e){}
   const bi = $('btInstalar');
   if(bi && promptInstalar) bi.hidden = false;
 }
@@ -9594,6 +9850,89 @@ function svgQuadro(quadro, vb){
 }
 
 /* =====================================================================
+   1.14.0 — A FIGURA QUE SE MEXE
+   A figura animada passa de um quadro para o outro e volta, com a legenda
+   acompanhando a pose. Os números da pose (quadril, tronco, cabeça, mãos,
+   pés, aparelhos) são interpolados; o que não é número (para onde dobra o
+   joelho, o que está trabalhando) vem do quadro mais perto. Movimento em
+   roda (círculos, polichinelo) segue em frente em vez de ir e voltar.
+   Um laço só desenha todas as figuras da tela e para sozinho quando elas
+   somem. Com "menos movimento" ligado no celular, fica o quadro parado e a
+   sequência numerada de sempre.
+   ===================================================================== */
+const ANIM = {mover:950, parar:450, fps:24};
+const ANIM_T0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+const NAO_MISTURA = {};
+let animLaco = 0, animUltimo = 0;
+function menosMovimento(){
+  try{ return !!(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; }
+}
+const suave = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+function misturar(a, b, f){
+  if(typeof a === 'number' && typeof b === 'number') return a + (b - a) * f;
+  if(Array.isArray(a) && Array.isArray(b)){
+    if(a.length !== b.length) return NAO_MISTURA;
+    const r = [];
+    for(let i = 0; i < a.length; i++){ const v = misturar(a[i], b[i], f); if(v === NAO_MISTURA) return NAO_MISTURA; r.push(v); }
+    return r;
+  }
+  return a === b ? a : NAO_MISTURA;
+}
+const ANIM_SEM_MISTURA = new Set(['r', 'foco', 'bm', 'bp', 'vista', 'semChao']);
+function poseEntre(a, b, f){
+  const out = {}, perto = f < .5 ? a : b;
+  new Set(Object.keys(a).concat(Object.keys(b))).forEach(k => {
+    if(ANIM_SEM_MISTURA.has(k)){ if(perto[k] !== undefined) out[k] = perto[k]; return; }
+    let x = a[k], y = b[k];
+    if(k === 't' || k === 'c'){ x = x || 0; y = y || 0; }
+    if(x === undefined || y === undefined){ if(perto[k] !== undefined) out[k] = perto[k]; return; }
+    const v = misturar(x, y, f);
+    out[k] = v === NAO_MISTURA ? perto[k] : v;
+  });
+  return out;
+}
+/* a pose num instante: para cada quadro, uma pausa e depois o caminho até o próximo */
+function quadroNoTempo(fig, ms){
+  const q = fig.q || [], n = q.length;
+  if(n < 2) return {pose:q[0], i:0};
+  const seq = fig.ciclo ? q.map((x, i) => i) : q.map((x, i) => i).concat(q.slice(1, -1).map((x, i) => n - 2 - i));
+  const dur = ANIM.mover + ANIM.parar, total = seq.length * dur;
+  const t = ((ms % total) + total) % total, k = Math.floor(t / dur), dentro = t - k * dur;
+  const a = seq[k], b = seq[(k + 1) % seq.length];
+  const f = dentro < ANIM.parar ? 0 : suave((dentro - ANIM.parar) / ANIM.mover);
+  return {pose:f === 0 ? q[a] : poseEntre(q[a], q[b], f), i:f < .5 ? a : b};
+}
+function htmlAnim(fig){
+  const q0 = fig.q[0];
+  return `<figure class="ex-anim" data-anim="${esc(fig.id)}"><div class="ex-anim-fig">${svgQuadro(q0, fig.vb)}</div>
+    <figcaption>${esc(q0.r || '')}</figcaption></figure>`;
+}
+/* a figura: animada, ou a sequência numerada para quem pediu menos movimento */
+const figuraHtml = (fig, compacto) => fig.q.length > 1 && !menosMovimento() ? htmlAnim(fig) : quadrosHtml(fig, compacto);
+function animarFiguras(){
+  if(animLaco || typeof requestAnimationFrame !== 'function' || menosMovimento()) return;
+  const passo = agora => {
+    let els = [];
+    try{ els = document.querySelectorAll('.ex-anim[data-anim]'); }catch(e){}
+    if(!els.length){ animLaco = 0; return; }
+    if(agora - animUltimo >= 1000 / ANIM.fps){
+      animUltimo = agora;
+      els.forEach(el => {
+        const fig = figuraPorId(el.dataset.anim);
+        if(!fig || !fig.q || fig.q.length < 2) return;
+        const {pose, i} = quadroNoTempo(fig, agora - ANIM_T0);
+        const caixa = el.firstElementChild;
+        if(caixa) caixa.innerHTML = svgQuadro(pose, fig.vb);
+        const cap = el.querySelector('figcaption'), r = fig.q[i].r || '';
+        if(cap && cap.textContent !== r) cap.textContent = r;
+      });
+    }
+    animLaco = requestAnimationFrame(passo);
+  };
+  animLaco = requestAnimationFrame(passo);
+}
+
+/* =====================================================================
    A ABA TREINO
    Início (a semana, as fichas, os exercícios e o histórico), o montador de
    ficha, a biblioteca com o passo a passo desenhado e a tela de treinar,
@@ -9680,7 +10019,8 @@ function vTreinoInicio(){
     ${t.sessoes.length ? t.sessoes.slice(0, 8).map(s => `<div class="item item-toque" data-ac="tr-hist" data-id="${esc(s.id)}"><div class="corpo"><strong>${esc(s.nome)}</strong>
       <div class="sub"><span>${esc(quandoFoi(s.fim))}</span><span>${esc(duracaoTreino(s.fim - s.inicio))}</span>
         <span>${s.series} ${s.series === 1 ? 'série' : 'séries'}</span>${s.volume ? `<span>${kg(s.volume)} kg levantados</span>` : ''}
-        ${s.recordes ? `<span class="cor-ok">${s.recordes} ${s.recordes === 1 ? 'recorde' : 'recordes'}</span>` : ''}</div></div>
+        ${s.recordes ? `<span class="cor-ok">${s.recordes} ${s.recordes === 1 ? 'recorde' : 'recordes'}</span>` : ''}
+        ${s.aq ? '<span>aqueceu</span>' : ''}${s.al ? '<span>alongou</span>' : ''}</div></div>
       <span class="item-seta" aria-hidden="true">›</span></div>`).join('')
       : `<div class="vazio">Os treinos feitos aparecem aqui, com o tempo,<br>as séries e o peso levantado.</div>`}
   </div>
@@ -9798,6 +10138,7 @@ function verExercicio(exId){
   folha(`<div class="folha ex-folha">
     <h3>${esc(e.n)}</h3>
     <div class="sub"><span class="tag">${esc(TIPOS_TREINO[e.tipo])}</span>${gruposTxt(e.g)}</div>
+    ${e.q.length > 1 && !menosMovimento() ? htmlAnim(e) : ''}
     ${quadrosHtml(e)}
     ${blocoInfoExercicio(e)}
     <div class="lbl mt12">passo a passo</div>
@@ -9931,11 +10272,14 @@ function vSessaoTreino(){
   const feitas = seriesFeitas(s), total = seriesTotal(s), desc = s.descansoAte > Date.now();
   const t = treinoDados(), ult = e ? t.ultimas[e.id] : null, rec = e ? t.recordes[e.id] : null;
   travarTelaTreino();
-  return `
+  const topo = `
   <div class="tr-sessao-topo">
     <div class="corpo"><div class="lbl">treinando</div><strong>${esc(s.nome)}</strong></div>
     <div class="tr-relogio" id="trTempo">${relogio(Date.now() - s.inicio)}</div>
-  </div>
+  </div>`;
+  if(s.guia && passoDoGuia(s)) return topo + blocoGuia(s);
+  return topo + `
+  ${!feitas && !s.aqueceu && !s.aqPulado ? cartaoAquecer(s) : ''}
   ${Date.now() - s.inicio > 6 * 3600000 ? `<div class="nota sem-topo cor-ouro">Este treino está aberto há ${esc(duracaoTreino(Date.now() - s.inicio))}. Termine para registrar o que foi feito, ou descarte.</div>` : ''}
   ${(() => { const d = diariaNoTreino(s); return d ? `<div class="nota sem-topo tr-diaria">${d.feitas >= d.precisa
       ? 'Séries suficientes para a diária: é só terminar o treino.'
@@ -9953,7 +10297,7 @@ function vSessaoTreino(){
   <div class="painel tr-atual">
     <div class="lbl">exercício ${i + 1} de ${s.itens.length}</div>
     <h3 class="tr-nome">${esc(nomeDoExercicio(it))}</h3>
-    ${e ? quadrosHtml(e, true) + `<div class="botoes mt8"><button class="btn mini fantasma" data-ac="tr-ver" data-ex="${e.id}">Como fazer</button>
+    ${e ? figuraHtml(e, true) + `<div class="botoes mt8"><button class="btn mini fantasma" data-ac="tr-ver" data-ex="${e.id}">Como fazer</button>
       ${infoDe(e) ? `<button class="btn mini fantasma" data-ac="tr-trocar" data-i="${i}">Trocar</button>` : ''}</div>` : ''}
     ${it.obs ? `<div class="nota">${esc(it.obs)}</div>` : ''}
     <div class="tr-series">${it.series.map((se, j) => linhaSerie(s, it, i, se, j)).join('')}</div>
@@ -9971,8 +10315,71 @@ function vSessaoTreino(){
     <button class="btn" data-ac="tr-ir" data-k="${i - 1}" ${i === 0 ? 'disabled' : ''}>Anterior</button>
     <button class="btn" data-ac="tr-ir" data-k="${i + 1}" ${i === s.itens.length - 1 ? 'disabled' : ''}>Próximo</button>
   </div>
+  ${feitas && !s.alongou ? cartaoVoltarACalma(s) : ''}
   <button class="btn solid mt12" data-ac="tr-terminar">Terminar treino · ${feitas} de ${total} séries</button>
   <button class="btn fantasma mt8" data-ac="tr-descartar">Descartar</button>`;
+}
+/* ---------- 1.14.0: aquecer e voltar à calma ---------- */
+const capitalizar = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+const nomeDoPassoGuia = p => !p ? '' : p.id === 'aproximacao' ? 'Séries leves do primeiro exercício'
+  : (MOV(p.id) ? MOV(p.id).n : '') + (p.lado === 1 ? ', lado direito' : p.lado === 2 ? ', lado esquerdo' : '');
+function resumoDoGuia(passos){
+  const nomes = [];
+  passos.forEach(p => { const n = p.id === 'aproximacao' ? 'séries leves do primeiro exercício' : (MOV(p.id) || {}).n;
+    if(n && !nomes.includes(n.toLowerCase())) nomes.push(n.toLowerCase()); });
+  return capitalizar(nomes.join(', ')) + '.';
+}
+function cartaoAquecer(s){
+  const passos = montarAquecimento(s);
+  if(!passos.length) return '';
+  return `<div class="painel tr-cartao-guia">
+    <div class="lbl">antes de começar</div>
+    <strong>Aquecimento · uns ${minutosDoGuia(passos)} min</strong>
+    <div class="texto">${esc(resumoDoGuia(passos))}</div>
+    <div class="linha2 mt8"><button class="btn solid" data-ac="tr-aquecer">Aquecer</button>
+      <button class="btn" data-ac="tr-aquecer-pular">Pular</button></div>
+    <details class="ex-det"><summary>Por que aquecer assim</summary>
+      <ul class="ex-erros">${POR_QUE_AQUECER.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+  </div>`;
+}
+function cartaoVoltarACalma(s){
+  const curta = montarVoltaACalma(s, false), completa = montarVoltaACalma(s, true);
+  return `<div class="painel tr-cartao-guia mt12">
+    <div class="lbl">opcional</div>
+    <strong>Volta à calma</strong>
+    <div class="texto">${esc(resumoDoGuia(curta))}</div>
+    <div class="linha2 mt8"><button class="btn" data-ac="tr-calma" data-c="0">Curta · ${minutosDoGuia(curta)} min</button>
+      <button class="btn" data-ac="tr-calma" data-c="1">Completa · ${minutosDoGuia(completa)} min</button></div>
+    <details class="ex-det"><summary>Por que é opcional</summary>
+      <ul class="ex-erros">${POR_QUE_VOLTAR.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+  </div>`;
+}
+function blocoGuia(s){
+  const g = s.guia, p = g.passos[g.i], calma = g.fase === 'calma', aprox = p.id === 'aproximacao';
+  const m = aprox ? null : MOV(p.id), fig = aprox ? EX(p.ex) : m;
+  const resta = g.fim ? Math.max(0, g.fim - Date.now()) : (g.resta || p.seg * 1000);
+  const ultimo = g.i === g.passos.length - 1;
+  return `<div class="painel tr-guia">
+    <div class="lbl">${calma ? 'volta à calma' : 'aquecimento'} · ${g.i + 1} de ${g.passos.length}</div>
+    <h3 class="tr-nome">${esc(aprox ? 'Séries leves do primeiro exercício' : m.n)}</h3>
+    <div class="sub">${p.lado ? `<span class="cor-ouro">${p.lado === 1 ? 'lado direito' : 'lado esquerdo'}</span>` : ''}${m ? `<span>${esc(m.alvo)}</span>` : ''}</div>
+    ${fig ? figuraHtml(fig, true) : ''}
+    ${aprox ? `<div class="texto mt8">${esc(p.txt)}</div>` : `<ol class="passos">${m.passos.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}
+    ${p.seg ? `<div class="tr-guia-tempo" id="trGuiaTempo">${relogio(resta)}</div>` : ''}
+    <div class="linha2 mt8">
+      ${p.seg ? `<button class="btn solid" data-ac="tr-guia-play">${g.fim ? 'Pausar' : g.resta ? 'Continuar' : 'Começar'}</button>
+        <button class="btn" data-ac="tr-guia-prox">${ultimo ? 'Concluir' : 'Próximo'}</button>`
+        : `<button class="btn solid" data-ac="tr-guia-prox">${ultimo ? 'Feito, concluir' : 'Feito'}</button>
+        <button class="btn" data-ac="tr-guia-prox">Pular</button>`}
+    </div>
+    <div class="tr-guia-pontos" aria-hidden="true">${g.passos.map((x, k) => `<i class="${k < g.i ? 'ok' : k === g.i ? 'on' : ''}"></i>`).join('')}</div>
+    <button class="btn fantasma mt8" data-ac="tr-guia-sair">${calma ? 'Sair da volta à calma' : 'Sair do aquecimento'}</button>
+  </div>`;
+}
+function sinalDoGuia(texto){
+  try{ if(navigator.vibrate) navigator.vibrate([120]); }catch(e){}
+  try{ if(treinoDados().som !== false) tocar(true); }catch(e){}
+  try{ if(document.hidden) avisoDoCelular('Treino', texto); else toast(texto, 'bom'); }catch(e){}
 }
 function linhaSerie(s, it, i, se, j){
   const cr = s.crono && s.crono.i === i && s.crono.j === j;
@@ -10097,6 +10504,15 @@ function treinoTique(){
   const s = sessaoAtiva(); if(!s) return;
   const vis = aba === 'treino' && !document.hidden;
   if(vis){ const el = $('trTempo'); if(el) el.textContent = relogio(Date.now() - s.inicio); }
+  if(s.guia && s.guia.fim){
+    const rest = s.guia.fim - Date.now();
+    if(rest <= 0){
+      const calma = s.guia.fase === 'calma', r = avancarGuia();
+      salvar();
+      sinalDoGuia(r === 'fim' ? (calma ? 'Volta à calma concluída' : 'Aquecimento concluído. Bom treino') : `Agora: ${nomeDoPassoGuia(passoDoGuia(s))}`);
+      if(vis) redesenharTreino();
+    } else if(vis){ const el = $('trGuiaTempo'); if(el) el.textContent = relogio(rest); }
+  }
   pintarPilulaTreino(s);
   if(s.descansoAte){
     const rest = s.descansoAte - Date.now();
@@ -10351,6 +10767,18 @@ const ACOES_TREINO = {
     ACOES_TREINO['tr-terminar-sim']();
   },
   'tr-mudancas-hoje'(){ treinoTela.mudancas = null; ACOES_TREINO['tr-terminar-sim'](); },
+  /* aquecer e voltar à calma */
+  'tr-aquecer'(){ if(comecarGuia('aquecer')){ salvar(); desenhar(); try{ window.scrollTo(0, 0); }catch(e){} } },
+  'tr-aquecer-pular'(){ pularAquecimento(); salvar(); desenhar(); },
+  'tr-calma'(e, el){ if(comecarGuia('calma', el.dataset.c === '1')){ salvar(); desenhar(); try{ window.scrollTo(0, 0); }catch(e){} } },
+  'tr-guia-play'(){ alternarGuia(); salvar(); desenhar(); },
+  'tr-guia-prox'(){
+    const s = sessaoAtiva(), calma = s && s.guia && s.guia.fase === 'calma';
+    const r = avancarGuia(); salvar();
+    if(r === 'fim') toast(calma ? 'Volta à calma concluída' : 'Aquecimento concluído. Bom treino', 'bom');
+    desenhar();
+  },
+  'tr-guia-sair'(){ terminarGuia(false); salvar(); desenhar(); },
   /* mexer no treino aberto */
   'tr-num'(e, el){
     const [i, j, k] = String(el.dataset.trp || '').split(':');
