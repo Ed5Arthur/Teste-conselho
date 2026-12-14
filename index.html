@@ -1663,7 +1663,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.11.0';
+const VERSAO = '1.11.1';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -2145,6 +2145,9 @@ const FALAS = {
     + `A partir de amanhã, cada dia parado custa ${PARADA.xp} XP.」`,
   roubado: (nome, titulo, v, g, u, m) => `「${nome} está ${g} ${u === 'ep' ? (g === 1 ? 'episódio' : 'episódios') : (g === 1 ? 'capítulo' : 'capítulos')} à frente em "${titulo}" e levou ${m === 'moeda' ? `${v} moedas` : `${v} XP`} de você.\n\n`
     + `Quem lê junto não espera sentado. Alcance, e o roubo para.」`,
+  paradaDevolvida: (xp, mo, n) => `「O Conselho errou a conta.\n\nObra que você acompanha sozinho não devia ser cobrada por ficar parada: `
+    + `a regra é só para indicação e leitura junto. ${n === 1 ? 'A cobrança errada voltou' : `As ${n} cobranças erradas voltaram`}: `
+    + `+${xp} XP${mo ? ` e +${mo} moedas` : ''}.」`,
   /* a troca: quem ficou 10 à frente para, quem ficou atrás é cobrado */
   trocaTravou: (nome, t) => `「A troca com ${nome} travou.\n\n`
     + `Você está no ${rotuloOnde(t.eu.tipo, t.eu.n)} de "${t.eu.titulo}", e ${naObra(nome, t.ele.tipo, t.ele.n, t.ele.titulo)}: `
@@ -4232,6 +4235,8 @@ function sanear(){
   if(!(+state.paradaDesde > 0)) state.paradaDesde = Date.now();
   state.trocas = trocasSaneadas(state.trocas);
   if(!(+state.trocaDesde > 0)) state.trocaDesde = Date.now();
+  /* 1.11.1: devolve, uma vez, o que foi cobrado por engano de obra acompanhada sozinha */
+  try{ devolverCobrancasSozinhas(); }catch(e){}
   state.canal = canalSaneado(state.canal);
   state.subConselho = state.subConselho === 'canal' ? 'canal' : 'mesa';
   state.registro = state.registro.filter(r => objeto(r) && r.t).slice(0, 220);
@@ -5248,27 +5253,31 @@ function lendoSaneado(lista){
 
 /* =====================================================================
    OBRA PARADA
-   Quem acompanha uma obra e passa uma semana sem marcar onde parou começa a
-   pagar por isso: a partir do 8º dia, cada dia parado custa XP. Vale para a
-   lista Acompanhando e para a indicação aceita. Quem está em dia com uma obra
-   que ainda sai (esperando capítulo ou episódio novo) diz isso, e o relógio
-   para — os outros três veem o "em dia".
+   Quem passa uma semana sem marcar onde parou numa obra que tem gente junto
+   começa a pagar por isso: a partir do 8º dia, cada dia parado custa XP. Vale
+   para a indicação recebida e aceita e para a obra lida junto com alguém. O que
+   a pessoa acompanha sozinha, por conta própria, não é cobrado (1.11.1: até a
+   1.11.0 era, por engano, e o que o registro mostra dessas cobranças volta).
+   Quem está em dia com uma obra que ainda sai (esperando capítulo ou episódio
+   novo) diz isso, e o relógio para — os outros três veem o "em dia".
    ===================================================================== */
 const PARADA = {dias:7, xp:20, tetoDia:60, diasMax:7};
 const DIA_MS = 86400000;
 /* a última vez que a pessoa mexeu na obra; nunca antes da chegada da regra */
 function ultimaMexida(o){
-  return Math.max(+o.ondeEm || 0, +o.criado || 0, +o.aceitaEm || 0, +o.emDiaEm || 0, +o.trocaEm || 0, +state.paradaDesde || 0);
+  return Math.max(+o.ondeEm || 0, +o.criado || 0, +o.aceitaEm || 0, +o.emDiaEm || 0, +o.trocaEm || 0,
+    +(o.junto && o.junto.q) || 0, +state.paradaDesde || 0);     // virar leitura junto também conta
 }
 /* tudo o que conta para a regra: o que tem capítulo ou episódio e não está em dia */
+/* a obra entra na regra? indicação recebida e aceita (menos a travada pela troca:
+   esperar o amigo não é largar a obra) e obra lida junto com alguém. Sozinha, não. */
+function entraNaRegraDaParada(o){
+  if(!o || !unidadeDe(o.tipo)) return false;
+  if(ehPessoal(o)) return lidaJunto(o);
+  return o.para === state.quem && o.de !== state.quem && o.status === 'aceita' && !trocaSegura(o);
+}
 function obrasCobraveis(){
-  const r = [];
-  (state.lendo || []).forEach(o => { if(unidadeDe(o.tipo) && !o.emDia) r.push(o); });
-  (state.obras || []).forEach(o => {
-    if(o.para === state.quem && o.de !== state.quem && o.status === 'aceita' && unidadeDe(o.tipo) && !o.emDia
-       && !trocaSegura(o)) r.push(o);         // travada na troca: esperar o amigo não é largar a obra
-  });
-  return r;
+  return (state.lendo || []).concat(state.obras || []).filter(o => !o.emDia && entraNaRegraDaParada(o));
 }
 /* dias inteiros sem mexer, contados até a data d ('AAAA-MM-DD') */
 function diasSemMexer(o, d){ return Math.max(0, diasEntre(dataDe(ultimaMexida(o)), d || hoje())); }
@@ -5304,10 +5313,52 @@ function avisarObrasQuaseParadas(){
 function situacaoParada(o){
   if(!unidadeDe(o.tipo)) return null;
   if(o.emDia) return {cls:'em-dia', txt:'em dia · esperando lançamento'};
+  if(!entraNaRegraDaParada(o)) return null;     // sozinha (ou travada na troca): sem relógio
   const d = diasSemMexer(o);
   if(d > PARADA.dias) return {cls:'parada', txt:`parada há ${d} dias · ${PARADA.xp} XP por dia`};
   if(d >= 4) return {cls:'quase', txt:`${d} dias sem marcar · para no ${PARADA.dias + 1}º dia`};
   return null;
+}
+/* 1.11.1: até a 1.11.0, a obra acompanhada sozinha também era cobrada. Uma vez só, devolve
+   o que o registro mostra dessas cobranças: de cada uma, a parte que veio de obra sozinha
+   (uma cobrança de três obras, uma delas sozinha, devolve um terço). Título que não existe
+   mais nem como indicação nem como leitura junto conta como obra sozinha. */
+function devolverCobrancasSozinhas(){
+  if(+state.paradaV >= 2) return null;
+  state.paradaV = 2;
+  if(!state.quem || !Array.isArray(state.registro)) return null;
+  const PRE = 'Obra parada há mais de uma semana: ';
+  const daRegra = new Set();
+  (state.obras || []).forEach(o => { if(o.para === state.quem && o.de !== state.quem && o.titulo) daRegra.add(o.titulo); });
+  (state.lendo || []).forEach(o => { try{ if(lidaJunto(o)) daRegra.add(o.titulo); }catch(e){} });
+  /* separa os títulos sem quebrar os que têm vírgula no nome */
+  const conhecidos = [...new Set((state.obras || []).concat(state.lendo || []).map(o => o && o.titulo).filter(Boolean))]
+    .sort((a, b) => b.length - a.length);
+  const separar = s => {
+    const achados = []; let resto = s;
+    conhecidos.forEach(t => { if(resto.includes(t)){ achados.push(t); resto = resto.split(t).join('\u0000'); } });
+    resto.split(/\u0000|, /).map(x => x.trim()).filter(x => x && x !== ',').forEach(x => achados.push(x));
+    return achados;
+  };
+  let xp = 0, mo = 0, n = 0;
+  state.registro.forEach(x => {
+    if(!x || typeof x.t !== 'string' || !x.t.startsWith(PRE)) return;
+    const m = x.t.slice(PRE.length).match(/^(.*) · −(\d+) XP(?: · −(\d+) moedas?)?$/);
+    if(!m) return;
+    const titulos = separar(m[1]);
+    const sozinhas = titulos.filter(t => !daRegra.has(t)).length;
+    if(!titulos.length || !sozinhas) return;
+    xp += Math.round(+m[2] * sozinhas / titulos.length);
+    mo += Math.round((+m[3] || 0) * sozinhas / titulos.length);
+    n++;
+  });
+  if(!(xp > 0) && !(mo > 0)) return null;
+  state.xp = (+state.xp || 0) + xp; state.xpTotal = (+state.xpTotal || 0) + xp;
+  state.moedas = (+state.moedas || 0) + mo; state.moedasTotal = (+state.moedasTotal || 0) + mo;
+  anotar(`Devolvido: ${n} ${n === 1 ? 'cobrança' : 'cobranças'} de obra parada que vieram de obra acompanhada sozinha`
+    + ` · +${xp} XP${mo ? ` · +${mo} moeda${mo === 1 ? '' : 's'}` : ''}`, 'bom');
+  try{ avisar('Obras', FALAS.paradaDevolvida(xp, mo, n), false, {titulo:'Devolvido'}); }catch(e){}
+  return {xp, mo, n};
 }
 function marcarEmDia(oid, sim){
   const o = acharObra(oid); if(!possoMarcar(o)) return false;
@@ -5368,6 +5419,11 @@ function membrosDe(o){
   todos.add(state.quem);
   Object.keys(PESSOAS).forEach(k => { const e = k !== state.quem && entradaDe(k, jid); if(e) e.m.forEach(x => todos.add(x)); });
   return [...todos].filter(k => PESSOAS[k]).slice(0, JUNTO.membrosMax);
+}
+/* lida junto de verdade: mais alguém aceitou (e ainda lê, ou já terminou) */
+function lidaJunto(o){
+  if(!o || !o.junto || !o.junto.j) return false;
+  return membrosDe(o).some(k => k !== state.quem && ['junto', 'terminou'].includes(situacaoNoJunto(o, k)));
 }
 /* 'eu' | 'junto' (aceitou e publica) | 'terminou' | 'fora' (recusou ou saiu) | 'convidado' */
 function situacaoNoJunto(o, k){
@@ -7214,9 +7270,9 @@ function vObras(){
       Recusar não tira nada — justificar é parte do jogo.
     </div>
     <div class="nota">
-      <b>Obra parada:</b> uma semana sem marcar onde parou e, a partir do 8º dia, cada dia parado custa
-      <b>${PARADA.xp} XP</b> (no máximo ${PARADA.tetoDia} por dia). Quem está em dia com uma obra que ainda sai
-      marca "em dia" e o relógio para.
+      <b>Obra parada:</b> vale para a indicação que você aceitou e para a obra lida junto. Uma semana sem marcar
+      onde parou e, a partir do 8º dia, cada dia parado custa <b>${PARADA.xp} XP</b> (no máximo ${PARADA.tetoDia} por dia).
+      O que você acompanha sozinho não é cobrado. Quem está em dia com uma obra que ainda sai marca "em dia" e o relógio para.
     </div>
     <div class="nota">
       <b>Troca travada:</b> a obra que você indicou e a que te indicaram andam juntas. Quem fica
@@ -8209,8 +8265,9 @@ function formOnde(oid){
     ${ehPessoal(o) ? `<button class="btn ruim mt8" data-ac="lendo-largar" data-id="${esc(o.id)}">Parar de acompanhar</button>` : ''}
     <button class="btn fantasma mt8" data-ac="fechar">Voltar</button>
     <div class="nota">Os outros três veem esse número. Diminuir corrige sem avisar ninguém.
-      Uma semana sem marcar e a obra para: a partir do ${PARADA.dias + 1}º dia, cada dia parado custa ${PARADA.xp} XP.
-      Em dia, o relógio para.</div>
+      ${ehPessoal(o) && !lidaJunto(o) ? 'Obra que você acompanha sozinho não é cobrada por ficar parada.'
+        : `Uma semana sem marcar e a obra para: a partir do ${PARADA.dias + 1}º dia, cada dia parado custa ${PARADA.xp} XP.
+      Em dia, o relógio para.`}</div>
     ${notaTrocaNoForm(o)}
   </div>`);
 }
