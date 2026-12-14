@@ -1378,6 +1378,36 @@ body[data-tema="zaun"] .canal-evento{font-family:var(--mono);font-size:11.5px}
 .troca-alerta b{color:var(--ouro)}
 .canal-evento.troca-evento{border-color:color-mix(in srgb,var(--ouro) 60%,transparent)}
 
+/* ---------- 1.12.0: convocar o conselho ---------- */
+.convocar-bt{margin-top:8px}
+.convocacao{align-self:stretch;margin:14px 0 6px;padding:11px 13px;border-radius:var(--raio);
+  border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.convocacao-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--gelo)}
+.convocacao-cab b{color:var(--c)}
+.convocacao-motivo{font-size:16px;line-height:1.45;margin-top:4px;font-weight:600;overflow-wrap:anywhere}
+.convocacao-pe{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.5}
+.canal-evento.presenca-evento{border-style:solid}
+body[data-tema="leitor"] .convocacao-motivo{font-family:var(--serifa)}
+body[data-tema="zaun"] .convocacao-cab,body[data-tema="zaun"] .convocacao-pe{font-family:var(--mono)}
+
+/* ---------- 1.12.0: Acompanhando compacto e busca ---------- */
+#obrasLista > [hidden]{display:none !important}
+.obras-alertas{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.obras-alerta{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;cursor:pointer;
+  padding:8px 11px;border-radius:var(--raio-p);border:1px solid var(--linha);background:transparent;color:var(--gelo);font:inherit}
+.obras-alerta b{font-size:13.5px}
+.obras-alerta span{font-size:12px;color:var(--mute)}
+.obras-alerta.quase{border-color:color-mix(in srgb,var(--ouro) 55%,transparent)}
+.obras-alerta.quase span{color:var(--ouro)}
+.obras-alerta.parada,.obras-alerta.risco{border-color:color-mix(in srgb,var(--ruim) 55%,transparent)}
+.obras-alerta.parada span,.obras-alerta.risco span{color:var(--ruim)}
+.obras-alerta.roubo{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.obras-alerta.roubo span{color:var(--ok)}
+.busca-obras{margin:2px 0 4px}
+.obras-nada{padding-top:14px}
+.obra-destaque{outline:2px solid var(--ouro);outline-offset:3px;border-radius:var(--raio-p);transition:outline-color .6s}
+@media (prefers-reduced-motion:reduce){.obra-destaque{transition:none}}
+
 /* =====================================================================
    TREINO — as figuras e a aba
    ===================================================================== */
@@ -1485,7 +1515,7 @@ body[data-tema="zaun"] .canal-evento{font-family:var(--mono);font-size:11.5px}
 .tr-descanso b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ok)}
 .tr-atual .tr-nome{font-size:18px;margin:3px 0 0;line-height:1.3}
 .tr-series{margin-top:12px;display:flex;flex-direction:column;gap:7px}
-.tr-serie{display:grid;grid-template-columns:22px minmax(0,1fr) 12px minmax(0,1fr) 50px;align-items:center;gap:7px}
+.tr-serie{display:grid;grid-template-columns:20px minmax(0,1.55fr) 10px minmax(0,1fr) 46px;align-items:center;gap:6px}
 .tr-sn{font-size:13px;font-weight:700;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
 .tr-campo{position:relative;display:block;min-width:0}
 .tr-campo input{padding:11px 36px 11px 10px;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -1512,6 +1542,38 @@ body[data-tema="espada"] .tr-passo{transform:skewX(-10deg)}
 .folha .lbl + .modelo-tr{margin-top:6px}
 /* no papel pautado do leitor, quadro e botão de modelo ficam em folha lisa */
 body[data-tema="leitor"] .ex-quadro,body[data-tema="leitor"] .modelo-tr,body[data-tema="leitor"] .tr-mini{background:var(--papel)}
+
+/* ---------- 1.13.0: mexer no treino aberto ---------- */
+.tr-mmg{display:flex;align-items:center;gap:4px;min-width:0}
+.tr-mmg .tr-campo{flex:1}
+.tr-mmg .tr-campo input{padding:11px 30px 11px 6px;text-align:center}
+.tr-mmg .tr-campo span{right:7px}
+.tr-mm{flex:none;width:30px;height:46px;border-radius:var(--raio-p);border:1px solid var(--contorno);background:transparent;
+  color:var(--gelo);font-size:19px;font-weight:600;line-height:1;cursor:pointer;padding:0}
+.tr-mm:active{transform:scale(.96)}
+.tr-mm:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.tr-ajustes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.tr-desc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.tr-desc .tr-mm{width:34px;height:34px;font-size:17px}
+.tr-desc b{min-width:48px;text-align:center;color:var(--gelo);font-size:14px;font-variant-numeric:tabular-nums}
+/* ---------- 1.13.0: o que o exercício faz ---------- */
+.ex-info{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.ex-musc{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline;font-size:13px;line-height:1.45}
+.ex-musc .lbl{font-size:10px}
+.ex-obj{font-size:13.5px;line-height:1.5;margin-top:2px}
+.ex-det{margin-top:10px;border:1px solid var(--linha);border-radius:var(--raio-p);padding:0 12px}
+.ex-det summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:600;list-style-position:inside}
+.ex-det[open] summary{border-bottom:1px solid var(--linha);margin-bottom:8px}
+.ex-erros{margin:0 0 10px;padding-left:18px;font-size:13px;line-height:1.5}
+.ex-ev{padding-bottom:10px;font-size:13px;line-height:1.55}
+.ex-ev p{margin:6px 0 4px}
+.ex-vars{display:flex;flex-direction:column;gap:6px;padding-bottom:10px}
+.ex-var{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;cursor:pointer;
+  padding:9px 11px;border-radius:var(--raio-p);border:1px solid var(--linha);background:transparent;color:var(--gelo);font:inherit}
+.ex-var-n{font-size:13.5px;font-weight:600}
+.ex-var-o{font-size:12px;color:var(--mute);line-height:1.45}
+.ex-var:focus-visible,.ex-det summary:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.mudancas{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 
 /* quem pediu menos movimento no celular não ganha página virando nem tela quicando */
 @media (prefers-reduced-motion:reduce){
@@ -1663,7 +1725,7 @@ var guardaDoBoot = setTimeout(function(){
 </script>
 <script>
 'use strict';
-const VERSAO = '1.11.1';
+const VERSAO = '1.13.0';
 const CHAVE  = 'conselho:v1';
 
 /* =====================================================================
@@ -2198,7 +2260,7 @@ const BANCO_RETO = ['banco', 36, 116, 80];
 const EXERCICIOS = [
   /* ----------------------------- CALISTENIA ----------------------------- */
   {id:'flexao', n:'Flexão de braço', tipo:'calistenia', g:['peito','triceps','ombros'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Mãos no chão um pouco mais abertas que os ombros, corpo reto da cabeça aos calcanhares.',
            'Desça até o peito quase encostar no chão, cotovelos a uns 45° do corpo.',
            'Empurre o chão e volte até estender os braços.'],
@@ -2206,7 +2268,7 @@ const EXERCICIOS = [
    q:[{r:'Braços estendidos', q:[84,81], t:67, c:12, m:[[112,101]], p:[[40,100]], d:[[36,104]], foco:['braco','tronco']},
       {r:'Peito perto do chão', q:[87,91], t:80, c:12, m:[[110,101]], p:[[40,100]], d:[[36,104]], bm:['tras'], foco:['braco','tronco']}]},
   {id:'flexao_inclinada', n:'Flexão inclinada', tipo:'calistenia', g:['peito','triceps'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Mãos na borda de um banco ou degrau, corpo reto e pés no chão.',
            'Desça o peito até perto da borda.',
            'Empurre de volta até estender os braços.'],
@@ -2214,7 +2276,7 @@ const EXERCICIOS = [
    q:[{r:'Braços estendidos', q:[72,69], t:49, c:10, m:[[110,77]], p:[[36,100]], d:[[32,104]], props:[['banco',100,140,80]], foco:['braco','tronco']},
       {r:'Peito perto do banco', q:[80,80], t:66, c:10, m:[[110,77]], p:[[36,100]], d:[[32,104]], bm:['tras'], props:[['banco',100,140,80]], foco:['braco','tronco']}]},
   {id:'pike', n:'Flexão pike', tipo:'calistenia', g:['ombros','triceps'], med:'reps',
-   pad:{series:3, reps:8, descanso:75},
+   pad:{series:3, reps:8, descanso:90},
    passos:['Mãos e pés no chão, quadril lá em cima, formando um V de cabeça para baixo.',
            'Dobre os cotovelos e leve o alto da cabeça em direção ao chão, entre as mãos.',
            'Empurre de volta até estender os braços.'],
@@ -2226,11 +2288,11 @@ const EXERCICIOS = [
    passos:['Apoie-se nas barras com os braços estendidos e os ombros longe das orelhas.',
            'Desça dobrando os cotovelos até uns 90°, com o tronco um pouco inclinado à frente.',
            'Empurre até estender os braços de novo.'],
-   dica:'Tronco inclinado puxa o trabalho para o peito; tronco reto, para o tríceps.',
+   dica:'Ombros longe das orelhas e descida controlada, só até onde o ombro fica confortável.',
    q:[{r:'Braços estendidos', q:[80,55], t:12, m:[[84,58]], p:[[66,84]], pe:[130], props:[['paralela',58,110,58]], foco:['braco','tronco']},
       {r:'Desce até 90° no cotovelo', q:[77,73], t:25, m:[[84,58]], p:[[60,98]], pe:[150], bm:['tras'], props:[['paralela',58,110,58]], foco:['braco','tronco']}]},
   {id:'mergulho_banco', n:'Mergulho no banco', tipo:'calistenia', g:['triceps'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Mãos na borda do banco atrás de você, pernas estendidas à frente.',
            'Desça o quadril dobrando os cotovelos até uns 90°.',
            'Estenda os braços para subir.'],
@@ -2246,7 +2308,7 @@ const EXERCICIOS = [
    q:[{r:'Pendurado', vista:'frente', x:80, q:77, m:[100,16], p:[84,108], semChao:true, props:[['barra',36,124,16]], foco:['tronco','braco']},
       {r:'Queixo acima da barra', vista:'frente', x:80, q:50, m:[100,16], p:[84,84], semChao:true, props:[['barra',36,124,16]], foco:['tronco','braco']}]},
   {id:'remada_australiana', n:'Remada australiana', tipo:'calistenia', g:['costas','biceps'], med:'reps',
-   pad:{series:3, reps:10, descanso:75},
+   pad:{series:3, reps:10, descanso:90},
    passos:['Deite embaixo de uma barra baixa, segure com os braços estendidos e apoie os calcanhares no chão, corpo reto.',
            'Puxe o peito até a barra, apertando as escápulas.',
            'Desça devagar até estender os braços.'],
@@ -2254,7 +2316,7 @@ const EXERCICIOS = [
    q:[{r:'Braços estendidos', q:[81,93], t:81, c:-10, m:[[108,56]], p:[[34,100]], pe:[-80], props:[['linhas',[[108,56,124,56,3],[124,40,124,104,3]]], ['barraPonta',[108,56]]], foco:['tronco','braco']},
       {r:'Peito na barra', q:[77,79], t:64, c:-10, m:[[108,56]], p:[[34,100]], pe:[-80], bm:['baixo'], props:[['linhas',[[108,56,124,56,3],[124,40,124,104,3]]], ['barraPonta',[108,56]]], foco:['tronco','braco']}]},
   {id:'agachamento', n:'Agachamento livre', tipo:'calistenia', g:['pernas','gluteos'], med:'reps',
-   pad:{series:3, reps:15, descanso:60},
+   pad:{series:3, reps:15, descanso:90},
    passos:['Pés na largura dos ombros, pontas um pouco para fora.',
            'Leve o quadril para trás e para baixo até as coxas ficarem paralelas ao chão, braços à frente para equilibrar.',
            'Suba empurrando o chão com o pé inteiro.'],
@@ -2262,23 +2324,23 @@ const EXERCICIOS = [
    q:[{r:'Em pé', q:[78,53], m:[[110,24]], p:[[80,101]], bm:['baixo'], foco:['coxa','quadril']},
       {r:'Coxas paralelas ao chão', q:[62,78], t:35, c:-20, m:[[110,52]], p:[[80,101]], bm:['baixo'], foco:['coxa','quadril']}]},
   {id:'afundo', n:'Afundo', tipo:'calistenia', g:['pernas','gluteos'], med:'reps', lado:true,
-   pad:{series:3, reps:10, descanso:60},
+   pad:{series:3, reps:10, descanso:90},
    passos:['Em pé, dê um passo largo à frente.',
            'Desça até o joelho de trás quase encostar no chão, os dois joelhos perto de 90°.',
            'Empurre com a perna da frente para voltar e troque de perna.'],
-   dica:'Tronco em pé, e o joelho da frente não passa muito da ponta do pé.',
+   dica:'Tronco em pé e o joelho da frente seguindo a direção da ponta do pé.',
    q:[{r:'Em pé', q:[74,53], m:[[76,54]], p:[[76,101]], foco:['coxa']},
       {r:'Joelho de trás perto do chão', q:[74,70], m:[[76,71]], p:[[98,101],[46,97]], bp:['frente','baixo'], pe:[18,125], foco:['coxa','quadril']}]},
   {id:'bulgaro', n:'Agachamento búlgaro', tipo:'calistenia', g:['pernas','gluteos'], med:'reps', lado:true,
-   pad:{series:3, reps:8, descanso:75},
+   pad:{series:3, reps:8, descanso:90},
    passos:['De costas para um banco, apoie o peito do pé de trás nele.',
            'Desça até a coxa da frente ficar paralela ao chão.',
            'Suba empurrando com a perna da frente. Termine as repetições e troque de perna.'],
-   dica:'Pé da frente mais longe trabalha mais o glúteo; mais perto, mais a coxa.',
+   dica:'Tronco firme e o peso na perna da frente: o pé de trás só equilibra.',
    q:[{r:'Pé de trás no banco', q:[70,56], t:8, m:[[78,54]], p:[[92,101],[38,72]], bp:['frente','baixo'], pe:[18,160], props:[['banco',16,50,76]], foco:['coxa']},
       {r:'Desce com o tronco firme', q:[64,74], t:12, m:[[72,72]], p:[[92,101],[38,72]], bp:['frente','baixo'], pe:[18,160], props:[['banco',16,50,76]], foco:['coxa','quadril']}]},
   {id:'ponte', n:'Elevação pélvica', tipo:'calistenia', g:['gluteos','posterior'], med:'reps',
-   pad:{series:3, reps:15, descanso:45},
+   pad:{series:3, reps:15, descanso:90},
    passos:['Deitado de costas, joelhos dobrados e pés apoiados perto do quadril.',
            'Empurre o chão com os calcanhares e suba o quadril até alinhar ombros, quadril e joelhos.',
            'Segure um segundo lá em cima e desça devagar.'],
@@ -2286,7 +2348,7 @@ const EXERCICIOS = [
    q:[{r:'Deitado, joelhos dobrados', q:[74,99], t:-90, m:[[76,101]], p:[[100,101]], bm:['cima'], bp:['cima'], foco:['quadril']},
       {r:'Quadril para cima', q:[69,82], t:-125, c:35, m:[[76,101]], p:[[100,101]], bm:['cima'], bp:['cima'], foco:['quadril']}]},
   {id:'panturrilha', n:'Panturrilha em pé', tipo:'calistenia', g:['panturrilha'], med:'reps',
-   pad:{series:3, reps:20, descanso:45}, vb:[0,-18,160,130],
+   pad:{series:3, reps:20, descanso:90}, vb:[0,-18,160,130],
    passos:['Ponta dos pés na borda de um degrau, calcanhares para fora.',
            'Desça os calcanhares abaixo do degrau.',
            'Suba o máximo que der na ponta dos pés e segure um segundo.'],
@@ -2397,7 +2459,7 @@ const EXERCICIOS = [
    q:[{r:'Tronco inclinado', q:[70,58], t:60, c:-20, m:[[97,75]], p:[[78,101]], props:[['anilha','mn',9]], foco:['tronco','braco']},
       {r:'Barra na barriga', q:[70,58], t:60, c:-20, m:[[86,60]], p:[[78,101]], bm:['cima'], props:[['anilha','mn',9]], foco:['tronco','braco']}]},
   {id:'remada_baixa', n:'Remada baixa na polia', tipo:'academia', g:['costas','biceps'], med:'reps',
-   pad:{series:3, reps:12, descanso:75},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Sentado, pés na plataforma e joelhos um pouco dobrados, braços estendidos no pegador.',
            'Puxe até a barriga apertando as escápulas, tronco em pé.',
            'Volte estendendo os braços sem curvar as costas.'],
@@ -2415,7 +2477,7 @@ const EXERCICIOS = [
    q:[{r:'Halteres nos ombros', vista:'frente', x:80, q:53, m:[100,20], p:[88,101], props:[['halter','mn',0], ['halter','mf',0]], foco:['braco']},
       {r:'Empurra para cima', vista:'frente', x:80, q:53, m:[94,-8], p:[88,101], props:[['halter','mn',0], ['halter','mf',0]], foco:['braco']}]},
   {id:'elevacao_lateral', n:'Elevação lateral', tipo:'academia', g:['ombros'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Em pé, halteres ao lado do corpo, cotovelos um pouco dobrados.',
            'Suba os braços pelos lados até a altura dos ombros.',
            'Desça devagar.'],
@@ -2423,7 +2485,7 @@ const EXERCICIOS = [
    q:[{r:'Braços ao lado do corpo', vista:'frente', x:80, q:53, m:[94,54], p:[86,101], props:[['halterTopo','mn'], ['halterTopo','mf']], foco:['braco']},
       {r:'Até a altura dos ombros', vista:'frente', x:80, q:53, m:[121,28], p:[86,101], props:[['halterTopo','mn'], ['halterTopo','mf']], foco:['braco']}]},
   {id:'rosca_direta', n:'Rosca direta com barra', tipo:'academia', g:['biceps'], med:'reps',
-   pad:{series:3, reps:10, descanso:60},
+   pad:{series:3, reps:10, descanso:90},
    passos:['Em pé, barra nas mãos com as palmas para a frente, braços estendidos.',
            'Dobre os cotovelos e suba a barra sem tirá-los do lado do corpo.',
            'Desça devagar até estender.'],
@@ -2431,7 +2493,7 @@ const EXERCICIOS = [
    q:[{r:'Braços estendidos', q:[78,53], m:[[82,54]], p:[[80,101]], props:[['anilha','mn',8]], foco:['braco']},
       {r:'Sobe sem mexer o cotovelo', q:[78,53], m:[[92,30]], p:[[80,101]], bm:['baixo'], props:[['anilha','mn',8]], foco:['braco']}]},
   {id:'rosca_martelo', n:'Rosca martelo', tipo:'academia', g:['biceps'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Em pé, um halter em cada mão com as palmas viradas para o corpo.',
            'Suba os halteres mantendo as palmas viradas uma para a outra.',
            'Desça devagar.'],
@@ -2439,7 +2501,7 @@ const EXERCICIOS = [
    q:[{r:'Braços estendidos', q:[78,53], m:[[81,54]], p:[[80,101]], props:[['halter','mn',90]], foco:['braco','antebraco']},
       {r:'Sobe com a palma virada para dentro', q:[78,53], m:[[91,29]], p:[[80,101]], bm:['baixo'], props:[['halter','mn',90]], foco:['braco','antebraco']}]},
   {id:'triceps_polia', n:'Tríceps na polia', tipo:'academia', g:['triceps'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['De frente para a polia alta, segure a barra com os cotovelos colados ao corpo.',
            'Estenda os braços empurrando a barra para baixo.',
            'Volte até os antebraços ficarem perto de 90°.'],
@@ -2448,7 +2510,7 @@ const EXERCICIOS = [
        props:[['poste',124,0], ['cabo',118,3], ['pegador','mn',5]], foco:['braco']},
       {r:'Braços estendidos', q:[76,53], t:8, m:[[88,55]], p:[[80,101]], props:[['poste',124,0], ['cabo',118,3], ['pegador','mn',5]], foco:['braco']}]},
   {id:'triceps_testa', n:'Tríceps testa', tipo:'academia', g:['triceps'], med:'reps',
-   pad:{series:3, reps:10, descanso:75},
+   pad:{series:3, reps:10, descanso:90},
    passos:['Deitado no banco, barra acima do peito com os braços estendidos.',
            'Dobre só os cotovelos e desça a barra em direção à testa.',
            'Estenda os braços de volta.'],
@@ -2456,7 +2518,7 @@ const EXERCICIOS = [
    q:[{r:'Barra acima do peito', q:[64,76], t:90, m:[[96,44]], p:[[40,101]], bp:['cima'], bm:['cima'], props:[BANCO_RETO, ['anilha','mn',7]], foco:['braco']},
       {r:'Desce até a testa', q:[64,76], t:90, m:[[110,63]], p:[[40,101]], bp:['cima'], bm:['cima'], props:[BANCO_RETO, ['anilha','mn',7]], foco:['braco']}]},
   {id:'triceps_frances', n:'Tríceps francês', tipo:'academia', g:['triceps'], med:'reps',
-   pad:{series:3, reps:12, descanso:60}, vb:[0,-18,160,130],
+   pad:{series:3, reps:12, descanso:90}, vb:[0,-18,160,130],
    passos:['Em pé ou sentado, segure um halter com as duas mãos atrás da cabeça.',
            'Estenda os braços levando o halter para cima.',
            'Desça de volta atrás da cabeça, cotovelos apontando para cima.'],
@@ -2482,7 +2544,7 @@ const EXERCICIOS = [
       {r:'Empurra até quase estender', q:[60,88], t:-55, c:20, m:[[62,93]], p:[[93,51]], pe:[-45], bp:['cima'],
        props:[['linhas',[[40,93,74,93,5],[44,93,26,64,5],[62,104,134,32,2]]], ['placa','pn',-45,5,-3]], foco:['coxa']}]},
   {id:'extensora', n:'Cadeira extensora', tipo:'academia', g:['pernas'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Sentado, costas no encosto, rolo apoiado na frente dos tornozelos.',
            'Estenda as pernas até ficarem retas.',
            'Desça devagar.'],
@@ -2492,7 +2554,7 @@ const EXERCICIOS = [
       {r:'Pernas estendidas', q:[64,76], t:-5, m:[[68,84]], p:[[112,74]], pe:[-20], bp:['cima'],
        props:[['linhas',[[44,80,90,80,6],[46,80,40,44,5],[58,83,58,104,3]]], ['alavanca',88,78,'pn',3,-1], ['rolo','pn',3,-1]], foco:['coxa']}]},
   {id:'flexora', n:'Mesa flexora', tipo:'academia', g:['posterior'], med:'reps',
-   pad:{series:3, reps:12, descanso:60},
+   pad:{series:3, reps:12, descanso:90},
    passos:['Deitado de bruços, rolo atrás dos tornozelos, joelhos logo depois da ponta do banco.',
            'Dobre os joelhos trazendo o rolo em direção aos glúteos.',
            'Desça devagar.'],
@@ -2541,6 +2603,359 @@ const MODELOS_TREINO = [
   {id:'m-abdomen', nome:'Abdômen', tipo:'calistenia', ex:['prancha','abdominal','elevacao_pernas','escalador','elevacao_joelhos']},
   {id:'m-cardio', nome:'Cardio sem equipamento', tipo:'calistenia', ex:['polichinelo','burpee','escalador','agachamento']}
 ];
+
+/* =====================================================================
+   1.13.0 — O QUE CADA EXERCÍCIO FAZ, E AS VARIAÇÕES
+   Para cada exercício: músculo principal, secundários, objetivo, nível, erros
+   comuns e o padrão de movimento (a troca só oferece exercícios do mesmo
+   padrão). Onde há estudo, vai uma nota dizendo o que foi medido:
+     ativacao    — EMG: o quanto o músculo foi acionado (não diz quanto cresce)
+     carga       — força medida (quanto do peso do corpo vai para as mãos)
+     crescimento — tamanho do músculo medido depois de semanas de treino
+   Nada de vantagem sem estudo: onde não há, o texto diz o que muda na
+   prática (carga, equipamento, posição), e não "trabalha mais isso".
+   ===================================================================== */
+const NIVEIS = {1:'Iniciante', 2:'Intermediário', 3:'Avançado'};
+const TIPOS_EVIDENCIA = {ativacao:'Ativação muscular (EMG)', carga:'Carga medida', crescimento:'Crescimento medido'};
+const PADROES = {
+  'empurrar':'Empurrar: peito e tríceps', 'ombro-cima':'Empurrar para cima: ombros', 'ombro-lado':'Ombro: elevação lateral',
+  'puxar-cima':'Puxar de cima: barra e puxada', 'puxar-frente':'Puxar à frente: remadas', 'agachar':'Agachar',
+  'perna-unilateral':'Uma perna de cada vez', 'quadril':'Dobrar o quadril', 'ponte':'Ponte e elevação pélvica',
+  'flexora':'Dobrar o joelho: posterior', 'extensora':'Estender o joelho: quadríceps', 'panturrilha':'Panturrilha',
+  'triceps':'Tríceps', 'biceps':'Bíceps', 'prancha':'Prancha', 'abdomen':'Abdômen em movimento', 'lombar':'Lombar',
+  'cardio':'Corpo todo'
+};
+
+/* ---------- as variações novas ---------- */
+const BARRA_FRENTE = [{r:'Pendurado', vista:'frente', x:80, q:77, m:[100,16], p:[84,108], semChao:true, props:[['barra',36,124,16]], foco:['tronco','braco']},
+  {r:'Queixo acima da barra', vista:'frente', x:80, q:50, m:[100,16], p:[84,84], semChao:true, props:[['barra',36,124,16]], foco:['tronco','braco']}];
+const FLEXAO_LADO = [{r:'Braços estendidos', q:[84,81], t:67, c:12, m:[[112,101]], p:[[40,100]], d:[[36,104]], foco:['braco','tronco']},
+  {r:'Peito perto do chão', q:[87,91], t:80, c:12, m:[[110,101]], p:[[40,100]], d:[[36,104]], bm:['tras'], foco:['braco','tronco']}];
+const REMADA_LINHAS = [['linhas', [[108,56,124,56,3],[124,40,124,104,3]]], ['barraPonta', [108,56]]];
+const CADEIRA = [['linhas', [[44,80,90,80,6],[46,80,40,44,5],[58,83,58,104,3]]]];
+EXERCICIOS.push(
+  {id:'flexao_joelhos', n:'Flexão com joelhos no chão', tipo:'calistenia', g:['peito','triceps','ombros'], med:'reps',
+   pad:{series:3, reps:10, descanso:90},
+   passos:['Joelhos no chão, mãos um pouco mais abertas que os ombros, corpo reto dos joelhos à cabeça.',
+           'Desça até o peito quase encostar no chão.',
+           'Empurre o chão e volte até estender os braços.'],
+   dica:'O quadril acompanha a linha do corpo: nada de sentar nos calcanhares.',
+   q:[{r:'Braços estendidos', q:[86,87], t:52, c:12, m:[[112,101]], p:[[46,93]], d:[[40,91]], bp:['baixo'], foco:['braco','tronco']},
+      {r:'Peito perto do chão', q:[90,96], t:81, c:12, m:[[114,101]], p:[[46,93]], d:[[40,91]], bm:['tras'], bp:['baixo'], foco:['braco','tronco']}]},
+  {id:'flexao_declinada', n:'Flexão declinada (pés elevados)', tipo:'calistenia', g:['peito','triceps','ombros'], med:'reps',
+   pad:{series:3, reps:8, descanso:90},
+   passos:['Pés num banco ou degrau firme, mãos no chão um pouco mais abertas que os ombros.',
+           'Desça com o corpo reto até o peito quase encostar no chão.',
+           'Empurre de volta até estender os braços.'],
+   dica:'Comece com um degrau baixo: quanto mais alto o apoio dos pés, mais pesado.',
+   q:[{r:'Pés no banco', q:[78,68], t:93, c:12, m:[[112,101]], p:[[30,66]], d:[[26,70]], props:[['banco',10,44,70]], foco:['braco','tronco']},
+      {r:'Peito perto do chão', q:[76,82], t:109, c:12, m:[[110,101]], p:[[30,66]], d:[[26,70]], bm:['tras'], props:[['banco',10,44,70]], foco:['braco','tronco']}]},
+  {id:'flexao_fechada', n:'Flexão fechada (diamante)', tipo:'calistenia', g:['triceps','peito','ombros'], med:'reps',
+   pad:{series:3, reps:8, descanso:90},
+   passos:['Mãos juntas embaixo do peito, polegares e indicadores formando um triângulo.',
+           'Desça com os cotovelos perto do corpo até o peito chegar perto das mãos.',
+           'Empurre de volta até estender os braços.'],
+   dica:'Se o punho incomodar, afaste um pouco as mãos: o triângulo perfeito não é obrigatório.',
+   q:FLEXAO_LADO.map(x => Object.assign({}, x, {r:x.r === 'Braços estendidos' ? 'Mãos juntas, braços estendidos' : 'Cotovelos perto do corpo'}))},
+  {id:'pike_elevado', n:'Flexão pike com pés elevados', tipo:'calistenia', g:['ombros','triceps'], med:'reps',
+   pad:{series:3, reps:6, descanso:90},
+   passos:['Pés numa caixa ou degrau, mãos no chão, quadril lá em cima: o corpo forma um V de cabeça para baixo.',
+           'Dobre os cotovelos e leve o alto da cabeça em direção ao chão, entre as mãos.',
+           'Empurre de volta até estender os braços.'],
+   dica:'Com os pés no alto, mais do peso fica sobre os ombros do que no pike com os pés no chão.',
+   q:[{r:'Pés na caixa', q:[84,44], t:148, m:[[104,101]], p:[[52,80]], d:[[48,84]], props:[['caixa',36,84,28,20]], foco:['braco']},
+      {r:'Cabeça perto do chão', q:[94,56], t:172, m:[[104,101]], p:[[52,80]], d:[[48,84]], bm:['tras'], props:[['caixa',36,84,28,20]], foco:['braco']}]},
+  {id:'barra_supinada', n:'Barra supinada (palmas para você)', tipo:'calistenia', g:['costas','biceps'], med:'reps',
+   pad:{series:3, reps:6, descanso:120},
+   passos:['Segure a barra com as palmas viradas para você, mãos na largura dos ombros.',
+           'Puxe até o queixo passar da barra, sem balançar.',
+           'Desça até estender os braços.'],
+   dica:'Se ainda não sai nenhuma, comece pela barra só na descida.',
+   q:BARRA_FRENTE},
+  {id:'barra_negativa', n:'Barra só na descida', tipo:'calistenia', g:['costas','biceps'], med:'reps',
+   pad:{series:3, reps:4, descanso:120},
+   passos:['Suba até o queixo passar da barra com a ajuda de um banco ou de um pulo.',
+           'Desça o mais devagar que conseguir, até estender os braços.',
+           'Volte ao banco e repita.'],
+   dica:'Conte devagar na descida. Quando a descida inteira estiver controlada, tente subir sozinho.',
+   q:[Object.assign({}, BARRA_FRENTE[1], {r:'Começa lá em cima'}), Object.assign({}, BARRA_FRENTE[0], {r:'Desce devagar'})]},
+  {id:'remada_australiana_joelhos', n:'Remada australiana com joelhos dobrados', tipo:'calistenia', g:['costas','biceps'], med:'reps',
+   pad:{series:3, reps:10, descanso:90},
+   passos:['Embaixo de uma barra baixa ou mesa firme, segure-a com os braços estendidos, joelhos dobrados e pés no chão.',
+           'Puxe o peito até a barra, mantendo o corpo reto dos joelhos à cabeça.',
+           'Desça devagar.'],
+   dica:'Com os joelhos dobrados, as pernas carregam parte do peso: fica mais leve que a de pernas estendidas.',
+   q:[{r:'Braços estendidos', q:[76,90], t:94, c:-10, m:[[108,56]], p:[[56,100]], pe:[0], bp:['cima'], props:REMADA_LINHAS, foco:['tronco','braco']},
+      {r:'Peito na barra', q:[76,80], t:62, c:-10, m:[[108,56]], p:[[56,100]], pe:[0], bm:['baixo'], bp:['cima'], props:REMADA_LINHAS, foco:['tronco','braco']}]},
+  {id:'agachamento_banco', n:'Agachamento até o banco', tipo:'calistenia', g:['pernas','gluteos'], med:'reps',
+   pad:{series:3, reps:12, descanso:90},
+   passos:['De costas para um banco ou cadeira firme, pés na largura do quadril.',
+           'Desça levando o quadril para trás até encostar de leve no banco, sem sentar de vez.',
+           'Suba empurrando o chão.'],
+   dica:'Encoste e suba: se largar o peso no banco, as pernas descansam no meio da repetição.',
+   q:[{r:'Em pé, banco atrás', q:[78,53], m:[[110,24]], p:[[80,101]], bm:['baixo'], props:[['banco',36,66,80]], foco:['coxa','quadril']},
+      {r:'Encosta no banco e sobe', q:[60,76], t:35, c:-20, m:[[108,50]], p:[[80,101]], bm:['baixo'], props:[['banco',36,66,80]], foco:['coxa','quadril']}]},
+  {id:'agachamento_goblet', n:'Agachamento goblet (halter no peito)', tipo:'academia', g:['pernas','gluteos'], med:'reps',
+   pad:{series:3, reps:10, descanso:90},
+   passos:['Segure um halter na vertical junto ao peito, pés um pouco mais abertos que o quadril.',
+           'Desça com o tronco firme até as coxas ficarem paralelas ao chão ou um pouco abaixo.',
+           'Suba empurrando o chão.'],
+   dica:'O halter fica colado no peito do começo ao fim.',
+   q:[{r:'Halter junto ao peito', q:[78,53], m:[[88,34]], p:[[80,101]], bm:['baixo'], props:[['halter','mn',90]], foco:['coxa','quadril']},
+      {r:'Coxas paralelas ao chão', q:[62,78], t:35, c:-20, m:[[90,60]], p:[[80,101]], bm:['baixo'], props:[['halter','mn',90]], foco:['coxa','quadril']}]},
+  {id:'supino_halteres', n:'Supino reto com halteres', tipo:'academia', g:['peito','triceps','ombros'], med:'reps',
+   pad:{series:3, reps:10, descanso:90},
+   passos:['Deitado no banco reto, um halter em cada mão acima do peito.',
+           'Desça os halteres até a altura do peito, cotovelos a uns 45° do corpo.',
+           'Empurre de volta, aproximando os halteres lá em cima.'],
+   dica:'Cada braço leva o próprio peso: se um lado sobe torto, diminua a carga.',
+   q:[{r:'Halteres lá em cima', q:[64,76], t:90, m:[[94,44]], p:[[40,101]], bp:['cima'], bm:['baixo'], props:[BANCO_RETO, ['halterTopo','mn']], foco:['tronco','braco']},
+      {r:'Halteres ao lado do peito', q:[64,76], t:90, m:[[92,64]], p:[[40,101]], bp:['cima'], bm:['baixo'], props:[BANCO_RETO, ['halterTopo','mn']], foco:['tronco','braco']}]},
+  {id:'flexora_sentada', n:'Cadeira flexora (sentada)', tipo:'academia', g:['posterior'], med:'reps',
+   pad:{series:3, reps:12, descanso:90},
+   passos:['Sentado, joelhos alinhados com o eixo da máquina, rolo atrás dos tornozelos e o apoio firme sobre as coxas.',
+           'Dobre os joelhos levando o rolo para baixo e para trás.',
+           'Volte devagar até quase estender as pernas.'],
+   dica:'Costas apoiadas e quadril parado: só os joelhos dobram.',
+   q:[{r:'Pernas estendidas', q:[64,76], t:-5, m:[[68,84]], p:[[112,74]], pe:[-20], bp:['cima'], props:CADEIRA.concat([['alavanca',88,78,'pn',0,6], ['rolo','pn',0,6]]), foco:['coxa']},
+      {r:'Dobra os joelhos', q:[64,76], t:-5, m:[[68,84]], p:[[80,100]], pe:[40], bp:['cima'], props:CADEIRA.concat([['alavanca',88,78,'pn',-5,-1], ['rolo','pn',-5,-1]]), foco:['coxa']}]},
+  {id:'ponte_unilateral', n:'Elevação pélvica com uma perna', tipo:'calistenia', g:['gluteos','posterior'], med:'reps', lado:true,
+   pad:{series:3, reps:10, descanso:90},
+   passos:['Deitado de costas, um pé no chão com o joelho dobrado e a outra perna estendida para cima.',
+           'Empurre o chão com o calcanhar e suba o quadril até alinhar com o tronco.',
+           'Desça devagar. Ao fim da série, troque de perna.'],
+   dica:'O quadril sobe reto, sem girar para o lado da perna solta.',
+   q:[{r:'Uma perna estendida', q:[74,99], t:-90, m:[[76,101]], p:[[100,101],[106,62]], bm:['cima'], bp:['cima','cima'], foco:['quadril']},
+      {r:'Quadril para cima', q:[69,82], t:-125, c:35, m:[[76,101]], p:[[100,101],[110,50]], bm:['cima'], bp:['cima','cima'], foco:['quadril']}]},
+  {id:'panturrilha_unilateral', n:'Panturrilha em pé com uma perna', tipo:'calistenia', g:['panturrilha'], med:'reps', lado:true,
+   pad:{series:3, reps:12, descanso:90},
+   passos:['Ponta de um pé na borda de um degrau, a outra perna dobrada para trás, uma mão na parede.',
+           'Desça o calcanhar abaixo do degrau.',
+           'Suba o máximo que conseguir na ponta do pé.'],
+   dica:'Uma perna só leva o peso que antes era dividido entre as duas.',
+   q:[{r:'Calcanhar abaixo do degrau', q:[83,44], m:[[85,45]], p:[[85,92],[70,82]], d:[[96,90],[66,86]], bp:['frente','frente'], props:[['caixa',89,90,36,14]], foco:['canela']},
+      {r:'Na ponta do pé', q:[86,33], m:[[88,34]], p:[[87,81],[72,71]], d:[[96,90],[68,75]], bp:['frente','frente'], props:[['caixa',89,90,36,14]], foco:['canela']}]},
+  {id:'prancha_joelhos', n:'Prancha com joelhos no chão', tipo:'calistenia', g:['core'], med:'seg',
+   pad:{series:3, seg:30, descanso:45},
+   passos:['Antebraços e joelhos no chão, cotovelos embaixo dos ombros.',
+           'Alinhe o corpo dos joelhos à cabeça, barriga firme.',
+           'Segure a posição respirando normalmente.'],
+   dica:'Quando 45 segundos ficarem fáceis, passe para a prancha com os pés.',
+   q:[{r:'Antebraços e joelhos no chão', q:[70,80], t:97, c:5, m:[[116,101]], p:[[40,100]], d:[[31,103]], bm:['baixo'], bp:['baixo'], foco:['tronco']},
+      {r:'Reto dos joelhos à cabeça', q:[83,94], t:72, c:5, m:[[126,101]], p:[[42,94]], d:[[36,92]], bm:['baixo'], bp:['baixo'], foco:['tronco']}]},
+  {id:'mergulho_banco_joelhos', n:'Mergulho no banco com joelhos dobrados', tipo:'calistenia', g:['triceps'], med:'reps',
+   pad:{series:3, reps:10, descanso:90},
+   passos:['Mãos na borda do banco atrás de você, joelhos dobrados e pés no chão, perto do banco.',
+           'Desça o quadril dobrando os cotovelos até uns 90°.',
+           'Estenda os braços para subir.'],
+   dica:'Com os pés perto do banco, as pernas ajudam e o exercício fica mais leve.',
+   q:[{r:'Braços estendidos', q:[76,74], t:-5, m:[[68,76]], p:[[104,100]], pe:[0], bp:['cima'], props:[['banco',30,70,78]], foco:['braco']},
+      {r:'Desce até 90° no cotovelo', q:[78,92], t:-5, m:[[68,76]], p:[[104,100]], pe:[0], bm:['tras'], bp:['cima'], props:[['banco',30,70,78]], foco:['braco']}]},
+  {id:'elevacao_joelhos_deitado', n:'Elevação de joelhos deitado', tipo:'calistenia', g:['core'], med:'reps',
+   pad:{series:3, reps:12, descanso:45},
+   passos:['Deitado de costas, mãos ao lado do quadril, joelhos dobrados e pés no chão.',
+           'Traga os joelhos em direção ao peito, tirando de leve o quadril do chão no fim.',
+           'Volte devagar até os pés tocarem o chão.'],
+   dica:'Joelhos dobrados encurtam a alavanca: fica mais leve que a elevação com as pernas estendidas.',
+   q:[{r:'Joelhos dobrados, pés no chão', q:[80,99], t:-90, m:[[84,102]], p:[[110,99]], pe:[0], bm:['cima'], bp:['cima'], foco:['tronco']},
+      {r:'Joelhos no peito', q:[80,99], t:-90, m:[[84,102]], p:[[96,70]], pe:[0], bm:['cima'], bp:['cima'], foco:['tronco','coxa']}]}
+);
+
+/* ---------- a ficha de cada exercício ----------
+   p: principal · s: secundários · o: objetivo · n: nível · e: erros comuns · pd: padrão · ev: o que a pesquisa mediu */
+const EV_FLEXAO_MAOS = {t:'ativacao', txt:'Abrir mais as mãos não fez o peito trabalhar mais. Com as mãos juntas embaixo do peito, peitoral e tríceps foram mais ativados do que com as mãos abertas — mas os estudos não concordam em tudo.',
+  ref:'Cogley et al., 2005; Marcolin et al., 2015'};
+const EV_BARRA = {t:'ativacao', txt:'Comparando as pegadas: a supinada (palmas para você) ativou mais peitoral e bíceps; a pronada (palmas para a frente) ativou mais o trapézio inferior.',
+  ref:'Youdas et al., 2010'};
+const EV_TRICEPS = {t:'crescimento', txt:'Em 12 semanas, a extensão de cotovelo com o braço acima da cabeça fez o tríceps crescer bem mais do que a feita com o braço ao lado do corpo, como no tríceps na polia. Os dois ganharam força.',
+  ref:'Maeo et al., 2023'};
+const EV_FLEXORA = {t:'crescimento', txt:'Em 12 semanas, a flexora sentada aumentou o volume dos posteriores em 14%, contra 9% da flexora deitada.',
+  ref:'Maeo et al., 2021'};
+const INFO_EX = {
+  flexao:{p:'Peitoral maior', s:'Tríceps, frente do ombro (deltoide anterior), serrátil anterior e abdômen, que mantém o corpo reto',
+    o:'O empurrar básico com o peso do corpo: a referência para todas as outras flexões.', n:2,
+    e:['Quadril afundando ou empinado: o corpo deixa de ser uma tábua reta', 'Descer só metade do caminho', 'Cabeça caindo à frente do corpo'],
+    pd:'empurrar', ev:EV_FLEXAO_MAOS},
+  flexao_inclinada:{p:'Peitoral maior', s:'Tríceps, deltoide anterior e abdômen',
+    o:'Flexão mais leve: com as mãos no alto, os braços sustentam menos peso. É o degrau para chegar à flexão no chão.', n:1,
+    e:['Quadril ficando para trás: o corpo dobra em vez de ficar reto', 'Mãos muito à frente dos ombros'], pd:'empurrar',
+    ev:{t:'carga', txt:'Com as mãos num apoio alto, a força que chega às mãos foi menor do que na flexão no chão.', ref:'Ebben et al., 2011'}},
+  flexao_joelhos:{p:'Peitoral maior', s:'Tríceps, deltoide anterior e abdômen',
+    o:'Flexão com menos peso nos braços, para quem ainda não faz a flexão inteira.', n:1,
+    e:['Quadril para trás, dobrando o corpo na cintura', 'Descer só metade do caminho'], pd:'empurrar',
+    ev:{t:'carga', txt:'De joelhos, os braços sustentam cerca de 49% do peso do corpo; na flexão normal, cerca de 64%.', ref:'Ebben et al., 2011'}},
+  flexao_declinada:{p:'Peitoral maior', s:'Tríceps, deltoide anterior, serrátil anterior e abdômen',
+    o:'Flexão mais pesada, para quando a normal ficou fácil.', n:3,
+    e:['Quadril afundando ou empinado', 'Pés escorregando do apoio'], pd:'empurrar',
+    ev:{t:'carga', txt:'Com os pés elevados, a força nas mãos foi maior do que em todas as outras variações medidas, inclusive a flexão normal.', ref:'Ebben et al., 2011'}},
+  flexao_fechada:{p:'Tríceps e peitoral maior', s:'Deltoide anterior e abdômen',
+    o:'Mãos juntas para puxar mais trabalho para o tríceps, sem tirar o peito do exercício.', n:3,
+    e:['Cotovelos abrindo para os lados', 'Quadril afundando'], pd:'empurrar',
+    ev:{t:'ativacao', txt:'Com as mãos juntas embaixo do peito, tríceps e peitoral foram mais ativados do que com as mãos abertas.', ref:'Cogley et al., 2005; Marcolin et al., 2015'}},
+  pike:{p:'Ombros (deltoide)', s:'Tríceps e trapézio superior',
+    o:'Empurrar para cima com o peso do corpo, para trabalhar os ombros sem halter.', n:2,
+    e:['Quadril baixo, virando uma flexão comum', 'Cabeça indo para a frente das mãos em vez de descer entre elas'], pd:'ombro-cima'},
+  pike_elevado:{p:'Ombros (deltoide)', s:'Tríceps e trapézio superior',
+    o:'O pike mais pesado: com os pés no alto, o tronco fica mais vertical e os ombros levam mais peso.', n:3,
+    e:['Quadril baixo, virando flexão comum', 'Descer rápido, sem controle'], pd:'ombro-cima'},
+  mergulho_paralelas:{p:'Peitoral maior e tríceps', s:'Deltoide anterior',
+    o:'Empurrar quase o corpo inteiro para cima nas barras: um dos exercícios de peso do corpo mais pesados para peito e tríceps.', n:3,
+    e:['Ombros subindo em direção às orelhas', 'Descer além do que o ombro aguenta sem dor', 'Balançar as pernas para subir'], pd:'empurrar'},
+  mergulho_banco:{p:'Tríceps', s:'Deltoide anterior e peitoral maior',
+    o:'Tríceps com o peso do corpo, usando só um banco ou uma cadeira.', n:2,
+    e:['Cotovelos abrindo para os lados', 'Quadril longe do banco', 'Descer além do confortável para o ombro'], pd:'triceps'},
+  mergulho_banco_joelhos:{p:'Tríceps', s:'Deltoide anterior e peitoral maior',
+    o:'Mergulho com parte do peso nas pernas, para começar.', n:1,
+    e:['Descer além do confortável para o ombro', 'Quadril longe do banco'], pd:'triceps'},
+  barra_fixa:{p:'Latíssimo do dorso (costas)', s:'Bíceps, braquial, trapézio médio e inferior, romboides',
+    o:'O puxar vertical com o peso do corpo, com as palmas para a frente.', n:3,
+    e:['Balançar o corpo ou chutar as pernas para subir', 'Parar antes de o queixo passar da barra', 'Descer de uma vez, sem controle'],
+    pd:'puxar-cima', ev:EV_BARRA},
+  barra_supinada:{p:'Latíssimo do dorso (costas) e bíceps', s:'Peitoral maior, braquial e antebraço',
+    o:'A barra com a pegada que mais usa bíceps e peitoral.', n:3,
+    e:['Balançar o corpo para subir', 'Parar antes de o queixo passar da barra'], pd:'puxar-cima', ev:EV_BARRA},
+  barra_negativa:{p:'Latíssimo do dorso (costas) e bíceps', s:'Trapézio médio e inferior, romboides e antebraço',
+    o:'Para quem ainda não sobe na barra: treina a parte que já dá para controlar, a descida.', n:2,
+    e:['Despencar em vez de descer devagar', 'Pular direto para a próxima sem estabilizar'], pd:'puxar-cima'},
+  remada_australiana:{p:'Latíssimo do dorso e trapézio médio', s:'Bíceps, romboides e deltoide posterior',
+    o:'O puxar à frente com o peso do corpo: o par da flexão para as costas.', n:2,
+    e:['Quadril caindo: o corpo deixa de ser reto', 'Puxar só com os braços, sem aproximar as escápulas'], pd:'puxar-frente'},
+  remada_australiana_joelhos:{p:'Latíssimo do dorso e trapézio médio', s:'Bíceps, romboides e deltoide posterior',
+    o:'Remada com menos peso, para quem ainda não completa a de pernas estendidas.', n:1,
+    e:['Quadril caindo', 'Esticar o pescoço em direção à barra'], pd:'puxar-frente'},
+  agachamento:{p:'Quadríceps e glúteo máximo', s:'Adutores, posteriores de coxa e abdômen',
+    o:'O agachamento com o peso do corpo: a base para todos os outros.', n:1,
+    e:['Calcanhar saindo do chão', 'Joelhos entrando para dentro', 'Tronco caindo muito para a frente'], pd:'agachar'},
+  agachamento_banco:{p:'Quadríceps e glúteo máximo', s:'Adutores e posteriores de coxa',
+    o:'O banco marca até onde descer e dá segurança: bom para aprender o agachamento.', n:1,
+    e:['Sentar e relaxar no banco antes de subir', 'Joelhos entrando para dentro'], pd:'agachar'},
+  agachamento_goblet:{p:'Quadríceps e glúteo máximo', s:'Adutores, posteriores de coxa, abdômen e parte de cima das costas, que segura o peso',
+    o:'Agachamento com um halter na frente do corpo: dá para pôr carga sem barra nem rack.', n:2,
+    e:['Calcanhar saindo do chão', 'Joelhos entrando para dentro na subida', 'Halter descolando do peito'], pd:'agachar'},
+  agachamento_barra:{p:'Quadríceps e glúteo máximo', s:'Adutores, posteriores de coxa, eretores da espinha e abdômen',
+    o:'O agachamento com a barra nas costas: é onde dá para pôr mais carga.', n:3,
+    e:['Calcanhar saindo do chão', 'Joelhos entrando para dentro', 'Lombar arredondando lá embaixo'], pd:'agachar'},
+  leg_press:{p:'Quadríceps e glúteo máximo', s:'Adutores e posteriores de coxa',
+    o:'Empurrar com as pernas, de costas apoiadas: carga alta sem equilibrar uma barra.', n:1,
+    e:['Quadril descolando do banco no fim da descida', 'Travar os joelhos lá em cima'], pd:'agachar'},
+  afundo:{p:'Quadríceps e glúteo máximo', s:'Adutores, posteriores de coxa e panturrilha',
+    o:'Uma perna de cada vez: mostra se um lado está mais fraco e pede equilíbrio.', n:2,
+    e:['Joelho da frente entrando para dentro', 'Tronco caindo para a frente'], pd:'perna-unilateral'},
+  bulgaro:{p:'Quadríceps e glúteo máximo', s:'Adutores e posteriores de coxa',
+    o:'Afundo com o pé de trás num banco: quase todo o peso fica na perna da frente.', n:3,
+    e:['Empurrar com a perna de trás', 'Joelho da frente entrando para dentro'], pd:'perna-unilateral'},
+  ponte:{p:'Glúteo máximo', s:'Posteriores de coxa e eretores da espinha',
+    o:'Estender o quadril deitado, sem equipamento.', n:1,
+    e:['Arquear a lombar em vez de subir com o glúteo', 'Empurrar com a ponta dos pés em vez do calcanhar'], pd:'ponte'},
+  ponte_unilateral:{p:'Glúteo máximo', s:'Posteriores de coxa e eretores da espinha',
+    o:'A ponte com o peso todo numa perna: mais carga sem peso extra.', n:2,
+    e:['Quadril torto, caindo para o lado da perna solta', 'Arquear a lombar em vez de subir com o glúteo'], pd:'ponte'},
+  hip_thrust:{p:'Glúteo máximo', s:'Posteriores de coxa e quadríceps',
+    o:'A ponte com as costas no banco e carga na barra: mais amplitude e mais peso que a ponte no chão.', n:2,
+    e:['Arquear a lombar lá em cima', 'Empurrar com a ponta dos pés'], pd:'ponte'},
+  panturrilha:{p:'Panturrilha (gastrocnêmio e sóleo)', s:'Músculos que estabilizam o tornozelo',
+    o:'Panturrilha com o peso do corpo, usando um degrau para ter o movimento inteiro.', n:1,
+    e:['Movimento curto, sem descer o calcanhar', 'Quicar lá embaixo'], pd:'panturrilha'},
+  panturrilha_unilateral:{p:'Panturrilha (gastrocnêmio e sóleo)', s:'Músculos que estabilizam o tornozelo',
+    o:'O dobro de carga por perna em relação à panturrilha com os dois pés, sem peso extra.', n:2,
+    e:['Movimento curto, sem descer o calcanhar', 'Quicar lá embaixo'], pd:'panturrilha'},
+  prancha:{p:'Abdômen', s:'Oblíquos, glúteos e ombros',
+    o:'O tronco resiste a afundar, parado: base para os exercícios em que o corpo fica reto.', n:2,
+    e:['Quadril afundando', 'Quadril empinado', 'Prender a respiração'], pd:'prancha'},
+  prancha_joelhos:{p:'Abdômen', s:'Oblíquos, glúteos e ombros',
+    o:'Prancha mais curta e mais leve, para começar.', n:1,
+    e:['Quadril empinado', 'Prender a respiração'], pd:'prancha'},
+  abdominal:{p:'Reto abdominal', s:'Oblíquos',
+    o:'Flexão do tronco: o abdômen aproxima as costelas do quadril.', n:1,
+    e:['Puxar o pescoço com as mãos', 'Tirar a lombar do chão'], pd:'abdomen'},
+  elevacao_joelhos_deitado:{p:'Abdômen e flexores do quadril', s:'Oblíquos',
+    o:'A elevação de pernas com a alavanca menor, para começar.', n:1,
+    e:['Embalar com as pernas', 'Lombar arqueando na volta'], pd:'abdomen'},
+  elevacao_pernas:{p:'Abdômen e flexores do quadril', s:'Oblíquos',
+    o:'O abdômen segura a pelve enquanto as pernas estendidas sobem e descem.', n:2,
+    e:['Lombar descolando do chão', 'Descer as pernas de uma vez'], pd:'abdomen'},
+  elevacao_joelhos:{p:'Abdômen e flexores do quadril', s:'Antebraço e ombros, que seguram o corpo pendurado',
+    o:'Elevação de joelhos pendurado na barra: o abdômen trabalha com o corpo solto.', n:3,
+    e:['Balançar o corpo para subir', 'Descer de uma vez'], pd:'abdomen'},
+  burpee:{p:'Corpo todo', s:'Peitoral, ombros, quadríceps e glúteos',
+    o:'Condicionamento: agachar, prancha e salto num movimento só.', n:2,
+    e:['Quadril caindo na prancha', 'Aterrissar com as pernas esticadas'], pd:'cardio'},
+  escalador:{p:'Abdômen e flexores do quadril', s:'Ombros e quadríceps',
+    o:'Prancha com as pernas em movimento: abdômen e condicionamento juntos.', n:2,
+    e:['Quadril subindo', 'Ombros passando muito à frente das mãos'], pd:'cardio'},
+  polichinelo:{p:'Corpo todo', s:'Panturrilha e ombros',
+    o:'Subir a frequência cardíaca com um movimento simples.', n:1,
+    e:['Aterrissar com os joelhos travados', 'Braços que não sobem até em cima'], pd:'cardio'},
+  superman:{p:'Eretores da espinha (lombar)', s:'Glúteo máximo e deltoide posterior',
+    o:'Estender as costas deitado, sem equipamento.', n:1,
+    e:['Jogar a cabeça para trás', 'Subir com impulso'], pd:'lombar'},
+  supino:{p:'Peitoral maior', s:'Tríceps e deltoide anterior',
+    o:'O empurrar com barra: dá para pôr carga alta e acompanhar a evolução.', n:2,
+    e:['Tirar o quadril do banco', 'Barra descendo longe do peito', 'Quicar a barra no peito'], pd:'empurrar'},
+  supino_halteres:{p:'Peitoral maior', s:'Tríceps e deltoide anterior',
+    o:'O supino com halteres: cada braço com o próprio peso, sem precisar de barra.', n:2,
+    e:['Halteres descendo muito abertos, longe do peito', 'Tirar o quadril do banco para empurrar'], pd:'empurrar'},
+  supino_inclinado:{p:'Peitoral maior', s:'Deltoide anterior e tríceps',
+    o:'Supino com o banco inclinado, para dar mais atenção à parte de cima do peitoral.', n:2,
+    e:['Banco inclinado além de 45°', 'Halteres descendo muito abertos'], pd:'empurrar',
+    ev:{t:'ativacao', txt:'Num estudo, a parte de cima do peitoral foi mais ativada com o banco a 30°, e acima de 45° o ombro passou a fazer mais do trabalho. Outro estudo não viu diferença na parte de cima olhando a subida inteira: é tendência, não regra.',
+      ref:'Rodríguez-Ridao et al., 2020; Lauver et al., 2016'}},
+  puxada:{p:'Latíssimo do dorso', s:'Bíceps, trapézio médio e inferior, romboides',
+    o:'O puxar vertical na máquina: dá para escolher a carga, inclusive menos que o peso do corpo.', n:1,
+    e:['Jogar o tronco para trás para puxar', 'Soltar a subida de uma vez'], pd:'puxar-cima'},
+  remada_curvada:{p:'Latíssimo do dorso e trapézio médio', s:'Romboides, deltoide posterior, bíceps e eretores da espinha',
+    o:'Remada com barra e o tronco inclinado: as costas puxam e a lombar segura a posição.', n:3,
+    e:['Lombar arredondando', 'Levantar o tronco a cada repetição'], pd:'puxar-frente'},
+  remada_baixa:{p:'Latíssimo do dorso e trapézio médio', s:'Romboides, deltoide posterior e bíceps',
+    o:'Remada sentado na polia: tronco firme e carga fácil de ajustar.', n:1,
+    e:['Balançar o tronco para a frente e para trás', 'Ombros subindo'], pd:'puxar-frente'},
+  desenvolvimento:{p:'Ombros (deltoide)', s:'Tríceps e trapézio superior',
+    o:'Empurrar para cima com halteres, sentado ou em pé.', n:2,
+    e:['Arquear a lombar', 'Descer só até a metade'], pd:'ombro-cima'},
+  elevacao_lateral:{p:'Deltoide lateral (o meio do ombro)', s:'Trapézio superior',
+    o:'Isola o meio do ombro, com carga leve.', n:1,
+    e:['Balançar o corpo para subir o peso', 'Encolher os ombros durante a subida'], pd:'ombro-lado'},
+  rosca_direta:{p:'Bíceps', s:'Braquial e braquiorradial (antebraço)',
+    o:'Dobrar o cotovelo com a barra: o básico para o bíceps.', n:1,
+    e:['Balançar o tronco', 'Cotovelos indo para a frente'], pd:'biceps'},
+  rosca_martelo:{p:'Bíceps, braquial e braquiorradial', s:'Outros músculos do antebraço',
+    o:'Rosca com as palmas viradas uma para a outra, que trabalha também o antebraço.', n:1,
+    e:['Balançar o tronco', 'Girar o punho na subida'], pd:'biceps'},
+  triceps_polia:{p:'Tríceps', s:'Antebraço, que segura a barra',
+    o:'Estender o cotovelo com o braço ao lado do corpo.', n:1,
+    e:['Cotovelos saindo do lugar', 'Inclinar o corpo para empurrar com o peso'], pd:'triceps', ev:EV_TRICEPS},
+  triceps_testa:{p:'Tríceps', s:'Antebraço',
+    o:'Estender o cotovelo deitado, com o braço apontando para o teto.', n:2,
+    e:['Cotovelos abrindo', 'Descer a barra rápido em direção à testa'], pd:'triceps'},
+  triceps_frances:{p:'Tríceps', s:'Abdômen, que segura o tronco',
+    o:'Estender o cotovelo com o braço acima da cabeça, posição em que a cabeça longa do tríceps fica mais alongada.', n:2,
+    e:['Cotovelos abrindo para os lados', 'Arquear a lombar'], pd:'triceps', ev:EV_TRICEPS},
+  extensora:{p:'Quadríceps', s:'Nenhum de destaque: é um exercício isolado',
+    o:'Isola o quadríceps estendendo o joelho.', n:1,
+    e:['Soltar a descida de uma vez', 'Tirar o quadril do banco'], pd:'extensora'},
+  flexora:{p:'Posteriores de coxa (isquiotibiais)', s:'Panturrilha (gastrocnêmio)',
+    o:'Isola os posteriores dobrando o joelho, deitado.', n:1,
+    e:['Tirar o quadril do banco', 'Soltar a volta de uma vez'], pd:'flexora', ev:EV_FLEXORA},
+  flexora_sentada:{p:'Posteriores de coxa (isquiotibiais)', s:'Panturrilha (gastrocnêmio)',
+    o:'A flexora com o quadril dobrado, posição em que os posteriores ficam mais alongados.', n:1,
+    e:['Tirar o quadril do banco para ajudar', 'Soltar a volta de uma vez'], pd:'flexora', ev:EV_FLEXORA},
+  stiff:{p:'Posteriores de coxa e glúteo máximo', s:'Eretores da espinha e antebraço',
+    o:'Dobrar o quadril com os joelhos quase estendidos: os posteriores trabalham alongados.', n:2,
+    e:['Arredondar a lombar', 'Dobrar os joelhos como num agachamento', 'Barra longe das pernas'], pd:'quadril'},
+  terra:{p:'Glúteo máximo, posteriores de coxa e eretores da espinha', s:'Quadríceps, trapézio, latíssimo do dorso e antebraço',
+    o:'Levantar a barra do chão usando quadril, pernas e costas juntos.', n:3,
+    e:['Lombar arredondando', 'Barra longe das pernas', 'Quadril subindo antes do peito'], pd:'quadril'}
+};
+const infoDe = e => (e && INFO_EX[e.id]) || null;
+/* as variações equivalentes: mesmo padrão de movimento, as do mesmo tipo de treino e de nível perto primeiro */
+function equivalentesDe(exId, tipoPreferido){
+  const e = EX(exId), i = infoDe(e);
+  if(!i) return [];
+  const tp = tipoPreferido || e.tipo;
+  return EXERCICIOS.filter(x => x.id !== e.id && INFO_EX[x.id] && INFO_EX[x.id].pd === i.pd)
+    .sort((a, b) => ((a.tipo === tp ? 0 : 1) - (b.tipo === tp ? 0 : 1))
+      || (Math.abs(INFO_EX[a.id].n - i.n) - Math.abs(INFO_EX[b.id].n - i.n)) || INFO_EX[a.id].n - INFO_EX[b.id].n);
+}
 
 /* =====================================================================
    AS VOZES
@@ -4227,6 +4642,7 @@ function sanear(){
     if(o.ondeEm != null) o.ondeEm = Math.max(0, +o.ondeEm || 0);
   });
   state.lendo = lendoSaneado(state.lendo);
+  state.convocouEm = Math.max(0, +state.convocouEm || 0);
   state.juntosNao = listaDeIds(state.juntosNao);
   state.juntosFim = finsDaRede(state.juntosFim);
   state.roubos = roubosSaneados(state.roubos);
@@ -5118,7 +5534,12 @@ const Canal = {
       try{ pintarCanal(minhaAgora); }catch(e){}
     } else {
       const deOutros = (lista || []).filter(m => m.quem !== state.quem && m.id > (+c.visto || 0));
-      if(deOutros.length && this.jaCarregou){
+      /* convocação com o app aberto em outra aba: aviso na tela, com o caminho para o canal */
+      const conv = this.jaCarregou ? deOutros.filter(m => typeof ehConvocacao === 'function' && ehConvocacao(m)).pop() : null;
+      if(conv){
+        try{ avisar('Canal', `${PESSOAS[conv.quem].real} convocou o Conselho: ${motivoDaConvocacao(conv)}`, false,
+          {mudo:true, titulo:'Convocação', botoes:[{t:'Ir ao Canal', ac:'convoca-ir', solid:true}, {t:'Depois', ac:'fechar', fantasma:true}]}); }catch(e){}
+      } else if(deOutros.length && this.jaCarregou){
         const m = deOutros[deOutros.length - 1];
         try{ toast(deOutros.length === 1 ? `${PESSOAS[m.quem].real}: ${m.texto.replace(/\s+/g, ' ').slice(0, 70)}`
                                          : `${deOutros.length} mensagens novas no canal`); }catch(e){}
@@ -6253,6 +6674,67 @@ function votosSaneados(o){
 }
 
 /* =====================================================================
+   CONVOCAR O CONSELHO (1.12.0)
+   Qualquer um dos quatro chama os outros três para o Canal. A convocação é
+   uma mensagem marcada: o servidor já manda aviso de toda mensagem nova para
+   o celular dos outros, e o service worker reconhece a marca e mostra um
+   aviso próprio, separado da pilha da conversa. Quem foi chamado responde
+   "tô aqui" com um toque, e quem convocou vê quem já chegou.
+   Uma convocação por pessoa a cada meia hora: é chamado, não sirene.
+   ===================================================================== */
+const MARCA_CONVOCA = '📯 ', MARCA_PRESENTE = '🙋 ';
+const CONVOCA = {intervaloMin:30, motivoMax:120, validaHoras:12};
+const MOTIVOS_CONVOCA = ['Todos ao Canal', 'Saiu capítulo novo', 'Votação agora', 'Reunião do Conselho'];
+
+const ehConvocacao = m => !!m && typeof m.texto === 'string' && m.texto.startsWith(MARCA_CONVOCA);
+const ehPresenca = m => !!m && typeof m.texto === 'string' && m.texto.startsWith(MARCA_PRESENTE);
+const motivoDaConvocacao = m => m.texto.slice(MARCA_CONVOCA.length).trim() || MOTIVOS_CONVOCA[0];
+
+/* a última vez que eu convoquei: o que este aparelho lembra ou o que ainda está no canal */
+function ultimaConvocacaoMinha(){
+  let q = +state.convocouEm || 0;
+  try{ canalVivas().forEach(m => { if(m.quem === state.quem && ehConvocacao(m)) q = Math.max(q, +m.q || 0); }); }catch(e){}
+  return q;
+}
+function convocarLiberaEm(){
+  const q = ultimaConvocacaoMinha();
+  return q ? q + CONVOCA.intervaloMin * 60000 : 0;
+}
+const podeConvocar = () => Date.now() >= convocarLiberaEm();
+
+const convocacaoViva = m => Date.now() - (+m.q || 0) < CONVOCA.validaHoras * 3600000;
+/* quem respondeu a esta convocação. "Tô aqui" quer dizer "estou no canal": vale para toda
+   convocação aberta antes dele (duas convocações seguidas não pedem duas respostas). */
+function presencasDe(m, msgs){
+  const lista = msgs || canalVivas(), r = [];
+  const prazo = (+m.q || 0) + CONVOCA.validaHoras * 3600000;
+  lista.forEach(x => {
+    if(x.id > m.id && ehPresenca(x) && x.quem !== m.quem && (+x.q || 0) <= prazo && !r.includes(x.quem)) r.push(x.quem);
+  });
+  return r;
+}
+
+async function convocar(motivo){
+  if(!palcoNoServidor()) return {ok:false, msg:'A convocação passa pelo servidor, e ele está desligado neste aparelho.'};
+  if(!podeConvocar()) return {ok:false, msg:`Você convocou há pouco. Dá para convocar de novo às ${hhmm(convocarLiberaEm())}.`};
+  const m = String(motivo || '').replace(/\s+/g, ' ').trim().slice(0, CONVOCA.motivoMax) || MOTIVOS_CONVOCA[0];
+  const r = await mandarAoCanal(MARCA_CONVOCA + m);
+  if(!r || !r.ok) return {ok:false, msg:(r && r.msg) || 'Não foi. Tente de novo.'};
+  state.convocouEm = Date.now();
+  anotar(`Convocou o Conselho: ${m}`, '');
+  salvar();
+  return {ok:true, motivo:m};
+}
+async function responderConvocacao(mid){
+  const lista = canalVivas(), m = lista.find(x => x.id === mid);
+  if(!m || !ehConvocacao(m)) return {ok:false, msg:'Essa convocação não está mais no canal.'};
+  if(m.quem === state.quem) return {ok:false, msg:'Quem convocou não responde a si mesmo.'};
+  if(presencasDe(m, lista).includes(state.quem)) return {ok:false, msg:'Você já respondeu.'};
+  const r = await mandarAoCanal(MARCA_PRESENTE + 'tô aqui');
+  return r && r.ok ? {ok:true} : {ok:false, msg:(r && r.msg) || 'Não foi. Tente de novo.'};
+}
+
+/* =====================================================================
    A ESTANTE — obras concluídas, com nota e tempo
    Concluir pede de 1 a 5 estrelas (o comentário é opcional) e guarda quanto
    tempo levou: das indicadas, desde que a pessoa aceitou; das por conta
@@ -6461,9 +6943,13 @@ function comecarTreino(fid){
   state.treinoSessao = {fichaId:f.id, nome:f.nome, tipo:f.tipo, inicio:Date.now(), atual:0,
     descansoAte:0, descansoTotal:0, crono:null,
     itens:f.itens.map(it => ({ex:it.ex, nome:it.ex ? '' : it.nome, med:medDe(it), descanso:Math.max(0, +it.descanso || 0),
-      obs:it.obs || '',
+      obs:it.obs || '', fid:it.id,
+      /* 1.13.0: o que a ficha mandava, para no fim mostrar o que mudou */
+      plano:{ex:it.ex, series:Math.max(1, Math.min(10, +it.series || 1)), reps:+it.reps || 0, seg:+it.seg || 0,
+        carga:+it.carga || 0, descanso:Math.max(0, +it.descanso || 0)},
       series:Array.from({length:Math.max(1, Math.min(10, +it.series || 1))}, () =>
         ({reps:+it.reps || 0, seg:+it.seg || 0, carga:+it.carga || 0, feito:false, tocado:false, q:0}))}))};
+  state.treinoSessao.totalPlano = seriesTotal(state.treinoSessao);
   anotar(`Começou o treino "${f.nome}"`, '');
   return state.treinoSessao;
 }
@@ -6498,6 +6984,123 @@ function marcarSerie(i, j, valores){
   }
   return se;
 }
+/* =====================================================================
+   1.13.0 — MEXER NO TREINO ABERTO
+   Pôr e tirar série, ajustar repetições (ou segundos) com − e +, mudar o
+   descanso do exercício e trocar por uma variação equivalente. Nada disso
+   muda a ficha na hora: no fim, o app mostra o que mudou e pergunta se é
+   para salvar na ficha ou se foi só hoje.
+   ===================================================================== */
+const SERIES_MAX = 10, DESCANSO_PASSO = 15, DESCANSO_MAX = 600;
+function adicionarSerie(i){
+  const s = sessaoAtiva(), it = s && s.itens[i];
+  if(!it || it.series.length >= SERIES_MAX) return null;
+  const base = it.series[it.series.length - 1] || {reps:0, seg:0, carga:0};
+  const se = {reps:base.reps, seg:base.seg, carga:base.carga, feito:false, tocado:false, q:0};
+  it.series.push(se);
+  return se;
+}
+/* tira a última série, se ela ainda não foi feita (série feita é registro) */
+function tirarSerie(i){
+  const s = sessaoAtiva(), it = s && s.itens[i];
+  if(!it || it.series.length <= 1) return false;
+  const ult = it.series[it.series.length - 1];
+  if(ult.feito) return false;
+  if(s.crono && s.crono.i === i && s.crono.j === it.series.length - 1) s.crono = null;
+  it.series.pop();
+  if(it.series.every(x => x.feito) && i === s.atual && i < s.itens.length - 1) s.atual = i + 1;
+  return true;
+}
+/* − e + numa série: repetições de 1 em 1, segundos de 5 em 5 */
+function passoNaSerie(i, j, campo, sinal){
+  const s = sessaoAtiva(), it = s && s.itens[i], se = it && it.series[j];
+  if(!se || !['reps', 'seg'].includes(campo)) return null;
+  const passo = campo === 'seg' ? 5 : 1, teto = campo === 'seg' ? 3600 : 999;
+  se[campo] = Math.max(0, Math.min(teto, Math.round(+se[campo] || 0) + (sinal < 0 ? -passo : passo)));
+  se.tocado = true;
+  /* as séries seguintes que ninguém mexeu acompanham */
+  it.series.forEach((x, k) => { if(k > j && !x.feito && !x.tocado) x[campo] = se[campo]; });
+  return se;
+}
+function mudarDescansoDoItem(i, sinal){
+  const s = sessaoAtiva(), it = s && s.itens[i];
+  if(!it) return null;
+  it.descanso = Math.max(0, Math.min(DESCANSO_MAX, (+it.descanso || 0) + (sinal < 0 ? -DESCANSO_PASSO : DESCANSO_PASSO)));
+  return it.descanso;
+}
+/* troca o exercício de um item da sessão por outro, antes de qualquer série feita */
+function trocarNaSessao(i, exId){
+  const s = sessaoAtiva(), it = s && s.itens[i], e = EX(exId);
+  if(!it || !e || it.ex === e.id) return {ok:false, msg:'Não deu para trocar.'};
+  if(it.series.some(x => x.feito)) return {ok:false, msg:'Este exercício já tem série feita. Dá para trocar só antes de começar.'};
+  const mesmaMedida = it.med === e.med;
+  const ult = (treinoDados().ultimas || {})[e.id];
+  it.series.forEach(x => {
+    if(!mesmaMedida){ x.reps = e.med === 'reps' ? (e.pad.reps || 10) : 0; x.seg = e.med === 'seg' ? (e.pad.seg || 30) : 0; }
+    x.carga = ult && ult.carga ? ult.carga : 0;
+    x.tocado = false;
+  });
+  if(s.crono && s.crono.i === i) s.crono = null;
+  it.ex = e.id; it.nome = ''; it.med = e.med;
+  return {ok:true};
+}
+/* o que mudou em relação à ficha: estrutura (séries, descanso, exercício) sempre conta;
+   repetições, segundos e carga só quando todas as séries feitas mudaram para o mesmo valor */
+function mudancasDaSessao(s){
+  s = s || sessaoAtiva();
+  if(!s) return [];
+  const f = acharFicha(s.fichaId);
+  if(!f) return [];
+  const lista = [];
+  s.itens.forEach((it, i) => {
+    const pl = it.plano, alvo = f.itens.find(x => x.id === it.fid);
+    if(!pl || !alvo) return;
+    const novo = {}, partes = [];
+    const nomeEx = id => (EX(id) || {}).n || 'exercício';
+    if(it.ex && it.ex !== pl.ex){ novo.ex = it.ex; partes.push(`troca por ${nomeEx(it.ex)}`); }
+    if(it.series.length !== pl.series){ novo.series = it.series.length; partes.push(`${pl.series} → ${it.series.length} séries`); }
+    if((+it.descanso || 0) !== pl.descanso){ novo.descanso = +it.descanso || 0; partes.push(`descanso ${pl.descanso} → ${novo.descanso} s`); }
+    const feitas = it.series.filter(x => x.feito);
+    const unico = k => feitas.length && feitas.every(x => +x[k] === +feitas[0][k]) ? +feitas[0][k] : null;
+    if(feitas.length){
+      if(it.med === 'seg'){
+        const v = unico('seg');
+        if(v != null && v > 0 && (v !== pl.seg || novo.ex)){ novo.seg = v; if(v !== pl.seg) partes.push(`${pl.seg} → ${v} s`); }
+      } else {
+        const v = unico('reps');
+        if(v != null && v > 0 && (v !== pl.reps || novo.ex)){ novo.reps = v; if(v !== pl.reps) partes.push(`${pl.reps} → ${v} repetições`); }
+      }
+      const c = unico('carga');
+      if(c != null && c !== pl.carga){ novo.carga = c; partes.push(`carga ${kg(pl.carga)} → ${kg(c)} kg`); }
+    }
+    if(partes.length) lista.push({i, fid:it.fid, nome:nomeDoExercicio(Object.assign({}, it, {ex:pl.ex})), partes, novo});
+  });
+  return lista;
+}
+function salvarMudancasNaFicha(s, lista){
+  s = s || sessaoAtiva();
+  const f = s && acharFicha(s.fichaId);
+  if(!f || !lista || !lista.length) return 0;
+  const copia = JSON.parse(JSON.stringify(f));
+  let n = 0;
+  lista.forEach(m => {
+    const it = copia.itens.find(x => x.id === m.fid);
+    if(!it) return;
+    const nv = m.novo || {};
+    if(nv.ex && EX(nv.ex)){
+      const e = EX(nv.ex);
+      it.ex = e.id; it.nome = '';
+      if(e.med === 'seg'){ it.seg = it.seg || e.pad.seg || 30; it.reps = 0; } else { it.reps = it.reps || e.pad.reps || 10; it.seg = 0; }
+    }
+    ['series', 'reps', 'seg', 'carga', 'descanso'].forEach(k => { if(nv[k] != null) it[k] = nv[k]; });
+    n++;
+  });
+  if(!n) return 0;
+  const salva = salvarFichaDados(copia);
+  if(salva) anotar(`Ajustou a ficha "${salva.nome}" pelo treino de hoje`, '');
+  return salva ? n : 0;
+}
+
 function mudarDescanso(seg){
   const s = sessaoAtiva(); if(!s) return;
   if(seg === 0){ s.descansoAte = 0; return; }
@@ -6565,7 +7168,7 @@ function terminarTreino(){
     /* com a diária seguindo o treino, o treino concluído (70% das séries) cumpre a diária */
     tipoDiaria = tipoDaDiaria(hoje());
     if((tipoDiaria === 'treino' || tipoDiaria === 'descanso') && state.diaria.okEm !== hoje()){
-      const precisa = seriesParaDiaria(seriesTotal(s));
+      const precisa = seriesParaDiaria(s.totalPlano || seriesTotal(s));
       if(feitas >= precisa) xpDiaria = cumprirDiaria(tipoDiaria);
       else faltouDiaria = precisa - feitas;
     }
@@ -6651,15 +7254,20 @@ function treinoSaneado(t){
 }
 function sessaoSaneada(s){
   if(!s || typeof s !== 'object' || !Array.isArray(s.itens) || !s.itens.length) return null;
+  const plano = p => p && typeof p === 'object' ? {ex:EX(p.ex) ? p.ex : '', series:Math.max(1, Math.min(10, Math.round(+p.series || 1))),
+    reps:Math.max(0, +p.reps || 0), seg:Math.max(0, +p.seg || 0), carga:Math.max(0, +p.carga || 0),
+    descanso:Math.max(0, Math.min(600, +p.descanso || 0))} : null;
   const itens = s.itens.slice(0, TREINO.itensMax).map(it => ({ex:EX(it.ex) ? it.ex : '', nome:String(it.nome || '').slice(0, 50),
     med:it.med === 'seg' ? 'seg' : 'reps', descanso:Math.max(0, Math.min(600, +it.descanso || 0)), obs:String(it.obs || '').slice(0, 120),
+    fid:String(it.fid || '').slice(0, 30), plano:plano(it.plano),
     series:(Array.isArray(it.series) ? it.series : []).slice(0, 10).map(x => ({reps:Math.max(0, +x.reps || 0), seg:Math.max(0, +x.seg || 0),
       carga:Math.max(0, +x.carga || 0), feito:!!x.feito, tocado:!!x.tocado, q:+x.q || 0}))})).filter(it => it.series.length);
   if(!itens.length) return null;
   return {fichaId:String(s.fichaId || ''), nome:String(s.nome || 'Treino').slice(0, 40), tipo:TIPOS_TREINO[s.tipo] ? s.tipo : 'misto',
     inicio:+s.inicio || Date.now(), atual:Math.max(0, Math.min(itens.length - 1, Math.round(+s.atual || 0))),
     descansoAte:+s.descansoAte || 0, descansoTotal:+s.descansoTotal || 0, avisouDescanso:!!s.avisouDescanso,
-    crono:s.crono && Number.isFinite(+s.crono.fim) ? {i:+s.crono.i || 0, j:+s.crono.j || 0, fim:+s.crono.fim} : null, itens};
+    crono:s.crono && Number.isFinite(+s.crono.fim) ? {i:+s.crono.i || 0, j:+s.crono.j || 0, fim:+s.crono.fim} : null, itens,
+    totalPlano:Math.max(0, Math.round(+s.totalPlano || 0))};
 }
 
 /* =====================================================================
@@ -6705,7 +7313,8 @@ function diariaNoTreino(s){
   s = s || sessaoAtiva();
   const t = tipoDaDiaria(hoje());
   if(!s || !(t === 'treino' || t === 'descanso') || state.diaria.okEm === hoje()) return null;
-  const precisa = seriesParaDiaria(seriesTotal(s));
+  /* conta o que a ficha mandava: tirar série no meio não barateia a diária */
+  const precisa = seriesParaDiaria(s.totalPlano || seriesTotal(s));
   return {precisa, feitas:seriesFeitas(s), tipo:t};
 }
 /* o que os outros veem: -1 desligada, 0 em aberto, 1 cumprida, 2 dia de descanso livre */
@@ -7197,8 +7806,7 @@ function vObras(){
   };
 
   /* por conta própria: o que mexeu por último vem primeiro */
-  const lendo = (state.lendo || []).slice().sort((a, b) =>
-    Math.max(+b.ondeEm||0, +b.criado||0) - Math.max(+a.ondeEm||0, +a.criado||0));
+  const lendo = (state.lendo || []).slice().sort((a, b) => mexidaNaLista(b) - mexidaNaLista(a));
 
   const convites = convitesParaMim();
   const segurando = trocasSegurando();
@@ -7228,24 +7836,9 @@ function vObras(){
           : 'Nada chegou.<br>Sem o servidor ligado, a indicação dos outros não atravessa até aqui.'}</div>`}
   </div>
 
-  <h2 class="title">Acompanhando</h2>
+  <h2 class="title" id="tituloAcompanhando">Acompanhando${lendo.length >= OBRAS_COMPACTO ? ` · ${lendo.length}` : ''}</h2>
   <div class="painel">
-    ${lendo.length ? lendo.map(o => `<div class="item${o.junto ? ' obra-junto' : ''}">
-        <div class="corpo">
-          <strong>${esc(o.titulo)}</strong>
-          <div class="sub"><span>${esc(o.tipo)}</span>${o.junto ? '<span class="tag cor-ouro">lendo junto</span>' : ''}
-            ${o.vistos ? `<span>${o.vistos} visto(s) nas pausas</span>` : ''}</div>
-          ${o.junto ? blocoCorrida(o) : ''}
-          ${blocoOnde(o)}
-          ${rotuloParada(o)}
-          ${o.junto ? blocoRoubo(o) : ''}
-          <div class="botoes"><button class="btn mini" data-ac="concluir" data-id="${esc(o.id)}">Terminei</button>
-            ${o.junto ? (membrosDe(o).length < JUNTO.membrosMax ? `<button class="btn mini fantasma" data-ac="junto-abrir" data-id="${esc(o.id)}">Chamar mais</button>` : '')
-              : (unidadeDe(o.tipo) ? `<button class="btn mini fantasma" data-ac="junto-abrir" data-id="${esc(o.id)}">Ler junto</button>` : '')}</div>
-        </div>
-      </div>`).join('')
-      : `<div class="vazio">O que você lê ou assiste fora das indicações entra aqui.<br>
-          Os outros três veem onde você parou.</div>`}
+    ${blocoAcompanhando(lendo)}
     <button class="btn mt12" data-ac="lendo-novo">Acompanhar uma obra</button>
   </div>
 
@@ -7287,6 +7880,104 @@ function vObras(){
     </div>
   </div>`;
 }
+/* =====================================================================
+   ACOMPANHANDO COMPACTO (1.12.0)
+   Até 4 obras, a lista aparece inteira. Com 5 ou mais, aparece só a que foi
+   mexida por último, e um "Ver todas". O que custa XP não pode sumir no
+   compacto: obra escondida perto de parar, parada, com roubo liberado ou com
+   alguém podendo roubar de você ganha uma linha logo abaixo.
+   Aberta, a lista tem busca: filtra enquanto digita, sem ligar para acento
+   nem maiúscula. A tela inteira é redesenhada a toda hora (rede, relógio);
+   com a busca em foco, o redesenho espera ela perder o foco, senão o teclado
+   fecharia no meio da palavra.
+   ===================================================================== */
+const OBRAS_COMPACTO = 5;
+var obrasAbertas = false, buscaObras = '', desenharDepois = false;
+const semAcento = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/\s+/g, ' ').trim();
+const mexidaNaLista = o => Math.max(+o.ondeEm || 0, +o.criado || 0, +o.emDiaEm || 0);
+function buscaComFoco(){
+  try{ const a = document.activeElement; return !!(a && a.id === 'buscaObras'); }catch(e){ return false; }
+}
+/* o que uma obra escondida no compacto precisa mostrar mesmo assim */
+function alertaDaObra(o){
+  let s = null;
+  try{ s = situacaoParada(o); }catch(e){ s = null; }
+  if(s && (s.cls === 'parada' || s.cls === 'quase')) return {cls:s.cls, txt:s.txt};
+  if(!o.junto || !(o.junto.r > 0)) return null;
+  try{
+    const alvo = membrosDe(o).find(k => { const p = rouboPossivel(o, k); return p && !p.hoje; });
+    if(alvo) return {cls:'roubo', txt:`dá para roubar de ${nomeDe(alvo)}`};
+    const eu = numOnde(o.onde);
+    const risco = corridaDe(o).find(x => x.sit === 'junto' && x.n - eu >= o.junto.r);
+    if(risco) return {cls:'risco', txt:`${nomeDe(risco.k)} está ${risco.n - eu} ${unidadesTxt(o.tipo, risco.n - eu)} à frente e pode roubar de você`};
+  }catch(e){}
+  return null;
+}
+function cartaoLendo(o, escondida){
+  return `<div class="item${o.junto ? ' obra-junto' : ''}" id="obra-${esc(o.id)}" data-busca="${esc(semAcento(o.titulo))}"${escondida ? ' hidden' : ''}>
+    <div class="corpo">
+      <strong>${esc(o.titulo)}</strong>
+      <div class="sub"><span>${esc(o.tipo)}</span>${o.junto ? '<span class="tag cor-ouro">lendo junto</span>' : ''}
+        ${o.vistos ? `<span>${o.vistos} visto(s) nas pausas</span>` : ''}</div>
+      ${o.junto ? blocoCorrida(o) : ''}
+      ${blocoOnde(o)}
+      ${rotuloParada(o)}
+      ${o.junto ? blocoRoubo(o) : ''}
+      <div class="botoes"><button class="btn mini" data-ac="concluir" data-id="${esc(o.id)}">Terminei</button>
+        ${o.junto ? (membrosDe(o).length < JUNTO.membrosMax ? `<button class="btn mini fantasma" data-ac="junto-abrir" data-id="${esc(o.id)}">Chamar mais</button>` : '')
+          : (unidadeDe(o.tipo) ? `<button class="btn mini fantasma" data-ac="junto-abrir" data-id="${esc(o.id)}">Ler junto</button>` : '')}</div>
+    </div>
+  </div>`;
+}
+function blocoAcompanhando(lendo){
+  if(!lendo.length) return `<div class="vazio">O que você lê ou assiste fora das indicações entra aqui.<br>
+      Os outros três veem onde você parou.</div>`;
+  if(lendo.length < OBRAS_COMPACTO) return lendo.map(o => cartaoLendo(o)).join('');
+  if(!obrasAbertas){
+    const alertas = lendo.slice(1).map(o => ({o, a:alertaDaObra(o)})).filter(x => x.a);
+    return cartaoLendo(lendo[0])
+      + (alertas.length ? `<div class="obras-alertas">${alertas.map(x =>
+          `<button class="obras-alerta ${x.a.cls}" data-ac="obras-abrir" data-id="${esc(x.o.id)}">
+            <b>${esc(x.o.titulo)}</b><span>${esc(x.a.txt)}</span></button>`).join('')}</div>` : '')
+      + `<button class="btn mt12" data-ac="obras-abrir">Ver todas as ${lendo.length}</button>`;
+  }
+  const q = semAcento(buscaObras), vistas = lendo.filter(o => !q || semAcento(o.titulo).includes(q)).length;
+  return `<label class="campo busca-obras"><span class="lbl">Buscar na lista</span>
+      <input id="buscaObras" type="search" value="${esc(buscaObras)}" placeholder="nome da obra" autocomplete="off"
+        autocapitalize="none" enterkeyhint="search" maxlength="80"></label>
+    <div id="obrasLista">${lendo.map(o => cartaoLendo(o, !!q && !semAcento(o.titulo).includes(q))).join('')}</div>
+    <div class="vazio obras-nada" id="obrasNada"${vistas ? ' hidden' : ''}>Nenhuma obra com “<span id="obrasNadaQ">${esc(buscaObras.trim())}</span>” na sua lista.
+      <button class="btn mini mt8" data-ac="lendo-novo-busca">Acompanhar essa obra</button></div>
+    <button class="btn fantasma mt12" data-ac="obras-recolher">Recolher a lista</button>`;
+}
+/* a busca filtra direto na tela: nada é redesenhado enquanto a pessoa digita */
+function filtrarObrasNaTela(){
+  const q = semAcento(buscaObras);
+  let n = 0;
+  document.querySelectorAll('#obrasLista > .item').forEach(el => {
+    const bate = !q || String(el.dataset.busca || '').includes(q);
+    el.hidden = !bate;
+    if(bate) n++;
+  });
+  const nada = $('obrasNada'); if(nada) nada.hidden = n > 0;
+  const nq = $('obrasNadaQ'); if(nq) nq.textContent = buscaObras.trim();
+}
+function abrirObras(oid){
+  obrasAbertas = true;
+  desenhar();
+  if(!oid) return;
+  try{
+    const el = document.getElementById('obra-' + oid);
+    if(el){ el.scrollIntoView({block:'center'}); el.classList.add('obra-destaque'); setTimeout(() => el.classList.remove('obra-destaque'), 1800); }
+  }catch(e){}
+}
+function recolherObras(){
+  obrasAbertas = false; buscaObras = '';
+  desenhar();
+  try{ const t = $('tituloAcompanhando'); if(t) t.scrollIntoView({block:'start'}); }catch(e){}
+}
+
 /* ---------- ler junto, na lista Acompanhando ---------- */
 function blocoCorrida(o){
   const c = corridaDe(o), maior = Math.max(1, ...c.map(x => x.n));
@@ -7825,6 +8516,9 @@ const VISTAS = {perfil:vPerfil, conselho:vConselho, obras:vObras,
                 rotina:vRotina, treino:vTreino, loja:vLoja, registro:vRegistro};
 
 function desenhar(){
+  try{ contarAoSw(); }catch(e){}
+  /* digitando na busca do Acompanhando: a tela espera, para o teclado não fechar */
+  if(buscaComFoco()){ desenharDepois = true; return; }
   if(!state.quem){ telaDeEntrada(); pintarBarra(); return; }
   $('topo').hidden = false; $('abas').hidden = false;
   aplicarTema(); renderTopo();
@@ -7953,6 +8647,13 @@ function soltarTela(){
 async function avisoDoCelular(titulo, corpo){
   try{
     if(estadoDosAvisos() !== 'granted') return false;
+    /* 1.12.0: com o service worker novo, ele desenha a arte e mostra o aviso */
+    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if(sw && swDesenhaArte){
+      sw.postMessage({conselho:'mostrar', titulo, corpo, tag:'conselho-foco', vibrate:VIBRA[state.quem] || [200],
+        url:location.href.split('#')[0].split('?')[0]});
+      return true;
+    }
     const p = EU();
     const op = {body:corpo, icon:'icon-192.png', badge:'selo-aviso.png',
       image:'aviso-' + (p ? p.tema : 'leitor') + '.png',
@@ -8085,6 +8786,7 @@ function vCanal(){
     <span id="canalPrazo">${esc(textoDoPrazo())}</span>
     ${dokja ? `<button class="btn mini fantasma" data-ac="canal-prazo">Prazo</button>` : ''}
   </div>
+  <button class="btn convocar-bt" data-ac="convocar">Convocar o Conselho</button>
   <div id="canalFaixa">${faixaAvisoCanal()}</div>
   <div id="canalProblema">${htmlProblemaCanal()}</div>
   <div id="canalLista" class="canal">${htmlCanal()}</div>`;
@@ -8127,6 +8829,9 @@ function htmlCanal(){
       + `${esc(m.texto.slice(MARCA_ROUBO.length))}</span></div>`; ant = null; return; }
     if(ehTroca(m)){ html += `<div class="canal-evento troca-evento" style="--c:${corDe(m.quem)}"><span><b>${esc(nomeDe(m.quem))}</b> `
       + `${esc(m.texto.slice(MARCA_TROCA.length))}</span></div>`; ant = null; return; }
+    if(ehConvocacao(m)){ html += htmlConvocacao(m, msgs); ant = null; return; }
+    if(ehPresenca(m)){ html += `<div class="canal-evento presenca-evento" style="--c:${corDe(m.quem)}"><span><b>${esc(nomeDe(m.quem))}</b> `
+      + `respondeu à convocação: ${esc(m.texto.slice(MARCA_PRESENTE.length).trim() || 'tô aqui')}</span></div>`; ant = null; return; }
     const eu = m.quem === state.quem, p = PESSOAS[m.quem];
     const junto = ant && ant.quem === m.quem && m.q - ant.q < 5 * 60000;
     html += `<div class="msg${eu ? ' eu' : ''}${junto ? ' junto' : ''}" style="--c:${corDe(m.quem)}">
@@ -8201,6 +8906,57 @@ async function enviarCanal(){
   }
   pintarBarra();
   Canal.agendar();
+}
+
+/* ---------- convocar o conselho (1.12.0) ---------- */
+function htmlConvocacao(m, msgs){
+  const vieram = presencasDe(m, msgs), eu = m.quem === state.quem;
+  const faltam = Object.keys(PESSOAS).filter(k => k !== m.quem && !vieram.includes(k));
+  const pode = !eu && convocacaoViva(m) && !vieram.includes(state.quem);
+  return `<div class="convocacao" style="--c:${corDe(m.quem)}">
+    <div class="convocacao-cab"><span><b>${esc(eu ? 'Você' : nomeDe(m.quem))}</b> convocou o Conselho</span><span class="msg-hora">${hhmm(m.q)}</span></div>
+    <div class="convocacao-motivo">${esc(motivoDaConvocacao(m))}</div>
+    <div class="convocacao-pe">${vieram.length ? `Responderam: ${esc(vieram.map(k => k === state.quem ? 'você' : nomeDe(k)).join(', '))}` : 'Ninguém respondeu ainda'}${
+      vieram.length && faltam.length ? ` · faltam ${esc(faltam.map(k => k === state.quem ? 'você' : nomeDe(k)).join(', '))}` : ''}${
+      !faltam.length ? ' · todos responderam' : ''}</div>
+    ${pode ? `<button class="btn mini solid mt8" data-ac="convoca-presente" data-id="${m.id}">Tô aqui</button>` : ''}
+  </div>`;
+}
+function folhaConvocar(){
+  if(!palcoNoServidor()){ toast('A convocação passa pelo servidor. Ligue o servidor antes.', 'mau'); return; }
+  const libera = convocarLiberaEm(), espera = libera > Date.now();
+  folha(`<div class="folha">
+    <h3>Convocar o Conselho</h3>
+    <div class="texto">Os outros três recebem um aviso no celular, mesmo com o app fechado, e a convocação fica marcada no Canal até eles responderem.</div>
+    <div class="chips mt8">${MOTIVOS_CONVOCA.map(t => `<button class="chip" data-ac="convoca-motivo" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <label class="campo mt8"><span class="lbl">Motivo</span>
+      <input id="convocaTxt" maxlength="${CONVOCA.motivoMax}" placeholder="${esc(MOTIVOS_CONVOCA[0])}" autocomplete="off"></label>
+    ${espera ? `<div class="nota cor-ouro">Você convocou há pouco. Dá para convocar de novo às ${hhmm(libera)}.</div>` : ''}
+    <button class="btn solid mt12" data-ac="convoca-enviar" ${espera ? 'disabled' : ''}>Convocar</button>
+    <button class="btn fantasma mt8" data-ac="fechar">Cancelar</button>
+    <div class="nota">Uma convocação por pessoa a cada ${CONVOCA.intervaloMin} minutos. Sem motivo escrito, vai "${esc(MOTIVOS_CONVOCA[0])}".</div>
+  </div>`);
+}
+function escolherMotivo(el){
+  const i = $('convocaTxt'); if(i) i.value = el.dataset.v || '';
+  try{ document.querySelectorAll('[data-ac="convoca-motivo"]').forEach(b => b.classList.toggle('on', b === el)); }catch(e){}
+}
+async function enviarConvocacao(){
+  if(Canal.enviandoConvocacao) return;
+  Canal.enviandoConvocacao = true;
+  let r;
+  try{ r = await convocar((($('convocaTxt') || {}).value) || ''); }catch(e){ r = {ok:false, msg:'Não foi. Tente de novo.'}; }
+  Canal.enviandoConvocacao = false;
+  if(!r.ok){ toast(r.msg, 'mau'); return; }
+  fecharFolha();
+  toast('Conselho convocado', 'bom');
+  pintarCanal(true);
+}
+async function responderNoCanal(mid){
+  let r;
+  try{ r = await responderConvocacao(mid); }catch(e){ r = {ok:false, msg:'Não foi. Tente de novo.'}; }
+  if(!r.ok) toast(r.msg, 'mau');
+  pintarCanal(true);
 }
 
 /* o prazo da conversa: só o Dokja vê esta folha */
@@ -8298,12 +9054,13 @@ function salvarOnde(oid){
   fecharFolha(); atualizar();
   toast(cortou ? `Anotado até o ${rotuloOnde(o.tipo, n)}. ${cortou}` : `Anotado: ${rotuloOnde(o.tipo, n)}`, cortou ? 'mau' : 'bom');
 }
-function formLendo(){
+function formLendo(titulo){
   if((state.lendo || []).length >= LENDO_MAX){ toast(`São no máximo ${LENDO_MAX} obras por conta própria`, 'mau'); return; }
+  const t = typeof titulo === 'string' ? titulo.trim().slice(0, 80) : '';
   folha(`<div class="folha">
     <h3>Acompanhar uma obra</h3>
     <label class="campo"><span class="lbl">Título</span>
-      <input id="lnTit" maxlength="80" placeholder="nome da obra" autocapitalize="words"></label>
+      <input id="lnTit" maxlength="80" placeholder="nome da obra" autocapitalize="words" value="${esc(t)}"></label>
     <label class="campo"><span class="lbl">Tipo</span>
       <select id="lnTipo">${TIPOS_LENDO.map(t => `<option>${t}</option>`).join('')}</select></label>
     <label class="campo"><span class="lbl">Onde você parou (capítulo ou episódio)</span>
@@ -8997,6 +9754,7 @@ function itemDaFicha(it, k, n){
       <div class="par">
         <button class="btn mini x fantasma" data-ac="tr-subir" data-k="${k}" ${k === 0 ? 'disabled' : ''} aria-label="Subir">↑</button>
         <button class="btn mini x fantasma" data-ac="tr-descer" data-k="${k}" ${k === n - 1 ? 'disabled' : ''} aria-label="Descer">↓</button>
+        ${e && infoDe(e) ? `<button class="btn mini x fantasma" data-ac="tr-trocar-ficha" data-k="${k}" aria-label="Trocar por uma variação">⇄</button>` : ''}
         <button class="btn mini x ruim" data-ac="tr-tirar" data-k="${k}" aria-label="Tirar da ficha">✕</button>
       </div>
     </div>
@@ -9041,9 +9799,11 @@ function verExercicio(exId){
     <h3>${esc(e.n)}</h3>
     <div class="sub"><span class="tag">${esc(TIPOS_TREINO[e.tipo])}</span>${gruposTxt(e.g)}</div>
     ${quadrosHtml(e)}
+    ${blocoInfoExercicio(e)}
     <div class="lbl mt12">passo a passo</div>
     <ol class="passos">${e.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
     <div class="nota">${esc(e.dica)}</div>
+    ${blocoDetalhesExercicio(e)}
     <div class="sub mt8"><span>sugestão: ${e.pad.series} × ${e.med === 'seg' ? `${e.pad.seg} s` : `${e.pad.reps}${e.lado ? ' por perna' : ''}`}</span>
       <span>descanso de ${e.pad.descanso} s</span></div>
     ${ult ? `<div class="sub"><span>sua última vez: ${esc(textoMarca(e.med, ult))}</span></div>` : ''}
@@ -9053,6 +9813,81 @@ function verExercicio(exId){
     <button class="btn fantasma mt8" data-ac="fechar">Fechar</button>
   </div>`);
 }
+/* 1.13.0: o que o exercício faz, em seções que só abrem quando a pessoa quer */
+const relogioCurto = seg => { seg = Math.max(0, Math.round(+seg || 0)); const m = Math.floor(seg / 60), r = seg % 60;
+  return m ? `${m}min${r ? String(r).padStart(2, '0') : ''}` : `${r} s`; };
+function blocoInfoExercicio(e){
+  const i = infoDe(e); if(!i) return '';
+  return `<div class="ex-info">
+    <div class="ex-musc"><span class="lbl">principal</span><b>${esc(i.p)}</b></div>
+    <div class="ex-musc"><span class="lbl">também trabalham</span><span>${esc(i.s)}</span></div>
+    <div class="ex-obj"><span class="tag">${esc(NIVEIS[i.n] || '')}</span> ${esc(i.o)}</div>
+  </div>`;
+}
+function blocoDetalhesExercicio(e){
+  const i = infoDe(e); if(!i) return '';
+  const vars = equivalentesDe(e.id, e.tipo);
+  return `<details class="ex-det"><summary>Erros comuns</summary>
+      <ul class="ex-erros">${i.e.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+    ${i.ev ? `<details class="ex-det"><summary>O que a pesquisa mostra</summary>
+      <div class="ex-ev"><span class="tag">${esc(TIPOS_EVIDENCIA[i.ev.t] || '')}</span>
+        <p>${esc(i.ev.txt)}</p><div class="sub"><span>${esc(i.ev.ref)}</span></div>
+        ${i.ev.t === 'ativacao' ? `<div class="nota">EMG mostra o quanto o músculo é acionado, não o quanto ele cresce.</div>` : ''}</div></details>` : ''}
+    ${vars.length ? `<details class="ex-det"><summary>Variações (${vars.length})</summary>
+      <div class="ex-vars">${vars.map(v => linhaVariacao(v, `data-ac="tr-ver" data-ex="${v.id}"`)).join('')}</div></details>` : ''}`;
+}
+function linhaVariacao(v, acao){
+  const iv = INFO_EX[v.id] || {};
+  return `<button class="ex-var" ${acao}><span class="ex-var-n">${esc(v.n)}</span>
+    <span class="sub"><span>${esc(TIPOS_TREINO[v.tipo])}</span><span>${esc(NIVEIS[iv.n] || '')}</span></span>
+    <span class="ex-var-o">${esc(iv.o || '')}</span></button>`;
+}
+/* a troca: na sessão (i) ou na ficha que está sendo montada (k) */
+function folhaTrocar(onde, idx){
+  const s = sessaoAtiva(), r = treinoTela.rascunho;
+  const it = onde === 'sessao' ? s && s.itens[idx] : r && r.itens[idx];
+  const e = it && EX(it.ex); if(!e) return;
+  if(onde === 'sessao' && it.series.some(x => x.feito)){ toast('Este exercício já tem série feita. Dá para trocar só antes de começar.', 'mau'); return; }
+  const tipo = onde === 'sessao' ? (s.tipo === 'misto' ? e.tipo : s.tipo) : (r.tipo === 'misto' ? e.tipo : r.tipo);
+  const vars = equivalentesDe(e.id, tipo);
+  folha(`<div class="folha">
+    <h3>Trocar ${esc(e.n)}</h3>
+    <div class="texto">Variações do mesmo movimento (${esc(PADROES[(infoDe(e) || {}).pd] || '')}). As séries e o descanso continuam os mesmos.</div>
+    ${vars.length ? `<div class="ex-vars mt8">${vars.map(v => linhaVariacao(v, `data-ac="tr-trocar-por" data-onde="${onde}" data-idx="${idx}" data-ex="${v.id}"`)).join('')}</div>`
+      : `<div class="vazio">Ainda não há variação equivalente para este exercício.</div>`}
+    <button class="btn fantasma mt12" data-ac="fechar">Cancelar</button>
+  </div>`);
+}
+function trocarPor(onde, idx, exId){
+  const e = EX(exId); if(!e) return;
+  if(onde === 'sessao'){
+    const r = trocarNaSessao(idx, exId);
+    fecharFolha();
+    if(!r.ok){ toast(r.msg, 'mau'); return; }
+    salvar(); desenhar();
+    toast(`Trocado por ${e.n}. No fim, dá para salvar na ficha.`, 'bom');
+    return;
+  }
+  const r = treinoTela.rascunho, it = r && r.itens[idx];
+  if(!it) return;
+  const antes = EX(it.ex), novo = itemDoExercicio(e);
+  novo.series = it.series; novo.descanso = it.descanso;
+  if(antes && antes.med === e.med){ novo.reps = it.reps; novo.seg = it.seg; }
+  r.itens[idx] = novo;
+  fecharFolha(); desenhar();
+}
+/* terminar com mudanças: pergunta se é para salvar na ficha */
+function folhaMudancas(lista){
+  folha(`<div class="folha">
+    <h3>Salvar na ficha?</h3>
+    <div class="texto">Hoje o treino mudou em relação à ficha:</div>
+    <ul class="mudancas">${lista.map(m => `<li><b>${esc(m.nome)}</b>: ${esc(m.partes.join(', '))}</li>`).join('')}</ul>
+    <button class="btn solid mt12" data-ac="tr-mudancas-salvar">Salvar na ficha e terminar</button>
+    <button class="btn mt8" data-ac="tr-mudancas-hoje">Foi só hoje: terminar</button>
+    <button class="btn fantasma mt8" data-ac="fechar">Continuar treinando</button>
+  </div>`);
+}
+
 function folhaModelos(){
   const bloco = tipo => MODELOS_TREINO.filter(m => m.tipo === tipo).map(m => {
     const gs = [...new Set(m.ex.flatMap(x => (EX(x) || {g:[]}).g))];
@@ -9118,9 +9953,18 @@ function vSessaoTreino(){
   <div class="painel tr-atual">
     <div class="lbl">exercício ${i + 1} de ${s.itens.length}</div>
     <h3 class="tr-nome">${esc(nomeDoExercicio(it))}</h3>
-    ${e ? quadrosHtml(e, true) + `<button class="btn mini fantasma mt8" data-ac="tr-ver" data-ex="${e.id}">Como fazer</button>` : ''}
+    ${e ? quadrosHtml(e, true) + `<div class="botoes mt8"><button class="btn mini fantasma" data-ac="tr-ver" data-ex="${e.id}">Como fazer</button>
+      ${infoDe(e) ? `<button class="btn mini fantasma" data-ac="tr-trocar" data-i="${i}">Trocar</button>` : ''}</div>` : ''}
     ${it.obs ? `<div class="nota">${esc(it.obs)}</div>` : ''}
     <div class="tr-series">${it.series.map((se, j) => linhaSerie(s, it, i, se, j)).join('')}</div>
+    <div class="tr-ajustes">
+      <span class="par"><button class="btn mini fantasma" data-ac="tr-serie-mais" data-i="${i}" ${it.series.length >= SERIES_MAX ? 'disabled' : ''}>+ série</button>
+        <button class="btn mini fantasma" data-ac="tr-serie-menos" data-i="${i}" ${it.series.length <= 1 || it.series[it.series.length - 1].feito ? 'disabled' : ''}>− série</button></span>
+      <span class="tr-desc"><span>descanso</span>
+        <button class="tr-mm" data-ac="tr-desc-item" data-i="${i}" data-d="-1" aria-label="Menos 15 segundos de descanso">−</button>
+        <b>${relogioCurto(it.descanso)}</b>
+        <button class="tr-mm" data-ac="tr-desc-item" data-i="${i}" data-d="1" aria-label="Mais 15 segundos de descanso">+</button></span>
+    </div>
     ${ult || rec ? `<div class="sub mt8">${ult ? `<span>última vez: ${esc(textoMarca(it.med, ult))}</span>` : ''}${rec ? `<span>recorde: ${esc(textoMarca(it.med, rec))}</span>` : ''}</div>` : ''}
   </div>
   <div class="linha2 mt12">
@@ -9141,9 +9985,11 @@ function linhaSerie(s, it, i, se, j){
       ? (cr ? `<button class="tr-check crono" data-ac="tr-serie" data-i="${i}" data-j="${j}" id="trCrono" aria-label="Encerrar a série ${j + 1}">${relogio(Math.max(0, s.crono.fim - Date.now()))}</button>`
             : `<button class="tr-check" data-ac="tr-crono" data-i="${i}" data-j="${j}" aria-label="Começar a série ${j + 1}">▶</button>`)
       : `<button class="tr-check" data-ac="tr-serie" data-i="${i}" data-j="${j}" aria-label="Marcar a série ${j + 1}">✓</button>`;
+  const k = it.med === 'seg' ? 'seg' : 'reps';
+  const mm = (sinal, rot) => se.feito ? '' : `<button class="tr-mm" data-ac="tr-num" data-trp="${i}:${j}:${k}" data-d="${sinal}" aria-label="${rot} da série ${j + 1}">${sinal < 0 ? '−' : '+'}</button>`;
   return `<div class="tr-serie${se.feito ? ' feito' : ''}">
     <span class="tr-sn">${j + 1}</span>
-    ${it.med === 'seg' ? entrada('seg', se.seg, 's', 'numeric') : entrada('reps', se.reps, 'reps', 'numeric')}
+    <span class="tr-mmg">${mm(-1, k === 'seg' ? 'Menos 5 segundos' : 'Uma repetição a menos')}${k === 'seg' ? entrada('seg', se.seg, 's', 'numeric') : entrada('reps', se.reps, 'reps', 'numeric')}${mm(1, k === 'seg' ? 'Mais 5 segundos' : 'Uma repetição a mais')}</span>
     <span class="tr-x">${it.med === 'seg' ? '+' : '×'}</span>
     ${entrada('carga', carga, 'kg', 'decimal', '0')}
     ${check}
@@ -9475,6 +10321,10 @@ const ACOES_TREINO = {
   'tr-ir'(e, el){ const s = sessaoAtiva(), k = +el.dataset.k; if(s && k >= 0 && k < s.itens.length){ s.atual = k; salvar(); desenhar(); try{ window.scrollTo(0, 0); }catch(x){} } },
   'tr-terminar'(){
     const s = sessaoAtiva(); if(!s) return;
+    if(seriesFeitas(s)){
+      const mud = mudancasDaSessao(s);
+      if(mud.length){ treinoTela.mudancas = mud; folhaMudancas(mud); return; }
+    }
     const falta = seriesTotal(s) - seriesFeitas(s);
     if(falta > 0) folha(`<div class="folha"><h3>Terminar o treino?</h3>
       <div class="texto">${seriesFeitas(s) ? `Faltam ${falta} ${falta === 1 ? 'série' : 'séries'}. O que foi feito fica registrado.` : 'Nenhuma série foi marcada ainda: o treino fecha sem registro.'}</div>
@@ -9493,6 +10343,28 @@ const ACOES_TREINO = {
     avisar('Treino', FALAS.treinoFim(EU(), r), false,
       {voz:r.recordes.length ? 'treino_recorde' : r.xpMeta ? 'treino_meta' : 'treino_fim', titulo:'Treino concluído', botoes});
   },
+  'tr-mudancas-salvar'(){
+    const s = sessaoAtiva(), mud = treinoTela.mudancas || mudancasDaSessao(s);
+    const n = salvarMudancasNaFicha(s, mud);
+    treinoTela.mudancas = null;
+    if(n) toast(n === 1 ? 'Ficha ajustada' : `Ficha ajustada em ${n} exercícios`, 'bom');
+    ACOES_TREINO['tr-terminar-sim']();
+  },
+  'tr-mudancas-hoje'(){ treinoTela.mudancas = null; ACOES_TREINO['tr-terminar-sim'](); },
+  /* mexer no treino aberto */
+  'tr-num'(e, el){
+    const [i, j, k] = String(el.dataset.trp || '').split(':');
+    if(passoNaSerie(+i, +j, k, +el.dataset.d)){ salvar(); desenhar(); }
+  },
+  'tr-serie-mais'(e, el){ if(adicionarSerie(+el.dataset.i)){ salvar(); desenhar(); } },
+  'tr-serie-menos'(e, el){
+    if(tirarSerie(+el.dataset.i)){ salvar(); desenhar(); }
+    else toast('Só dá para tirar a última série, e se ela ainda não foi feita.', 'mau');
+  },
+  'tr-desc-item'(e, el){ if(mudarDescansoDoItem(+el.dataset.i, +el.dataset.d) != null){ salvar(); desenhar(); } },
+  'tr-trocar'(e, el){ folhaTrocar('sessao', +el.dataset.i); },
+  'tr-trocar-ficha'(e, el){ folhaTrocar('ficha', +el.dataset.k); },
+  'tr-trocar-por'(e, el){ trocarPor(el.dataset.onde, +el.dataset.idx, el.dataset.ex); },
   'tr-descartar'(){
     folha(`<div class="folha"><h3>Descartar este treino?</h3>
       <div class="texto">As séries marcadas não ficam registradas e não rendem XP.</div>
@@ -9824,6 +10696,29 @@ try{
     const d = ev.data || {};
     if(d.conselho === 'abrir' && d.aba === 'canal') abrirCanalDoAviso();
     if(d.conselho === 'push'){ try{ Canal.ciclo(); }catch(e){} }
+    if(d.conselho === 'sw' && d.arte) swDesenhaArte = true;
+  });
+}catch(e){}
+
+/* 1.12.0: a arte do aviso é desenhada pelo service worker no estilo de quem
+   recebe, e ele não enxerga o que a página guarda: a página conta quem mora
+   neste aparelho. Ele responde dizendo que sabe desenhar; até lá, o aviso do
+   foco sai pelo caminho antigo, com a imagem fixa do tema. */
+var swContado = '', swDesenhaArte = false;
+function contarAoSw(){
+  try{
+    if(typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+    const c = navigator.serviceWorker.controller;
+    if(!c) return;
+    const chave = (state.quem || '-') + '|' + (c.scriptURL || '');
+    if(chave === swContado) return;
+    swContado = chave;
+    c.postMessage({conselho:'eu', quem:state.quem || ''});
+  }catch(e){}
+}
+try{
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => {
+    swContado = ''; swDesenhaArte = false; contarAoSw();
   });
 }catch(e){}
 
@@ -10695,7 +11590,17 @@ const ACOES = {
   'onde-mais'(e,el){ maisUm(el.dataset.id); },
   'onde-editar'(e,el){ formOnde(el.dataset.id); },
   'salvar-onde'(e,el){ salvarOnde(el.dataset.id); },
-  'lendo-novo':formLendo, 'salvar-lendo':salvarLendo,
+  'lendo-novo'(){ formLendo(); }, 'salvar-lendo':salvarLendo,
+  'lendo-novo-busca'(){ formLendo(buscaObras.trim()); },
+  /* a lista Acompanhando, compacta a partir de 5 obras */
+  'obras-abrir'(e,el){ abrirObras(el && el.dataset ? el.dataset.id || '' : ''); },
+  'obras-recolher'(){ recolherObras(); },
+  /* convocar o conselho */
+  'convocar'(){ folhaConvocar(); },
+  'convoca-motivo'(e,el){ escolherMotivo(el); },
+  'convoca-enviar'(){ enviarConvocacao(); },
+  'convoca-presente'(e,el){ responderNoCanal(+el.dataset.id); },
+  'convoca-ir'(){ try{ abrirCanalDoAviso(); }catch(e){} },
   'lendo-largar'(e,el){ largarLendo(el.dataset.id); },
   /* ler junto e roubo */
   'junto-abrir'(e,el){ juntoFolha = null; folhaJunto(el.dataset.id); },
@@ -10959,12 +11864,19 @@ document.addEventListener('keydown', ev => {
   if(ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && ev.target.id === 'canalTexto'){ ev.preventDefault(); enviarCanal(); }
 });
 /* a caixa do canal cresce com o texto; escrevendo, as abas saem do caminho do teclado */
-document.addEventListener('input', ev => { if(ev.target && ev.target.id === 'canalTexto') ajustarCaixa(); });
+document.addEventListener('input', ev => {
+  if(ev.target && ev.target.id === 'canalTexto') ajustarCaixa();
+  if(ev.target && ev.target.id === 'buscaObras'){ buscaObras = String(ev.target.value || '').slice(0, 80); filtrarObrasNaTela(); }
+});
 document.addEventListener('focusin', ev => {
   if(ev.target && ev.target.id === 'canalTexto'){ document.body.classList.add('digitando'); pintarBarra(); }
 });
 document.addEventListener('focusout', ev => {
   if(ev.target && ev.target.id === 'canalTexto'){ document.body.classList.remove('digitando'); pintarBarra(); }
+  /* a busca soltou o foco: o redesenho que esperou acontece agora */
+  if(ev.target && ev.target.id === 'buscaObras' && desenharDepois){
+    setTimeout(() => { if(!buscaComFoco() && desenharDepois){ desenharDepois = false; desenhar(); } }, 0);
+  }
 });
 /* tocar em Enviar não tira o foco da caixa: o teclado fica aberto e nada pula de lugar */
 document.addEventListener('mousedown', ev => {

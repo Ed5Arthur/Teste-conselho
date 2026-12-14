@@ -1,4 +1,4 @@
 {
-  "versao": "1.11.1",
-  "notas": "Conserto urgente: a cobrança de obra parada agora vale só para a indicação aceita e para a obra lida junto com alguém. O que cada um acompanha sozinho não é mais cobrado, e o que já foi cobrado por engano volta uma vez, pelo que está no registro (de uma cobrança que misturou obras, volta a parte da obra sozinha). Inclui tudo da 1.9.0 à 1.11.0."
+  "versao": "1.13.0",
+  "notas": "Treino: no treino aberto dá para pôr e tirar série, ajustar repetições com − e + e mudar o descanso de cada exercício; no fim, o app mostra o que mudou e pergunta se salva na ficha ou se foi só hoje. Cada exercício ganhou músculo principal e secundários, objetivo, nível, erros comuns e, onde há estudo, o que a pesquisa mediu. 16 variações novas e o botão Trocar, que oferece exercícios do mesmo movimento. Descanso padrão das fichas novas revisto para 90 s."
 }
